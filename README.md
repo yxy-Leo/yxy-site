@@ -1,0 +1,99 @@
+# yxy · 杨新宇的个人网站
+
+一个不依赖框架和构建工具的单页个人网站：纯 HTML / CSS / JavaScript，双击 `index.html` 就能运行。
+
+## 先看效果
+
+直接双击打开 `index.html`，或者在当前目录运行：
+
+```powershell
+python -m http.server 8765
+```
+
+然后访问 <http://127.0.0.1:8765>。
+
+如果想在截图或录屏时关闭动效，可以在网址后面加 `?still=1`，例如：`http://127.0.0.1:8765/?still=1`。
+
+## 文件结构
+
+```
+yxy-site/
+├─ index.html          页面内容：关于、作品、工具、自留地、联系
+├─ styles.css          全部样式：主题色、排版、响应式、动效
+├─ script.js           交互：主题切换、滚动显现、项目弹窗、复制邮箱等
+├─ assets/
+│  ├─ favicon.svg
+│  ├─ yxy-mark.webp    首页的 Y 字母主视觉
+│  ├─ audio-cover.webp 双语音频播放器配图
+│  ├─ whale-pet.svg    桌宠小鲸鱼
+│  └─ forest-spirits.webp 林间光灵壁纸配图
+├─ preview/
+│  ├─ desktop.jpg      桌面端首页截图
+│  └─ mobile.jpg       移动端首页截图
+└─ README.md
+```
+
+## 上线前最需要改的 3 件事
+
+### 1. 联系方式
+
+当前联系区展示的是 GitHub 主页 `https://github.com/yxy-Alex`，没有公开邮箱。
+
+打开 `script.js`，修改文件顶部的配置：
+
+```js
+const SITE_CONFIG = {
+  email: '',                              // 填入真实邮箱后，会自动显示邮箱相关按钮
+  github: 'https://github.com/yxy-Alex',  // 填上后会自动显示 GitHub 入口
+  wechat: ''                              // 填上后会自动显示微信号
+};
+```
+
+邮箱按钮在 `index.html` 里默认是隐藏的；一旦在 `SITE_CONFIG.email` 填入真实地址，页面会自动显示“写信给我”、复制邮箱按钮和邮箱列表项。如果更换了 GitHub 用户名，记得同步修改 `index.html` 联系区里“来 GitHub 找我”按钮的链接。
+
+### 2. 文案
+
+- 姓名、简介：搜索 `杨新宇`、`YANG XINYU`。
+- 首页主标语：搜索 `把好奇心写进代码`。
+- 每个区块的标题、简介：按 `<!-- ==================== ABOUT ==================== -->` 这样的注释定位。
+- 「自留地」里的三条小念头在 `NOTES` 区块。
+- 如果不想展示某个项目，可以直接删除对应的 `<article class="project-card">`，并删除 `script.js` 里 `PROJECTS` 中对应的条目。
+
+### 3. 配色
+
+在 `styles.css` 开头的 `:root` 和 `[data-theme="dark"]` 中修改：
+
+- `--accent`：主强调色（目前是荧光黄绿）
+- `--orange`：辅助色
+- `--paper` / `--ink`：底色与文字色
+- 项目缩略图里的蓝色在 `--blue`
+
+## 已实现的功能
+
+- 响应式布局：从 360px 手机到宽屏桌面
+- 浅色 / 深色主题，跟随系统偏好并记住手动选择
+- 首页字母主视觉 3D 倾斜、鼠标跟随光晕
+- 滚动显现、顶部阅读进度、导航自动高亮
+- 三个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
+- 配置邮箱后支持一键复制邮箱，带提示条
+- 移动端全宽下拉菜单
+- 支持 `prefers-reduced-motion`（减少动态效果）
+- 无外部字体、无第三方脚本、无构建步骤
+
+## 部署
+
+这是一个纯静态站点，部署时把整个 `yxy-site` 文件夹上传即可。常见选择：
+
+- **GitHub Pages**：新建仓库，上传这些文件，在 Settings → Pages 中选择从 `main` 分支根目录发布。
+- **Vercel / Netlify / Cloudflare Pages**：直接拖入文件夹或连接 Git 仓库，不需要构建命令，输出目录用根目录。
+- **自己的服务器**：把文件放进任意静态目录（Nginx、Caddy 等）。
+
+部署后建议：
+
+1. 确认联系区显示的是你当前可用的联系方式（GitHub 或邮箱）；
+2. 打开页面检查一下移动端菜单和项目弹窗；
+3. 如果绑定了域名，可以把 `index.html` 里的 `og:` 信息补上完整网址和分享图。
+
+---
+
+Built with curiosity. 保留所有好奇。

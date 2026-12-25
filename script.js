@@ -1,0 +1,512 @@
+'use strict';
+
+/* ==========================================================================
+   Site configuration
+   --------------------------------------------------------------------------
+   部署前请把 email 改成你的真实邮箱。
+   github 和 wechat 可以留空；填上后，联系区会自动显示对应入口。
+   ========================================================================== */
+
+const SITE_CONFIG = {
+  email: '',
+  github: 'https://github.com/yxy-Alex',
+  wechat: ''
+};
+
+/* ==========================================================================
+   Project notes
+   ========================================================================== */
+
+const PROJECTS = {
+  audio: {
+    kicker: '01 / 双语音频播放器',
+    title: '把一段英文音频，变成可以跟读的双语素材。',
+    summary: '这是为了一个很小的问题做的：练习英语精听时，总在「听不清」和「找不到对应中文」之间来回切换。于是，我把它做成了一个单文件分发的桌面工具。',
+    points: [
+      '用本地 Whisper 识别英文音频',
+      '生成中文翻译，并合成左右声道的双语音频',
+      '支持跟读与句末两种模式，可调节中文滞后时间',
+      '导出 WAV / MP3 和双语 SRT 字幕',
+      '提供命令行批处理模式，方便一次处理多段音频'
+    ],
+    tags: ['C#', 'WinForms', 'Whisper', '双语 TTS', 'SRT']
+  },
+  pet: {
+    kicker: '02 / 桌宠小鲸鱼',
+    title: '一只住在桌面上的小鲸鱼女孩。',
+    summary: '起因很简单：想让桌面多一点生气。于是有了这只蓝色的小鲸鱼，她会走路、眨眼、吐泡泡，偶尔探出头来说一句话。',
+    points: [
+      '逐像素透明窗口，安静地待在桌面上',
+      '会自己散步、眨眼、吐泡泡，偶尔跳一下',
+      '可以拖拽到任意位置，右键还能「打个招呼」',
+      '一个 PowerShell 脚本就能跑起来，无需额外素材'
+    ],
+    tags: ['PowerShell', 'WinForms', '透明窗口', 'C#']
+  },
+  wallpaper: {
+    kicker: '03 / 林间光灵 · 动态壁纸',
+    title: '给桌面种一片会呼吸的森林。',
+    summary: '这是一次关于「循环」和「氛围」的练习：把 16 秒的画面做成没有接缝的循环，让光、影子和一只黑猫都有各自的节奏。',
+    points: [
+      '1920 × 1080、30fps、16 秒无缝循环',
+      '白色光灵漂浮，萤火与叶影轻轻明灭',
+      '黑猫藏在草丛里，会缓慢眨眼',
+      '作为动态壁纸播放，不修改系统的静态壁纸文件'
+    ],
+    tags: ['2D 动画', 'Electron', '无缝循环', '1920×1080']
+  }
+};
+
+/* ==========================================================================
+   Helpers
+   ========================================================================== */
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const isChineseTime = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23'
+});
+
+let toastTimer = 0;
+
+function showToast(message) {
+  const toast = $('#toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
+}
+
+/* ==========================================================================
+   Theme
+   ========================================================================== */
+
+function initTheme() {
+  const root = document.documentElement;
+  const button = $('#themeToggle');
+  const themeMeta = $('meta[name="theme-color"]');
+
+  function syncTheme() {
+    const isDark = root.dataset.theme === 'dark';
+    if (button) {
+      button.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+      button.setAttribute('title', isDark ? '切换到浅色模式' : '切换到深色模式');
+    }
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0e0e0c' : '#f1eee4');
+  }
+
+  syncTheme();
+
+  if (button) {
+    button.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('yxy-theme', root.dataset.theme);
+      } catch (error) {
+        /* localStorage 不可用时，主题切换依然生效。 */
+      }
+      syncTheme();
+    });
+  }
+}
+
+/* ==========================================================================
+   Contact details
+   ========================================================================== */
+
+function initContact() {
+  const email = (SITE_CONFIG.email || '').trim();
+
+  if (email) {
+    $$('[data-contact-email]').forEach((element) => {
+      element.hidden = false;
+    });
+    $$('[data-email]').forEach((element) => {
+      element.dataset.email = email;
+    });
+    $$('[data-email-text]').forEach((element) => {
+      element.textContent = email;
+    });
+    const emailButton = $('#emailButton');
+    const emailText = $('#emailText');
+    if (emailButton) emailButton.href = `mailto:${email}`;
+    if (emailText) emailText.href = `mailto:${email}`;
+  }
+
+  const github = (SITE_CONFIG.github || '').trim();
+  if (github) {
+    const row = $('[data-social="github"]');
+    const link = $('#githubLink');
+    if (row) row.hidden = false;
+    if (link) {
+      const clean = github.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      link.href = /^https?:\/\//.test(github) ? github : `https://${clean}`;
+      link.textContent = clean;
+    }
+  }
+
+  const wechat = (SITE_CONFIG.wechat || '').trim();
+  if (wechat) {
+    const row = $('[data-social="wechat"]');
+    const text = $('#wechatText');
+    if (row) row.hidden = false;
+    if (text) text.textContent = wechat;
+  }
+
+  const copyButton = $('#copyEmailButton');
+  if (copyButton) {
+    copyButton.addEventListener('click', async () => {
+      if (!email) {
+        showToast('邮箱还没有配置好，请稍后再试');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`邮箱已复制：${email}`);
+      } catch (error) {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          showToast(`邮箱已复制：${email}`);
+        } catch (fallbackError) {
+          showToast(`复制失败，请手动记下：${email}`);
+        }
+        helper.remove();
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   Mobile navigation
+   ========================================================================== */
+
+function initMenu() {
+  const toggle = $('#menuToggle');
+  const nav = $('#mainNav');
+  if (!toggle || !nav) return;
+
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+  function setOpen(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  }
+
+  toggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(!isOpen());
+  });
+
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!isOpen()) return;
+    if (nav.contains(event.target) || toggle.contains(event.target)) return;
+    setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) setOpen(false);
+  });
+}
+
+/* ==========================================================================
+   Scroll UI: header state, reading progress, year
+   ========================================================================== */
+
+function initScrollUi() {
+  const header = $('#siteHeader');
+  const progress = $('#scrollProgress');
+  const year = $('#year');
+  let scheduled = false;
+
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  function update() {
+    scheduled = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (header) header.classList.toggle('is-scrolled', scrollTop > 24);
+    if (progress) {
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0;
+      progress.style.width = `${(ratio * 100).toFixed(2)}%`;
+    }
+  }
+
+  function requestUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  update();
+}
+
+function initClock() {
+  const clock = $('#localTime');
+  if (!clock) return;
+
+  function tick() {
+    clock.textContent = isChineseTime.format(new Date());
+  }
+
+  tick();
+  window.setInterval(tick, 15000);
+}
+
+/* ==========================================================================
+   Scroll reveals + active navigation
+   ========================================================================== */
+
+function initReveal() {
+  const items = $$('[data-reveal]');
+  if (!items.length) return;
+
+  if (!('IntersectionObserver' in window) || prefersReducedMotion.matches) {
+    items.forEach((element) => element.classList.add('in-view'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, instance) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in-view');
+      instance.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+  items.forEach((element) => observer.observe(element));
+}
+
+function initActiveNav() {
+  const links = $$('.main-nav a[data-nav]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+
+  const visible = new Map();
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.nav))
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach((link) => {
+      const active = link.dataset.nav === id;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        visible.set(entry.target.id, entry.boundingClientRect.top);
+      } else {
+        visible.delete(entry.target.id);
+      }
+    });
+
+    if (!visible.size) return;
+    const [topId] = Array.from(visible.entries()).sort((a, b) => a[1] - b[1])[0];
+    setActive(topId);
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+/* ==========================================================================
+   Hero: cursor glow + gentle 3D tilt
+   ========================================================================== */
+
+function initHeroMotion() {
+  const hero = $('.hero');
+  const tilt = $('#heroTilt');
+  if (!hero) return;
+
+  const canAnimate = finePointer.matches && !prefersReducedMotion.matches;
+  if (!canAnimate) return;
+
+  let scheduled = false;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  hero.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(() => {
+      scheduled = false;
+      const rect = hero.getBoundingClientRect();
+      const x = ((pointerX - rect.left) / rect.width) * 100;
+      const y = ((pointerY - rect.top) / rect.height) * 100;
+      hero.style.setProperty('--mx', `${Math.max(0, Math.min(100, x)).toFixed(1)}%`);
+      hero.style.setProperty('--my', `${Math.max(0, Math.min(100, y)).toFixed(1)}%`);
+    });
+  });
+
+  if (tilt) {
+    tilt.addEventListener('pointermove', (event) => {
+      const rect = tilt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      tilt.style.transform = `perspective(1000px) rotateX(${(-y * 4.5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-2px)`;
+    });
+
+    tilt.addEventListener('pointerleave', () => {
+      tilt.style.transform = '';
+    });
+  }
+}
+
+/* ==========================================================================
+   Project dialog
+   ========================================================================== */
+
+function initProjectDialog() {
+  const dialog = $('#projectDialog');
+  const triggers = $$('[data-project]');
+  if (!dialog || !triggers.length) return;
+
+  if (typeof dialog.showModal !== 'function') {
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        window.location.hash = '#contact';
+      });
+    });
+    return;
+  }
+
+  const kicker = $('#dialogKicker');
+  const title = $('#dialogTitle');
+  const summary = $('#dialogSummary');
+  const list = $('#dialogList');
+  const tags = $('#dialogTags');
+  const closeButton = $('#dialogClose');
+  const contactLink = $('#dialogContact');
+
+  function fillList(element, values) {
+    if (!element) return;
+    element.replaceChildren();
+    values.forEach((value) => {
+      const item = document.createElement('li');
+      item.textContent = value;
+      element.appendChild(item);
+    });
+  }
+
+  function fillTags(element, values) {
+    if (!element) return;
+    element.replaceChildren();
+    values.forEach((value) => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = value;
+      element.appendChild(tag);
+    });
+  }
+
+  function openDialog(key) {
+    const project = PROJECTS[key];
+    if (!project) return;
+
+    if (kicker) kicker.textContent = project.kicker;
+    if (title) title.textContent = project.title;
+    if (summary) summary.textContent = project.summary;
+    fillList(list, project.points);
+    fillTags(tags, project.tags);
+
+    dialog.showModal();
+    document.body.classList.add('modal-open');
+    if (dialog.scrollTo) dialog.scrollTo(0, 0);
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => openDialog(trigger.dataset.project));
+  });
+
+  if (closeButton) {
+    closeButton.addEventListener('click', () => dialog.close());
+  }
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+  });
+
+  if (contactLink) {
+    contactLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      dialog.close();
+      window.setTimeout(() => {
+        const contact = $('#contact');
+        if (contact) {
+          contact.scrollIntoView({
+            behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+      }, 60);
+    });
+  }
+}
+
+/* ==========================================================================
+   Boot
+   ========================================================================== */
+
+function initSite() {
+  initTheme();
+  initContact();
+  initMenu();
+  initScrollUi();
+  initClock();
+  initReveal();
+  initActiveNav();
+  initHeroMotion();
+  initProjectDialog();
+
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      document.body.classList.add('is-loaded');
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSite);
+} else {
+  initSite();
+}
