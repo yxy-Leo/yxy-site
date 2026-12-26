@@ -1,4 +1,4 @@
-# yxy · 杨新宇的个人网站
+# yxy-Leo · 杨新宇的个人网站
 
 一个不依赖框架和构建工具的单页个人网站：纯 HTML / CSS / JavaScript，双击 `index.html` 就能运行。
 
@@ -25,8 +25,8 @@ yxy-site/
 │  ├─ favicon.svg
 │  ├─ yxy-mark.webp    首页的 Y 字母主视觉
 │  ├─ audio-cover.webp 双语音频播放器配图
-│  ├─ whale-pet.svg    桌宠小鲸鱼
 │  ├─ forest-spirits.webp 林间光灵壁纸配图
+│  ├─ life-game-cover.webp 生命游戏配图
 │  └─ snake-cover.webp 贪吃蛇项目配图
 ├─ preview/
 │  ├─ desktop.jpg      桌面端首页截图
@@ -34,23 +34,23 @@ yxy-site/
 └─ README.md
 ```
 
-## 上线前最需要改的 3 件事
+## 可以继续调整的地方
 
 ### 1. 联系方式
 
-当前联系区展示的是 GitHub 主页 `https://github.com/yxy-Leo`，没有公开邮箱。
+当前联系区展示的是 GitHub 主页 `https://github.com/yxy-Leo` 和邮箱 `yangxinyu20070912@qq.com`。
 
 打开 `script.js`，修改文件顶部的配置：
 
 ```js
 const SITE_CONFIG = {
-  email: '',                              // 填入真实邮箱后，会自动显示邮箱相关按钮
+  email: 'yangxinyu20070912@qq.com',     // 填入真实邮箱后，会自动显示邮箱相关按钮
   github: 'https://github.com/yxy-Leo',   // 填上后会自动显示 GitHub 入口
   wechat: ''                              // 填上后会自动显示微信号
 };
 ```
 
-邮箱按钮在 `index.html` 里默认是隐藏的；一旦在 `SITE_CONFIG.email` 填入真实地址，页面会自动显示“写信给我”、复制邮箱按钮和邮箱列表项。如果更换了 GitHub 用户名，记得同步修改 `index.html` 联系区里“来 GitHub 找我”按钮的链接。
+邮箱按钮在 `index.html` 里默认是隐藏的；`SITE_CONFIG.email` 填入地址后，页面会自动显示“写信给我”、复制邮箱按钮和邮箱列表项。如果更换了 GitHub 用户名，记得同步修改 `index.html` 联系区里“来 GitHub 找我”按钮的链接。
 
 ### 2. 文案
 
