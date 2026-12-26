@@ -26,7 +26,8 @@ yxy-site/
 │  ├─ yxy-mark.webp    首页的 Y 字母主视觉
 │  ├─ audio-cover.webp 双语音频播放器配图
 │  ├─ whale-pet.svg    桌宠小鲸鱼
-│  └─ forest-spirits.webp 林间光灵壁纸配图
+│  ├─ forest-spirits.webp 林间光灵壁纸配图
+│  └─ snake-cover.webp 贪吃蛇项目配图
 ├─ preview/
 │  ├─ desktop.jpg      桌面端首页截图
 │  └─ mobile.jpg       移动端首页截图
@@ -74,7 +75,7 @@ const SITE_CONFIG = {
 - 浅色 / 深色主题，跟随系统偏好并记住手动选择
 - 首页字母主视觉 3D 倾斜、鼠标跟随光晕
 - 滚动显现、顶部阅读进度、导航自动高亮
-- 三个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
+- 四个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
 - 配置邮箱后支持一键复制邮箱，带提示条
 - 移动端全宽下拉菜单
 - 支持 `prefers-reduced-motion`（减少动态效果）
