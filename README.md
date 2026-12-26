@@ -37,14 +37,14 @@ yxy-site/
 
 ### 1. 联系方式
 
-当前联系区展示的是 GitHub 主页 `https://github.com/yxy-Alex`，没有公开邮箱。
+当前联系区展示的是 GitHub 主页 `https://github.com/yxy-Leo`，没有公开邮箱。
 
 打开 `script.js`，修改文件顶部的配置：
 
 ```js
 const SITE_CONFIG = {
   email: '',                              // 填入真实邮箱后，会自动显示邮箱相关按钮
-  github: 'https://github.com/yxy-Alex',  // 填上后会自动显示 GitHub 入口
+  github: 'https://github.com/yxy-Leo',   // 填上后会自动显示 GitHub 入口
   wechat: ''                              // 填上后会自动显示微信号
 };
 ```

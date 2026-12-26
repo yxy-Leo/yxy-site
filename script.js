@@ -9,7 +9,7 @@
 
 const SITE_CONFIG = {
   email: '',
-  github: 'https://github.com/yxy-Alex',
+  github: 'https://github.com/yxy-Leo',
   wechat: ''
 };
 
