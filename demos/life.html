@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线体验 · 生命游戏 — yxy-Leo</title>
+  <meta name="description" content="生命游戏网页体验：按上下左右四邻域规则演化，支持随机重置、环绕边界、周期检测和逐代演化。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="demo-body">
+  <a class="skip-link" href="#demoMain">跳到演示</a>
+
+  <header class="demo-bar">
+    <div class="demo-container demo-bar-inner">
+      <a class="demo-back" href="../index.html#work"><span aria-hidden="true">←</span> 返回作品集</a>
+      <a class="demo-logo" href="../index.html">yxy-Leo <span>/ DEMO</span></a>
+      <button class="demo-theme" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换主题"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main class="demo-main" id="demoMain">
+    <div class="demo-container">
+      <header class="demo-head">
+        <p class="demo-kicker">03 / CELLULAR AUTOMATON · 在线体验</p>
+        <h1 class="demo-title">生命游戏</h1>
+        <p class="demo-lead">随机播下一半细胞，看它们按「上下左右四邻域」的规则一代代演化。这是你 C 语言课程作业的网页交互版，支持环绕边界、逐代可视化和周期检测。</p>
+      </header>
+
+      <div class="life-layout">
+        <div class="life-board-wrap">
+          <canvas class="life-canvas" id="lifeCanvas" width="720" height="432" role="img" aria-label="生命游戏棋盘：深色网格中的黄绿色活细胞"></canvas>
+        </div>
+
+        <aside class="life-side demo-panel" aria-label="生命游戏控制面板">
+          <div class="life-stats">
+            <div class="demo-stat"><span>代数</span><strong id="lifeGen">0</strong></div>
+            <div class="demo-stat"><span>活细胞</span><strong id="lifeLive">0</strong></div>
+            <div class="demo-stat"><span>状态</span><strong id="lifeState">暂停</strong></div>
+          </div>
+
+          <div class="life-controls">
+            <button class="demo-btn demo-btn--primary" id="lifeToggle" type="button">开始演化</button>
+            <button class="demo-btn" id="lifeStep" type="button">单步</button>
+            <button class="demo-btn" id="lifeRandom" type="button">随机重置</button>
+            <button class="demo-btn" id="lifeClear" type="button">清空</button>
+          </div>
+
+          <div class="life-options">
+            <label class="demo-switch">
+              <input type="checkbox" id="lifeWrap">
+              <span class="demo-switch-ui" aria-hidden="true"></span>
+              <span>环绕边界</span>
+            </label>
+            <label class="life-speed" for="lifeSpeed">
+              <span class="life-speed-head"><span>演化速度</span><output id="lifeSpeedOut">8 代/秒</output></span>
+              <input class="demo-range" id="lifeSpeed" type="range" min="1" max="30" value="8">
+            </label>
+          </div>
+
+          <div class="demo-callout">
+            <strong>当前规则</strong><br>
+            每个格子只统计上下左右四个邻居；活细胞有 2 或 3 个邻居时存活，死细胞有 3 个邻居时出生。检测到周期 1 或 2 的稳定状态会自动暂停。
+          </div>
+
+          <p class="demo-note">演示棋盘为 30 × 18，方便在网页上观察。原 C 版支持 1–100 行/列、0–1000 代，并用宏开关切换 <strong>WRAP</strong> 和 <strong>VISUAL</strong>。</p>
+        </aside>
+      </div>
+
+      <footer class="demo-foot">
+        <a href="../index.html#work">← 回到作品集</a>
+        <span>生命游戏 · 在线体验</span>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="demo-container demo-note">这个演示需要启用 JavaScript 才能演化。</p></noscript>
+  <script src="demo.js"></script>
+  <script src="life.js"></script>
+</body>
+</html>

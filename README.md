@@ -1,6 +1,6 @@
 # yxy-Leo · 杨新宇的个人网站
 
-一个不依赖框架和构建工具的单页个人网站：纯 HTML / CSS / JavaScript，双击 `index.html` 就能运行。
+一个不依赖框架和构建工具的单页个人网站：纯 HTML / CSS / JavaScript。首页可以直接打开，四个作品都配有可以点击进入的网页互动体验。
 
 ## 先看效果
 
@@ -14,6 +14,8 @@ python -m http.server 8765
 
 如果想在截图或录屏时关闭动效，可以在网址后面加 `?still=1`，例如：`http://127.0.0.1:8765/?still=1`。
 
+如果想直接看四个作品的在线体验，可以从首页作品卡片上的「试听演示 / 播放壁纸 / 开始演化 / 开始游戏」进入，也可以直接打开 `demos/` 里的对应页面。
+
 ## 文件结构
 
 ```
@@ -21,18 +23,38 @@ yxy-site/
 ├─ index.html          页面内容：关于、作品、工具、自留地、联系
 ├─ styles.css          全部样式：主题色、排版、响应式、动效
 ├─ script.js           交互：主题切换、滚动显现、项目弹窗、复制邮箱等
+├─ demos/              四个作品的在线体验页
+│  ├─ audio.html / audio.js         双语音频播放器体验
+│  ├─ wallpaper.html / wallpaper.js 动态壁纸体验
+│  ├─ life.html / life.js           生命游戏体验
+│  ├─ snake.html / snake.js         贪吃蛇体验
+│  ├─ demo.css                      体验页共享样式
+│  └─ demo.js                       体验页主题切换
 ├─ assets/
 │  ├─ favicon.svg
 │  ├─ yxy-mark.webp    首页的 Y 字母主视觉
 │  ├─ audio-cover.webp 双语音频播放器配图
 │  ├─ forest-spirits.webp 林间光灵壁纸配图
 │  ├─ life-game-cover.webp 生命游戏配图
-│  └─ snake-cover.webp 贪吃蛇项目配图
+│  ├─ snake-cover.webp 贪吃蛇项目配图
+│  ├─ audio-demo.mp3   双语音频体验页使用的测试样本
+│  └─ forest-spirits-wallpaper.mp4 动态壁纸体验页使用的 16 秒原片
 ├─ preview/
 │  ├─ desktop.jpg      桌面端首页截图
 │  └─ mobile.jpg       移动端首页截图
 └─ README.md
 ```
+
+## 在线体验
+
+四个作品都可以从首页卡片进入，也可以直接访问：
+
+- `demos/audio.html`：双语音频播放器。使用项目里的测试样本，支持双耳 / 仅中文 / 仅英文和左右声道音量。
+- `demos/wallpaper.html`：林间光灵动态壁纸。播放 16 秒循环原片，支持暂停、重播和全屏。
+- `demos/life.html`：生命游戏网页版。按四邻域规则演化，支持随机重置、环绕边界、速度调节和周期检测。
+- `demos/snake.html`：贪吃蛇网页版。35 × 21 场地、23 个抽象头像、金色边框食物、红色边框危险方块和越来越快的节奏。
+
+这些是网页互动体验：音频使用 `assets/audio-demo.mp3`，贪吃蛇用抽象头像代替真实同学头像；桌面版原程序不随网页分发。
 
 ## 可以继续调整的地方
 
@@ -76,6 +98,7 @@ const SITE_CONFIG = {
 - 首页字母主视觉 3D 倾斜、鼠标跟随光晕
 - 滚动显现、顶部阅读进度、导航自动高亮
 - 四个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
+- 四个作品都可以在线体验：分声道试听、动态壁纸视频、生命游戏、网页贪吃蛇
 - 配置邮箱后支持一键复制邮箱，带提示条
 - 移动端全宽下拉菜单
 - 支持 `prefers-reduced-motion`（减少动态效果）

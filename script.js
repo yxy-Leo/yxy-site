@@ -28,7 +28,8 @@ const PROJECTS = {
       '导出 WAV / MP3 和双语 SRT 字幕',
       '提供命令行批处理模式，方便一次处理多段音频'
     ],
-    tags: ['C#', 'WinForms', 'Whisper', '双语 TTS', 'SRT']
+    tags: ['C#', 'WinForms', 'Whisper', '双语 TTS', 'SRT'],
+    demo: 'demos/audio.html'
   },
   wallpaper: {
     kicker: '02 / 林间光灵 · 动态壁纸',
@@ -40,7 +41,8 @@ const PROJECTS = {
       '黑猫藏在草丛里，会缓慢眨眼',
       '作为动态壁纸播放，不修改系统的静态壁纸文件'
     ],
-    tags: ['2D 动画', 'Electron', '无缝循环', '1920×1080']
+    tags: ['2D 动画', 'Electron', '无缝循环', '1920×1080'],
+    demo: 'demos/wallpaper.html'
   },
   life: {
     kicker: '03 / 生命游戏',
@@ -56,7 +58,8 @@ const PROJECTS = {
       'Windows 使用 Sleep、POSIX 使用 usleep，做了跨平台处理',
       '已知取舍：逐代可视化与周期检测目前不能同时开启，下一版想把它们拆成独立开关'
     ],
-    tags: ['C 语言', '细胞自动机', '四邻域', '周期检测']
+    tags: ['C 语言', '细胞自动机', '四邻域', '周期检测'],
+    demo: 'demos/life.html'
   },
   snake: {
     kicker: '04 / 贪吃蛇 · 同学头像版',
@@ -70,7 +73,8 @@ const PROJECTS = {
       '方向键移动，P 暂停 / 继续，R 重开，ESC 退出',
       'Windows 10 及以上，未签名程序；系统提示时点「更多信息 → 仍要运行」'
     ],
-    tags: ['23 位同学头像', '全屏游戏', '动态难度', 'Windows 10+']
+    tags: ['23 位同学头像', '全屏游戏', '动态难度', 'Windows 10+'],
+    demo: 'demos/snake.html'
   }
 };
 
@@ -430,6 +434,7 @@ function initProjectDialog() {
   const tags = $('#dialogTags');
   const closeButton = $('#dialogClose');
   const contactLink = $('#dialogContact');
+  const demoLink = $('#dialogDemo');
 
   function fillList(element, values) {
     if (!element) return;
@@ -461,6 +466,14 @@ function initProjectDialog() {
     if (summary) summary.textContent = project.summary;
     fillList(list, project.points);
     fillTags(tags, project.tags);
+    if (demoLink) {
+      if (project.demo) {
+        demoLink.href = project.demo;
+        demoLink.hidden = false;
+      } else {
+        demoLink.hidden = true;
+      }
+    }
 
     dialog.showModal();
     document.body.classList.add('modal-open');

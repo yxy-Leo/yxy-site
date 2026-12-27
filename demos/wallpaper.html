@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线体验 · 林间光灵动态壁纸 — yxy-Leo</title>
+  <meta name="description" content="林间光灵动态壁纸网页体验：16 秒无缝循环的森林光影，可以直接播放和全屏观看。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="demo-body">
+  <a class="skip-link" href="#demoMain">跳到演示</a>
+
+  <header class="demo-bar">
+    <div class="demo-container demo-bar-inner">
+      <a class="demo-back" href="../index.html#work"><span aria-hidden="true">←</span> 返回作品集</a>
+      <a class="demo-logo" href="../index.html">yxy-Leo <span>/ DEMO</span></a>
+      <button class="demo-theme" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换主题"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main class="demo-main" id="demoMain">
+    <div class="demo-container">
+      <header class="demo-head">
+        <p class="demo-kicker">02 / MOTION LOOP · 在线体验</p>
+        <h1 class="demo-title">林间光灵<br><em>动态壁纸</em></h1>
+        <p class="demo-lead">一片会呼吸的森林：光灵漂浮、萤火明灭、叶子轻摆，还有一只黑猫在偷偷眨眼。这里是项目里的 16 秒无缝循环原片。</p>
+      </header>
+
+      <section aria-label="林间光灵动态壁纸演示">
+        <div class="wallpaper-stage" id="wallpaperStage">
+          <video id="wallpaperVideo" poster="../assets/forest-spirits.webp" muted loop playsinline preload="metadata" aria-label="林间光灵动态壁纸循环画面">
+            <source src="../assets/forest-spirits-wallpaper.mp4" type="video/mp4">
+          </video>
+          <span class="wallpaper-chip">16s · 无缝循环</span>
+        </div>
+
+        <div class="wallpaper-controls">
+          <button class="demo-btn demo-btn--primary" id="wallpaperToggle" type="button">暂停</button>
+          <button class="demo-btn" id="wallpaperReplay" type="button">重播</button>
+          <button class="demo-btn" id="wallpaperFull" type="button">全屏</button>
+          <span class="wallpaper-meta">1920 × 1080 · 30 fps · 无声音</span>
+        </div>
+        <p class="demo-note" id="wallpaperStatus">点击视频画面或下方按钮控制播放；进入全屏可以更沉浸地看完整的 16 秒循环。</p>
+      </section>
+
+      <footer class="demo-foot">
+        <a href="../index.html#work">← 回到作品集</a>
+        <span>林间光灵 · 在线体验</span>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="demo-container demo-note">这个演示需要启用 JavaScript 才能控制视频。</p></noscript>
+  <script src="demo.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>

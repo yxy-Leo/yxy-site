@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线试玩 · 贪吃蛇 · 同学头像版 — yxy-Leo</title>
+  <meta name="description" content="贪吃蛇 · 同学头像版网页试玩：抽象头像、金色边框食物、红色危险方块，35 × 21 场地。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="demo-body">
+  <a class="skip-link" href="#demoMain">跳到演示</a>
+
+  <header class="demo-bar">
+    <div class="demo-container demo-bar-inner">
+      <a class="demo-back" href="../index.html#work"><span aria-hidden="true">←</span> 返回作品集</a>
+      <a class="demo-logo" href="../index.html">yxy-Leo <span>/ DEMO</span></a>
+      <button class="demo-theme" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换主题"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main class="demo-main" id="demoMain">
+    <div class="demo-container">
+      <header class="demo-head">
+        <p class="demo-kicker">04 / DESKTOP GAME · 在线体验</p>
+        <h1 class="demo-title">贪吃蛇<br><em>同学头像版</em></h1>
+        <p class="demo-lead">用方向键收集下一位同学的头像，同时躲开满场乱飞的危险方块。网页版把真实同学头像换成了抽象头像，但保留了金色食物、红色危险方块和越来越快的节奏。</p>
+      </header>
+
+      <div class="snake-layout">
+        <div class="snake-board-col">
+          <div class="snake-hud">
+            <span>收集 <strong id="snakeCollected">0 / 23</strong></span>
+            <span>长度 <strong id="snakeLength">1</strong></span>
+            <span>危险 <strong id="snakeDanger">1</strong></span>
+            <span class="snake-status" id="snakeStatus" role="status" aria-live="polite">等待开始</span>
+          </div>
+          <div class="snake-stage">
+            <canvas class="snake-canvas" id="snakeCanvas" width="1120" height="672" role="img" aria-label="贪吃蛇游戏棋盘，深色网格中有头像方块组成的蛇"></canvas>
+            <div class="snake-overlay" id="snakeOverlay">
+              <div>
+                <p class="snake-overlay-kicker">35 × 21 场地</p>
+                <strong id="snakeOverlayTitle">按方向键开始</strong>
+                <p id="snakeOverlayText">方向键 / WASD 移动 · P 暂停 · R 重开</p>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">网页体验版使用抽象头像；原版是 Windows 全屏程序，内置 23 位同学的真实头像。</p>
+        </div>
+
+        <aside class="snake-side demo-panel" aria-label="贪吃蛇控制面板">
+          <div class="snake-side-block">
+            <p class="snake-side-label">方向控制</p>
+            <div class="snake-dpad" aria-label="方向键">
+              <button type="button" data-dir="up" aria-label="向上">↑</button>
+              <button type="button" data-dir="left" aria-label="向左">←</button>
+              <button type="button" data-dir="down" aria-label="向下">↓</button>
+              <button type="button" data-dir="right" aria-label="向右">→</button>
+            </div>
+          </div>
+
+          <div class="snake-actions">
+            <button class="demo-btn demo-btn--primary" id="snakePrimary" type="button">开始游戏</button>
+            <button class="demo-btn" id="snakeRestart" type="button" aria-label="重置到开始画面">重置</button>
+          </div>
+
+          <div class="snake-legend">
+            <p><span class="legend-swatch legend-swatch--gold" aria-hidden="true"></span>金色边框：下一位同学</p>
+            <p><span class="legend-swatch legend-swatch--red" aria-hidden="true"></span>红色边框：危险方块</p>
+            <p>撞到墙、自己或危险方块都会结束。</p>
+          </div>
+
+          <div class="demo-callout">
+            时间越久，危险方块越多、飞得越快；23 位同学按固定顺序出现一遍之后，才开始随机重复。
+          </div>
+        </aside>
+      </div>
+
+      <footer class="demo-foot">
+        <a href="../index.html#work">← 回到作品集</a>
+        <span>贪吃蛇 · 在线试玩</span>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="demo-container demo-note">这个演示需要启用 JavaScript 才能开始游戏。</p></noscript>
+  <script src="demo.js"></script>
+  <script src="snake.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线体验 · 双语音频播放器 — yxy-Leo</title>
+  <meta name="description" content="双语音频播放器网页体验：左耳中文、右耳英文，支持双耳 / 仅中文 / 仅英文切换。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="demo-body">
+  <a class="skip-link" href="#demoMain">跳到演示</a>
+
+  <header class="demo-bar">
+    <div class="demo-container demo-bar-inner">
+      <a class="demo-back" href="../index.html#work"><span aria-hidden="true">←</span> 返回作品集</a>
+      <a class="demo-logo" href="../index.html">yxy-Leo <span>/ DEMO</span></a>
+      <button class="demo-theme" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换主题"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main class="demo-main" id="demoMain">
+    <div class="demo-container">
+      <header class="demo-head">
+        <p class="demo-kicker">01 / AUDIO TOOL · 在线体验</p>
+        <h1 class="demo-title">双语音频<br><em>播放器</em></h1>
+        <p class="demo-lead">左耳中文，右耳英文。先听一段项目里的真实样本，再切换「双耳 / 仅中文 / 仅英文」，感受同一段音频里的两条语言轨道。</p>
+      </header>
+
+      <section class="demo-panel audio-panel" aria-label="双语音频演示播放器">
+        <div class="audio-art-wrap">
+          <img class="audio-art" src="../assets/audio-cover.webp" width="1280" height="800" alt="黄绿色与橙色的双音轨波形抽象插画">
+          <div class="audio-channels" aria-hidden="true"><span>左耳 · 中文</span><span>右耳 · 英文</span></div>
+        </div>
+
+        <div class="audio-console">
+          <div class="audio-topline">
+            <span class="audio-status" id="audioStatus" aria-live="polite">示例音频</span>
+            <span>DUAL CHANNEL · MP3</span>
+          </div>
+
+          <audio id="audio" preload="metadata" src="../assets/audio-demo.mp3" hidden></audio>
+
+          <div class="audio-main">
+            <button class="audio-play" id="audioPlay" type="button" aria-label="播放">▶</button>
+            <div class="audio-timeline">
+              <input class="demo-range audio-progress" id="audioProgress" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+              <div class="audio-times"><span id="audioCurrent">0:00</span><span id="audioDuration">0:00</span></div>
+            </div>
+          </div>
+
+          <div class="audio-row">
+            <div class="audio-modes" role="group" aria-label="选择声道模式">
+              <button type="button" data-audio-mode="both" aria-pressed="true">双耳</button>
+              <button type="button" data-audio-mode="zh" aria-pressed="false">仅中文</button>
+              <button type="button" data-audio-mode="en" aria-pressed="false">仅英文</button>
+            </div>
+            <button class="demo-btn" id="audioRestart" type="button">从头播放</button>
+          </div>
+
+          <div class="audio-volumes">
+            <label for="zhVolume"><span class="audio-dot audio-dot--zh" aria-hidden="true"></span>中文（左声道）</label>
+            <input class="demo-range" id="zhVolume" type="range" min="0" max="100" value="85" aria-label="中文声道音量">
+            <label for="enVolume"><span class="audio-dot audio-dot--en" aria-hidden="true"></span>英文（右声道）</label>
+            <input class="demo-range" id="enVolume" type="range" min="0" max="100" value="85" aria-label="英文声道音量">
+          </div>
+
+          <p class="audio-version">网页体验版 · 左耳中文 / 右耳英文；桌面版支持本地 Whisper 识别、翻译和导出双语 SRT。</p>
+        </div>
+      </section>
+
+      <p class="demo-note">这是项目自带的测试音频。桌面版可以从任意英文音频开始，自动生成双语轨道；网页体验主要演示“双语分声道播放 / 单耳核对”的听感。</p>
+
+      <footer class="demo-foot">
+        <a href="../index.html#work">← 回到作品集</a>
+        <span>双语音频播放器 · 在线体验</span>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="demo-container demo-note">这个演示需要启用 JavaScript 才能播放。</p></noscript>
+  <script src="demo.js"></script>
+  <script src="audio.js"></script>
+</body>
+</html>
