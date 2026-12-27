@@ -297,7 +297,7 @@
 
   var snake = [];
   var direction = null;
-  var nextDirection = null;
+  var directionQueue = [];
   var collectedAvatars = [];
   var collectedTotal = 0;
   var food = null;
@@ -455,7 +455,7 @@
     }
     snake = [{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }];
     direction = null;
-    nextDirection = null;
+    directionQueue = [];
     collectedAvatars = [];
     collectedTotal = 0;
     food = null;
@@ -485,7 +485,7 @@
       running = true;
       paused = false;
       direction = initialDirection || DIRS.right;
-      nextDirection = null;
+      directionQueue = [];
       elapsed = 0;
       snakeAccumulator = 0;
       dangerAccumulator = 0;
@@ -548,23 +548,23 @@
       startGame(dir);
       return;
     }
-    var base = nextDirection || direction;
+    var base = directionQueue.length ? directionQueue[directionQueue.length - 1] : direction;
+    if (base && base.x === dir.x && base.y === dir.y) return;
+    if (base && base.x === -dir.x && base.y === -dir.y) return;
     if (paused) {
-      if (base && base.x === -dir.x && base.y === -dir.y) return;
-      nextDirection = dir;
+      if (directionQueue.length < 2) directionQueue.push(dir);
       resumeGame();
       return;
     }
     if (!running) return;
-    if (base && base.x === -dir.x && base.y === -dir.y) return;
-    nextDirection = dir;
+    if (directionQueue.length >= 2) return;
+    directionQueue.push(dir);
   }
 
   function stepSnake() {
     if (!running || over) return;
-    if (nextDirection) {
-      direction = nextDirection;
-      nextDirection = null;
+    if (directionQueue.length) {
+      direction = directionQueue.shift();
     }
     if (!direction) return;
 
