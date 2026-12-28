@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留下世界一帧 · 上传与审核 — yxy-Leo</title>
+  <meta name="description" content="留下世界一帧摄影集投稿页：访客上传照片并填写署名和日期，站长登录后上传自己的照片并审核访客投稿。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../demos/demo.css">
+  <link rel="stylesheet" href="photography.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="demo-body">
+  <a class="skip-link" href="#demoMain">跳到主要内容</a>
+
+  <header class="demo-bar">
+    <div class="demo-container demo-bar-inner">
+      <a class="demo-back" href="../index.html#photography"><span aria-hidden="true">←</span> 返回摄影集</a>
+      <a class="demo-logo" href="../index.html">yxy-Leo <span>/ PHOTOGRAPHY</span></a>
+      <button class="demo-theme" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换主题"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main class="demo-main" id="demoMain">
+    <div class="demo-container">
+      <header class="demo-head">
+        <p class="demo-kicker">PHOTOGRAPHY / 留下世界一帧</p>
+        <h1 class="demo-title">留下一帧<br><em>给世界。</em></h1>
+        <p class="demo-lead">访客可以直接投稿；站长登录后可以上传自己的照片，并审核访客投递。访客的照片会先进入待审核区，通过后才会出现在摄影集里。</p>
+      </header>
+
+      <div class="photo-contribute-layout">
+        <section class="demo-panel photo-submit-card" id="visitor" aria-labelledby="visitorFormTitle">
+          <div class="photo-card-head">
+            <div>
+              <p class="photo-eyebrow">GUEST SUBMISSION</p>
+              <h2 class="photo-card-title" id="visitorFormTitle">访客投稿</h2>
+            </div>
+            <span class="photo-pill">审核后展示</span>
+          </div>
+
+          <form class="photo-form" id="visitorForm" novalidate>
+            <div class="photo-form-grid">
+              <div class="photo-field">
+                <label for="visitorName">署名<span class="photo-required">*</span></label>
+                <input class="photo-input" id="visitorName" name="credit_name" type="text" maxlength="60" autocomplete="name" placeholder="你希望照片上怎么署名？" required>
+              </div>
+              <div class="photo-field">
+                <label for="visitorDate">拍摄日期<span class="photo-required">*</span></label>
+                <input class="photo-input" id="visitorDate" name="taken_date" type="date" required>
+              </div>
+            </div>
+
+            <div class="photo-field">
+              <label for="visitorFile">照片<span class="photo-required">*</span></label>
+              <input class="photo-file" id="visitorFile" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required>
+              <span class="photo-field-note">支持 JPG / PNG / WebP / AVIF，单张不超过 15 MB。请确认照片里没有你不想公开的隐私信息。</span>
+            </div>
+
+            <div class="photo-field">
+              <label for="visitorTitle">标题<span class="photo-required">(可选)</span></label>
+              <input class="photo-input" id="visitorTitle" name="title" type="text" maxlength="80" placeholder="比如：下午四点的操场">
+            </div>
+
+            <div class="photo-field">
+              <label for="visitorCaption">一句话说明<span class="photo-required">(可选)</span></label>
+              <textarea class="photo-textarea" id="visitorCaption" name="caption" maxlength="300" placeholder="那一帧里，发生了什么？"></textarea>
+            </div>
+
+            <label class="photo-consent">
+              <input type="checkbox" id="visitorConsent" required>
+              <span>我确认这张照片由我拍摄或我有权分享，并同意站长在审核通过后在本网站公开展示；我知道照片可能带有拍摄设备写入的定位等信息。</span>
+            </label>
+
+            <div class="photo-form-actions">
+              <button class="demo-btn demo-btn--primary" id="visitorSubmit" type="submit">投递这一帧</button>
+            </div>
+            <p class="photo-message" id="visitorMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="demo-panel photo-rules" aria-labelledby="photoRulesTitle">
+          <p class="photo-eyebrow">HOW IT WORKS</p>
+          <h2 class="photo-rules-title" id="photoRulesTitle">你来留一帧，<br><em>我来正式收藏。</em></h2>
+          <ol class="photo-rules-list">
+            <li><span><strong>署名和日期是必填的。</strong>日期填写拍摄那天，署名用你希望显示的名字。</span></li>
+            <li><span><strong>访客照片会先待审核。</strong>站长会在后台看到投稿，确认后再公开。</span></li>
+            <li><span><strong>我的照片和访客照片分开存放。</strong>不会混在一起，各自展示。</span></li>
+            <li><span><strong>照片会公开展示。</strong>请不要上传你不希望被公开的隐私信息。</span></li>
+          </ol>
+          <p class="photo-rules-note">摄影集叫「留下世界一帧」。不按技术挑片，只收那些让人想停一下的画面。</p>
+        </aside>
+      </div>
+
+      <section class="photo-owner" id="owner" aria-labelledby="ownerTitle">
+        <div class="photo-owner-head">
+          <div>
+            <p class="photo-eyebrow">OWNER</p>
+            <h2 class="photo-card-title" id="ownerTitle">站长后台</h2>
+          </div>
+          <p class="photo-owner-lead">上传自己的照片会直接展示；访客投稿在这里审核，通过后才会出现在摄影集里。</p>
+        </div>
+
+        <div id="ownerSignedOut">
+          <section class="demo-panel photo-login-panel" aria-label="站长登录">
+            <div class="photo-card-head">
+              <div>
+                <p class="photo-eyebrow">OWNER LOGIN</p>
+                <h3 class="photo-card-title">登录后台</h3>
+              </div>
+            </div>
+            <form class="photo-form" id="ownerLoginForm" novalidate>
+              <div class="photo-form-grid">
+                <div class="photo-field">
+                  <label for="ownerLoginEmail">站长邮箱</label>
+                  <input class="photo-input" id="ownerLoginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+                </div>
+                <div class="photo-field">
+                  <label for="ownerLoginPassword">密码</label>
+                  <input class="photo-input" id="ownerLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="站长密码" required>
+                </div>
+              </div>
+              <div class="photo-form-actions">
+                <button class="demo-btn demo-btn--primary" id="ownerLoginSubmit" type="submit">登录后台</button>
+              </div>
+              <p class="photo-message" id="ownerLoginMessage" role="status" aria-live="polite"></p>
+            </form>
+            <p class="photo-login-note">仅站长需要登录。若尚未设置账号，请在 Supabase 的 <code>Authentication → Users</code> 里添加站长邮箱和密码，再回到这里登录。</p>
+          </section>
+        </div>
+
+        <div id="ownerSignedIn" hidden>
+          <div class="photo-owner-bar">
+            <p class="photo-owner-user">当前登录：<strong id="ownerCurrentEmail"></strong></p>
+            <button class="demo-btn" id="ownerLogout" type="button">退出登录</button>
+          </div>
+
+          <div class="photo-owner-area">
+            <section class="demo-panel photo-form-card" aria-labelledby="ownerUploadTitle">
+              <div class="photo-card-head">
+                <div>
+                  <p class="photo-eyebrow">OWNER UPLOAD</p>
+                  <h3 class="photo-card-title" id="ownerUploadTitle">上传我的照片</h3>
+                </div>
+                <span class="photo-pill">立即展示</span>
+              </div>
+              <form class="photo-form" id="ownerUploadForm" novalidate>
+                <div class="photo-form-grid">
+                  <div class="photo-field">
+                    <label for="ownerName">署名<span class="photo-required">*</span></label>
+                    <input class="photo-input" id="ownerName" name="credit_name" type="text" maxlength="60" required>
+                  </div>
+                  <div class="photo-field">
+                    <label for="ownerDate">拍摄日期<span class="photo-required">*</span></label>
+                    <input class="photo-input" id="ownerDate" name="taken_date" type="date" required>
+                  </div>
+                </div>
+                <div class="photo-field">
+                  <label for="ownerFile">照片<span class="photo-required">*</span></label>
+                  <input class="photo-file" id="ownerFile" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required>
+                  <span class="photo-field-note">JPG / PNG / WebP / AVIF，单张不超过 15 MB。照片会存放在公开的站长目录里。</span>
+                </div>
+                <div class="photo-field">
+                  <label for="ownerTitle">标题<span class="photo-required">(可选)</span></label>
+                  <input class="photo-input" id="ownerTitle" name="title" type="text" maxlength="80">
+                </div>
+                <div class="photo-field">
+                  <label for="ownerCaption">一句话说明<span class="photo-required">(可选)</span></label>
+                  <textarea class="photo-textarea" id="ownerCaption" name="caption" maxlength="300"></textarea>
+                </div>
+                <div class="photo-form-actions">
+                  <button class="demo-btn demo-btn--primary" id="ownerUploadSubmit" type="submit">发布到摄影集</button>
+                </div>
+                <p class="photo-message" id="ownerUploadMessage" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section class="demo-panel photo-pending-panel" aria-labelledby="pendingTitle">
+              <div class="photo-pending-head">
+                <div>
+                  <p class="photo-eyebrow">MODERATION</p>
+                  <h3 class="photo-card-title" id="pendingTitle">待审核投稿</h3>
+                </div>
+                <div class="photo-pending-head-actions">
+                  <span class="photo-pending-count" id="ownerPendingCount">加载中…</span>
+                  <button class="demo-btn" id="ownerRefresh" type="button">刷新</button>
+                </div>
+              </div>
+              <div class="photo-pending-list" id="ownerPendingList"></div>
+              <p class="photo-empty photo-empty--owner" id="ownerPendingEmpty" hidden>目前没有待审核的访客投稿。</p>
+              <p class="photo-message" id="ownerPendingMessage" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="demo-foot">
+        <a href="../index.html#photography">← 回到摄影集</a>
+        <span>留下世界一帧 · 上传与审核</span>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="demo-container demo-note">这个页面需要启用 JavaScript 才能上传和审核照片。</p></noscript>
+  <script src="../assets/vendor/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="../demos/demo.js"></script>
+  <script src="contribute.js"></script>
+</body>
+</html>

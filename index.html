@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="photography/photography.css">
   <script>
     (function () {
       var root = document.documentElement;
@@ -50,7 +51,8 @@
       <a href="#work" data-nav="work"><span>02</span>作品</a>
       <a href="#toolbox" data-nav="toolbox"><span>03</span>工具</a>
       <a href="#notes" data-nav="notes"><span>04</span>自留地</a>
-      <a href="#contact" data-nav="contact"><span>05</span>联系</a>
+      <a href="#photography" data-nav="photography"><span>05</span>摄影</a>
+      <a href="#contact" data-nav="contact"><span>06</span>联系</a>
     </nav>
 
     <div class="header-tools">
@@ -476,12 +478,63 @@
       </div>
     </section>
 
+    <!-- ==================== PHOTOGRAPHY ==================== -->
+    <section class="section photography" id="photography" aria-labelledby="photographyTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-index">05 / PHOTOGRAPHY</p>
+            <h2 class="section-title" id="photographyTitle">留下世界<em>一帧。</em></h2>
+          </div>
+          <p class="section-head-note">有些瞬间不适合写成长篇，就留一张照片吧。这里是我和路过的人一起攒下的摄影集。</p>
+        </div>
+
+        <div class="photo-intro" data-reveal>
+          <div class="photo-intro-copy">
+            <p>不按技术挑片，只收那些“我确实想停一下”的画面。我的照片和访客投稿分开存放、分开展示；访客照片会先经过审核，再出现在这里。</p>
+          </div>
+          <div class="photo-actions">
+            <a class="btn btn-accent" href="photography/contribute.html">我也留下一帧 <span aria-hidden="true">↗</span></a>
+            <a class="photo-admin-link" href="photography/contribute.html#owner">站长入口</a>
+          </div>
+        </div>
+
+        <section class="photo-group" aria-labelledby="photoOwnerTitle" data-reveal>
+          <div class="photo-group-head">
+            <div>
+              <p class="photo-group-label">OWNER / 我的镜头</p>
+              <h3 class="photo-group-title" id="photoOwnerTitle">我的镜头</h3>
+            </div>
+            <p class="photo-group-note"><span id="photoOwnerCount">加载中…</span></p>
+          </div>
+          <div class="photo-grid" id="photoOwnerGrid"></div>
+          <p class="photo-empty" id="photoOwnerEmpty" hidden>这里还空着。第一帧，可能就在今天。</p>
+          <p class="photo-status" id="photoOwnerStatus" role="status" aria-live="polite">正在加载摄影集…</p>
+          <button class="btn btn-ghost photo-more" id="photoOwnerMore" type="button" hidden>加载更多</button>
+        </section>
+
+        <section class="photo-group photo-group--visitors" aria-labelledby="photoVisitorTitle" data-reveal>
+          <div class="photo-group-head">
+            <div>
+              <p class="photo-group-label">GUESTS / 访客投稿</p>
+              <h3 class="photo-group-title" id="photoVisitorTitle">访客的一帧</h3>
+            </div>
+            <p class="photo-group-note"><span id="photoVisitorCount">加载中…</span> · 署名与日期由投稿人填写 · 站长审核后展示</p>
+          </div>
+          <div class="photo-grid" id="photoVisitorGrid"></div>
+          <p class="photo-empty" id="photoVisitorEmpty" hidden>还没有访客留下照片。你可以是第一个。</p>
+          <p class="photo-status" id="photoVisitorStatus" role="status" aria-live="polite">正在加载摄影集…</p>
+          <button class="btn btn-ghost photo-more" id="photoVisitorMore" type="button" hidden>加载更多</button>
+        </section>
+      </div>
+    </section>
+
     <!-- ==================== CONTACT ==================== -->
     <section class="section contact" id="contact" aria-labelledby="contactTitle">
       <div class="container">
         <div class="contact-card" data-reveal>
           <div class="contact-head">
-            <p class="section-index">05 / SAY HI</p>
+            <p class="section-index">06 / SAY HI</p>
             <p class="contact-avail"><i aria-hidden="true"></i> 开放交流</p>
           </div>
           <div class="contact-grid">
@@ -528,6 +581,22 @@
     </div>
   </footer>
 
+  <!-- ==================== PHOTO LIGHTBOX ==================== -->
+  <dialog class="photo-lightbox" id="photoLightbox" aria-labelledby="photoLightboxCredit">
+    <div class="photo-lightbox-inner">
+      <button class="dialog-close" id="photoLightboxClose" type="button" aria-label="关闭照片">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img class="photo-lightbox-image" id="photoLightboxImage" alt="" decoding="async">
+      <div class="photo-lightbox-meta">
+        <strong class="photo-lightbox-credit" id="photoLightboxCredit"></strong>
+        <time class="photo-lightbox-date" id="photoLightboxDate"></time>
+        <p class="photo-lightbox-title" id="photoLightboxTitle" hidden></p>
+        <p class="photo-lightbox-caption" id="photoLightboxCaption" hidden></p>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ==================== PROJECT DIALOG ==================== -->
   <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
     <div class="dialog-inner">
@@ -553,5 +622,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
+  <script src="assets/vendor/supabase.min.js"></script>
+  <script src="photography/config.js"></script>
+  <script src="photography/gallery-home.js"></script>
 </body>
 </html>

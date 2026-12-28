@@ -1,0 +1,743 @@
+/* ==========================================================================
+   ｜留下世界一帧｜摄影集
+   ========================================================================== */
+
+.photo-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+  margin-bottom: clamp(2.4rem, 5vw, 4rem);
+}
+
+.photo-intro-copy {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.photo-intro-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+}
+
+.photo-admin-link {
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-admin-link:hover {
+  border-bottom-color: var(--orange);
+  color: var(--ink);
+}
+
+.photo-group + .photo-group {
+  margin-top: clamp(2.8rem, 5vw, 4.6rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.photo-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.7rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.photo-group-label {
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.photo-group-title {
+  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.photo-group-note {
+  padding-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.65;
+  text-align: right;
+}
+
+.photo-grid {
+  columns: 3;
+  column-gap: clamp(0.75rem, 1.5vw, 1.1rem);
+}
+
+.photo-card {
+  break-inside: avoid;
+  margin: 0 0 clamp(0.85rem, 1.6vw, 1.15rem);
+  padding: 0;
+}
+
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line-soft);
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.photo-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface-2);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-open:hover img {
+  transform: scale(1.028);
+}
+
+.photo-open:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.photo-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.8rem;
+  padding: 0.55rem 0.15rem 0;
+}
+
+.photo-credit {
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.photo-date {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.photo-caption-title {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.photo-empty {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: 18px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.photo-status {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+.photo-more {
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Photo lightbox
+   -------------------------------------------------------------------------- */
+
+.photo-lightbox {
+  width: min(calc(100% - 2rem), 1040px);
+  max-width: none;
+  max-height: min(92vh, 960px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 12px 12px 0 var(--shadow);
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(10, 10, 8, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.photo-lightbox[open] {
+  animation: dialog-in 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-lightbox-inner {
+  position: relative;
+  max-height: min(92vh, 960px);
+  padding: clamp(1rem, 2.4vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.photo-lightbox-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 72vh;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.photo-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-top: 1rem;
+  padding-right: 3rem;
+}
+
+.photo-lightbox-credit {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.photo-lightbox-date {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+}
+
+.photo-lightbox-title {
+  flex-basis: 100%;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.photo-lightbox-caption {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .photo-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .photo-grid {
+    column-gap: 0.65rem;
+  }
+
+  .photo-card {
+    margin-bottom: 0.8rem;
+  }
+
+  .photo-open {
+    border-radius: 14px;
+  }
+
+  .photo-group-note {
+    text-align: left;
+  }
+
+  .photo-credit {
+    font-size: 0.72rem;
+  }
+
+  .photo-date {
+    font-size: 0.54rem;
+  }
+
+  .photo-caption-title {
+    font-size: 0.68rem;
+  }
+}
+
+/* ==========================================================================
+   Contribute / moderation page
+   ========================================================================== */
+
+.photo-contribute-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.85fr);
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+  align-items: start;
+}
+
+.photo-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+
+.photo-eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.photo-card-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.photo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.photo-submit-card,
+.photo-rules,
+.photo-form-card,
+.photo-pending-panel,
+.photo-login-panel {
+  padding: clamp(1rem, 2.4vw, 1.7rem);
+}
+
+.photo-rules {
+  background:
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--accent) 28%, transparent) 0, transparent 38%),
+    var(--surface);
+}
+
+.photo-rules-title {
+  max-width: 12ch;
+  font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.photo-rules-title em {
+  color: var(--muted);
+  font-family: var(--font-serif-cn);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.photo-rules-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: photo-rule;
+}
+
+.photo-rules-list li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  counter-increment: photo-rule;
+}
+
+.photo-rules-list li::before {
+  content: "0" counter(photo-rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  line-height: 2.2;
+}
+
+.photo-rules-list li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.photo-rules-note {
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.photo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.photo-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.photo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.photo-field label {
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.photo-required {
+  margin-left: 0.15rem;
+  color: var(--orange);
+}
+
+.photo-input,
+.photo-textarea,
+.photo-file {
+  width: 100%;
+  min-width: 0;
+  padding: 0.72rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-textarea {
+  min-height: 5.4rem;
+  resize: vertical;
+}
+
+.photo-input:focus-visible,
+.photo-textarea:focus-visible,
+.photo-file:focus-visible {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 22%, transparent);
+}
+
+.photo-input::placeholder,
+.photo-textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 78%, transparent);
+}
+
+.photo-field-note {
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.photo-file {
+  padding: 0.6rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.photo-file::file-selector-button {
+  margin-right: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  cursor: pointer;
+}
+
+.photo-consent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.15rem;
+  accent-color: var(--orange);
+}
+
+.photo-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.photo-form-actions .demo-btn {
+  min-height: 2.85rem;
+  padding-inline: 1.3rem;
+}
+
+.photo-message {
+  min-height: 1.2rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.photo-message.is-error {
+  color: var(--orange);
+}
+
+.photo-message.is-success {
+  color: var(--ink);
+}
+
+.photo-owner {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-soft);
+  scroll-margin-top: 5.5rem;
+}
+
+.photo-owner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.photo-owner-lead {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.photo-owner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.photo-owner-user {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.photo-owner-user strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.photo-owner-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.photo-login-panel {
+  max-width: 34rem;
+}
+
+.photo-login-note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.7;
+}
+
+.photo-login-note code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.photo-pending-panel {
+  min-width: 0;
+}
+
+.photo-pending-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.photo-pending-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.photo-pending-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+
+.photo-pending-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.photo-pending-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: var(--paper);
+}
+
+.photo-pending-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.photo-pending-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem;
+}
+
+.photo-pending-meta {
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.photo-pending-date {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.photo-pending-title {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.photo-pending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+}
+
+.photo-pending-actions .demo-btn {
+  flex: 1 1 80px;
+  min-height: 2.15rem;
+  padding: 0.52rem 0.65rem;
+  font-size: 0.72rem;
+}
+
+.photo-empty--owner {
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 880px) {
+  .photo-contribute-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .photo-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-pending-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -20,7 +20,7 @@ python -m http.server 8765
 
 ```
 yxy-site/
-├─ index.html          页面内容：关于、作品、工具、自留地、联系
+├─ index.html          页面内容：关于、作品、工具、自留地、摄影、联系
 ├─ styles.css          全部样式：主题色、排版、响应式、动效
 ├─ script.js           交互：主题切换、滚动显现、项目弹窗、复制邮箱等
 ├─ demos/              四个作品的在线体验页
@@ -30,6 +30,14 @@ yxy-site/
 │  ├─ snake.html / snake.js         贪吃蛇体验
 │  ├─ demo.css                      体验页共享样式
 │  └─ demo.js                       体验页主题切换
+├─ photography/        ｜留下世界一帧｜摄影集
+│  ├─ contribute.html               访客投稿与站长审核
+│  ├─ contribute.js                 上传、登录、审核逻辑
+│  ├─ gallery-home.js               首页摄影集展示
+│  ├─ config.js                     Supabase 项目与站长邮箱
+│  ├─ photography.css               摄影集样式
+│  ├─ setup.sql                     建表、存储桶和权限 SQL
+│  └─ README.md                     摄影集启用说明
 ├─ assets/
 │  ├─ favicon.svg
 │  ├─ yxy-mark.webp    首页的 Y 字母主视觉
@@ -38,7 +46,10 @@ yxy-site/
 │  ├─ life-game-cover.webp 生命游戏配图
 │  ├─ snake-cover.webp 贪吃蛇项目配图
 │  ├─ audio-demo.mp3   双语音频体验页使用的测试样本
-│  └─ forest-spirits-wallpaper.mp4 动态壁纸体验页使用的 16 秒原片
+│  ├─ forest-spirits-wallpaper.mp4 动态壁纸体验页使用的 16 秒原片
+│  └─ vendor/
+│     ├─ supabase.min.js   @supabase/supabase-js 2.121.0
+│     └─ supabase.LICENSE.txt
 ├─ preview/
 │  ├─ desktop.jpg      桌面端首页截图
 │  └─ mobile.jpg       移动端首页截图
@@ -55,6 +66,17 @@ yxy-site/
 - `demos/snake.html`：贪吃蛇网页版。35 × 21 场地、23 个抽象头像、金色边框食物、红色边框危险方块和越来越快的节奏。
 
 这些是网页互动体验：音频使用 `assets/audio-demo.mp3`，贪吃蛇用抽象头像代替真实同学头像；桌面版原程序不随网页分发。
+
+## 摄影集
+
+首页新增了「留下世界一帧」摄影集，访客和站长都从 `photography/contribute.html` 进入上传：
+
+- **访客**：填写署名、拍摄日期和照片，提交后进入待审核区，不需要注册登录。
+- **站长**：用 Supabase Authentication 里的站长邮箱密码登录后，可以上传自己的作品，并审核/拒绝访客投稿。
+- **分开存放**：站长原片在 `photography-public/owner/`；访客待审核原片在私有的 `photography-pending/visitors/`，通过审核后复制到 `photography-public/visitors/`。
+- 首页只显示已通过审核的照片，在「我的镜头」和「访客的一帧」两个区域分别展示。
+
+摄影集使用的是 Supabase 免费后端。启用前需要做两件事：在 SQL Editor 里运行 `photography/setup.sql`，以及在 Authentication 里创建站长账号。完整步骤见 [`photography/README.md`](photography/README.md)。
 
 ## 可以继续调整的地方
 
@@ -99,10 +121,11 @@ const SITE_CONFIG = {
 - 滚动显现、顶部阅读进度、导航自动高亮
 - 四个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
 - 四个作品都可以在线体验：分声道试听、动态壁纸视频、生命游戏、网页贪吃蛇
+- 摄影集「留下世界一帧」：访客投稿、站长上传与审核、公开/待审核分桶存放
 - 配置邮箱后支持一键复制邮箱，带提示条
 - 移动端全宽下拉菜单
 - 支持 `prefers-reduced-motion`（减少动态效果）
-- 无外部字体、无第三方脚本、无构建步骤
+- 无外部字体、无构建步骤；Supabase 客户端已随仓库打包，不走外部 CDN
 
 ## 部署
 
