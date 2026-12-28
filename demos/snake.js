@@ -322,6 +322,64 @@
   };
   var DIR_LIST = [DIRS.up, DIRS.down, DIRS.left, DIRS.right];
 
+  function directionFromKeyEvent(event) {
+    var key = typeof event.key === 'string' ? event.key.toLowerCase() : '';
+    switch (key) {
+      case 'arrowup':
+      case 'up':
+      case 'w':
+        return DIRS.up;
+      case 'arrowdown':
+      case 'down':
+      case 's':
+        return DIRS.down;
+      case 'arrowleft':
+      case 'left':
+      case 'a':
+        return DIRS.left;
+      case 'arrowright':
+      case 'right':
+      case 'd':
+        return DIRS.right;
+      default:
+        break;
+    }
+
+    switch (event.code) {
+      case 'ArrowUp':
+      case 'KeyW':
+        return DIRS.up;
+      case 'ArrowDown':
+      case 'KeyS':
+        return DIRS.down;
+      case 'ArrowLeft':
+      case 'KeyA':
+        return DIRS.left;
+      case 'ArrowRight':
+      case 'KeyD':
+        return DIRS.right;
+      default:
+        break;
+    }
+
+    switch (event.keyCode || event.which) {
+      case 38:
+      case 87:
+        return DIRS.up;
+      case 40:
+      case 83:
+        return DIRS.down;
+      case 37:
+      case 65:
+        return DIRS.left;
+      case 39:
+      case 68:
+        return DIRS.right;
+      default:
+        return null;
+    }
+  }
+
   function keyOf(x, y) {
     return y * COLS + x;
   }
@@ -549,13 +607,16 @@
       return;
     }
     var base = directionQueue.length ? directionQueue[directionQueue.length - 1] : direction;
-    if (base && base.x === dir.x && base.y === dir.y) return;
-    if (base && base.x === -dir.x && base.y === -dir.y) return;
+    var sameDirection = base && base.x === dir.x && base.y === dir.y;
+    var oppositeDirection = base && base.x === -dir.x && base.y === -dir.y;
     if (paused) {
-      if (directionQueue.length < 2) directionQueue.push(dir);
+      if (!sameDirection && !oppositeDirection && directionQueue.length < 2) {
+        directionQueue.push(dir);
+      }
       resumeGame();
       return;
     }
+    if (sameDirection || oppositeDirection) return;
     if (!running) return;
     if (directionQueue.length >= 2) return;
     directionQueue.push(dir);
@@ -724,28 +785,25 @@
   document.addEventListener('keydown', function (event) {
     var target = event.target;
     if (target && target.closest && target.closest('input, textarea, select')) return;
-    var key = event.key;
-    var lower = key.length === 1 ? key.toLowerCase() : key;
-    var dir = null;
-
-    if (key === 'ArrowUp' || lower === 'w') dir = DIRS.up;
-    else if (key === 'ArrowDown' || lower === 's') dir = DIRS.down;
-    else if (key === 'ArrowLeft' || lower === 'a') dir = DIRS.left;
-    else if (key === 'ArrowRight' || lower === 'd') dir = DIRS.right;
-
+    var key = typeof event.key === 'string' ? event.key.toLowerCase() : '';
+    var keyCode = event.keyCode || event.which;
+    var dir = directionFromKeyEvent(event);
     if (dir) {
       event.preventDefault();
-      setDirection(dir);
+      // 长按方向键会产生 repeat 事件；它只是系统重复，不是新的转向意图。
+      if (!event.repeat) setDirection(dir);
       return;
     }
-    if (lower === 'p') {
+    if (key === 'p' || event.code === 'KeyP' || keyCode === 80) {
       event.preventDefault();
+      if (event.repeat) return;
       if (running) pauseGame();
       else if (paused) resumeGame();
       return;
     }
-    if (lower === 'r') {
+    if (key === 'r' || event.code === 'KeyR' || keyCode === 82) {
       event.preventDefault();
+      if (event.repeat) return;
       restartGame();
     }
   });
