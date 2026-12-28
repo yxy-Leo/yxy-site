@@ -746,6 +746,286 @@
   margin-top: 0.2rem;
 }
 
+/* --------------------------------------------------------------------------
+   Homepage albums + private album lock
+   -------------------------------------------------------------------------- */
+
+.photo-album-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.4rem);
+}
+
+.photo-album-section + .photo-album-section {
+  padding-top: clamp(1.8rem, 3.4vw, 3rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.photo-album-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.7rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.photo-album-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.photo-album-note {
+  padding-bottom: 0.2rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.photo-album-description {
+  max-width: 58rem;
+  margin: -0.25rem 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.photo-album-content {
+  padding-top: 0.2rem;
+}
+
+.photo-album-lock {
+  max-width: 42rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
+    var(--surface-2);
+}
+
+.photo-album-lock-lead {
+  margin-bottom: 0.8rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.photo-unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.photo-unlock-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.photo-unlock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.photo-unlock-row .photo-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.photo-unlock-row .demo-btn {
+  flex: 0 0 auto;
+}
+
+.photo-unlock-form .photo-message {
+  margin-top: 0.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Owner album manager
+   -------------------------------------------------------------------------- */
+
+.photo-album-manager {
+  padding: clamp(1rem, 2.4vw, 1.7rem);
+  min-width: 0;
+}
+
+.photo-album-form {
+  margin: 0.9rem 0 1.1rem;
+  padding: 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: var(--surface-2);
+}
+
+.photo-album-form .photo-form-grid {
+  margin-bottom: 0;
+}
+
+.photo-album-manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.photo-manage-card {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: var(--paper);
+}
+
+.photo-manage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.photo-manage-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.photo-manage-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.photo-manage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.photo-manage-badge--private {
+  border-color: color-mix(in srgb, var(--orange) 55%, var(--line-soft));
+  color: var(--orange);
+}
+
+.photo-manage-meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.photo-manage-description {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.photo-manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.photo-manage-actions .demo-btn {
+  min-height: 2rem;
+  padding: 0.4rem 0.68rem;
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+
+.photo-manage-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-manage-photo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.photo-manage-thumb {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  object-fit: cover;
+}
+
+.photo-manage-photo-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.photo-manage-photo-title {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-manage-photo-meta {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  line-height: 1.55;
+}
+
+.photo-manage-danger {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0.32rem 0.55rem;
+  font-size: 0.64rem;
+  line-height: 1.3;
+}
+
+.photo-manage-empty {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.photo-select {
+  cursor: pointer;
+}
+
 @media (max-width: 880px) {
   .photo-contribute-layout {
     grid-template-columns: 1fr;
@@ -759,5 +1039,21 @@
 
   .photo-pending-list {
     grid-template-columns: 1fr;
+  }
+
+  .photo-unlock-row .demo-btn {
+    flex: 1 1 auto;
+  }
+
+  .photo-manage-head {
+    flex-direction: column;
+  }
+
+  .photo-manage-actions {
+    width: 100%;
+  }
+
+  .photo-manage-actions .demo-btn {
+    flex: 1 1 auto;
   }
 }

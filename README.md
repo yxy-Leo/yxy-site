@@ -72,11 +72,11 @@ yxy-site/
 首页新增了「留下世界一帧」摄影集，访客和站长都从 `photography/contribute.html` 进入上传：
 
 - **访客**：填写署名、拍摄日期和照片，提交后进入待审核区，不需要注册登录。
-- **站长**：用 Supabase Authentication 里的站长邮箱密码登录后，可以上传自己的作品，并审核/拒绝访客投稿。
-- **分开存放**：站长原片在 `photography-public/owner/`；访客待审核原片在私有的 `photography-pending/visitors/`，通过审核后复制到 `photography-public/visitors/`。
-- 首页只显示已通过审核的照片，在「我的镜头」和「访客的一帧」两个区域分别展示。
+- **站长**：用 Supabase Authentication 里的站长邮箱密码登录后，可以新建、编辑和删除自己的相册，上传或删除照片，设置相册公开或私密，并审核/拒绝访客投稿。
+- **相册与私密**：相册照片存放在私有的 `photography-albums/<album_id>/`；公开相册在首页直接展示，私密相册需要输入站长设置的密码才能查看。访客待审核原片在私有的 `photography-pending/visitors/`，通过审核后复制到 `photography-public/visitors/`。
+- 首页在「我的相册」和「访客的一帧」两个区域展示照片；私密相册在解锁前只显示锁定卡片。
 
-摄影集使用的是 Supabase 免费后端。启用前需要做两件事：在 SQL Editor 里运行 `photography/setup.sql`，以及在 Authentication 里创建站长账号。完整步骤见 [`photography/README.md`](photography/README.md)。
+摄影集使用的是 Supabase 免费后端。启用前需要在 SQL Editor 里运行 `photography/setup.sql`，在 Authentication 里创建站长账号，并开启 **Anonymous Sign-Ins**（供私密相册密码验证使用）。完整步骤见 [`photography/README.md`](photography/README.md)。
 
 ## 可以继续调整的地方
 
@@ -121,7 +121,7 @@ const SITE_CONFIG = {
 - 滚动显现、顶部阅读进度、导航自动高亮
 - 四个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
 - 四个作品都可以在线体验：分声道试听、动态壁纸视频、生命游戏、网页贪吃蛇
-- 摄影集「留下世界一帧」：访客投稿、站长上传与审核、公开/待审核分桶存放
+- 摄影集「留下世界一帧」：访客投稿、站长上传与审核、站长自建公开/私密相册与照片增删、密码解锁
 - 配置邮箱后支持一键复制邮箱，带提示条
 - 移动端全宽下拉菜单
 - 支持 `prefers-reduced-motion`（减少动态效果）

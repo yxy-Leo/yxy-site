@@ -499,18 +499,17 @@
           </div>
         </div>
 
-        <section class="photo-group" aria-labelledby="photoOwnerTitle" data-reveal>
+        <section class="photo-group photo-albums" aria-labelledby="photoAlbumsTitle" data-reveal>
           <div class="photo-group-head">
             <div>
-              <p class="photo-group-label">OWNER / 我的镜头</p>
-              <h3 class="photo-group-title" id="photoOwnerTitle">我的镜头</h3>
+              <p class="photo-group-label">ALBUMS / 我的相册</p>
+              <h3 class="photo-group-title" id="photoAlbumsTitle">我的相册</h3>
             </div>
-            <p class="photo-group-note"><span id="photoOwnerCount">加载中…</span></p>
+            <p class="photo-group-note"><span id="photoAlbumCount">加载中…</span> · 公开相册可随意浏览，私密相册需要输入相册密码</p>
           </div>
-          <div class="photo-grid" id="photoOwnerGrid"></div>
-          <p class="photo-empty" id="photoOwnerEmpty" hidden>这里还空着。第一帧，可能就在今天。</p>
-          <p class="photo-status" id="photoOwnerStatus" role="status" aria-live="polite">正在加载摄影集…</p>
-          <button class="btn btn-ghost photo-more" id="photoOwnerMore" type="button" hidden>加载更多</button>
+          <div class="photo-album-list" id="photoAlbumList"></div>
+          <p class="photo-empty" id="photoAlbumEmpty" hidden>这里还没有相册。第一帧，可能就在今天。</p>
+          <p class="photo-status" id="photoAlbumStatus" role="status" aria-live="polite">正在加载相册…</p>
         </section>
 
         <section class="photo-group photo-group--visitors" aria-labelledby="photoVisitorTitle" data-reveal>

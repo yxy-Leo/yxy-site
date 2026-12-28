@@ -8,6 +8,9 @@
   var ownerEmail = '';
   var authFlowType = '';
   var invitePromptShown = false;
+  var albums = [];
+  var ownerPhotos = [];
+  var editingAlbum = null;
 
   var allowedTypes = {
     'image/jpeg': 'jpg',
@@ -110,6 +113,11 @@
     return (kind === 'owner' ? 'owner/' : 'visitors/') + stamp + '.' + ext;
   }
 
+  function makeAlbumStoragePath(albumId, ext) {
+    var stamp = Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+    return albumId + '/' + stamp + '.' + ext;
+  }
+
   function valueOrNull(id) {
     var element = byId(id);
     if (!element) return null;
@@ -151,6 +159,36 @@
       return '密码不符合要求，请换一个至少 8 位、未在其他网站用过的密码。';
     }
     return '操作没有完成，请稍后再试。';
+  }
+
+  function albumErrorText(error) {
+    var message = String((error && (error.message || error.error_description)) || error || '');
+    if (/相册|旧存储|密码/.test(message)) return message;
+    if (/Could not find the function|schema cache|does not exist/i.test(message)) {
+      return '相册功能还没有初始化，请站长先运行摄影集升级 SQL。';
+    }
+    if (/anonymous sign/i.test(message)) {
+      return '匿名登录还没有启用，请站长在 Supabase 中开启 Anonymous Sign-Ins。';
+    }
+    if (/bucket/i.test(message)) {
+      return '相册存储桶还没有准备好，请确认摄影集升级 SQL 已执行。';
+    }
+    if (/row-level security|permission|not allowed|violates/i.test(message)) {
+      return '没有权限完成这个操作，请确认站长账号和相册权限。';
+    }
+    return errorText(error);
+  }
+
+  async function photoDisplayUrl(photo, expiresIn) {
+    if (!photoClient || !photo) return '';
+    var bucket = photo.storage_bucket || config.publicBucket;
+    if (bucket === config.publicBucket) {
+      var publicUrl = photoClient.storage.from(bucket).getPublicUrl(photo.storage_path);
+      return publicUrl && publicUrl.data ? publicUrl.data.publicUrl : '';
+    }
+    var signed = await photoClient.storage.from(bucket).createSignedUrl(photo.storage_path, expiresIn || 3600);
+    if (signed.error) throw signed.error;
+    return signed.data && signed.data.signedUrl ? signed.data.signedUrl : '';
   }
 
   function setBusy(button, busy, busyText) {
@@ -234,15 +272,19 @@
 
     try {
       setMessage(message, '', '');
+      var albumId = valueOrNull('ownerAlbum');
+      if (!albumId) throw validationError('请先选择要放入的相册。');
+      var targetAlbum = albums.filter(function (album) { return album.id === albumId; })[0];
+      if (!targetAlbum) throw validationError('所选相册不存在，请刷新页面后再试。');
       var meta = validateMetadata('ownerName', 'ownerDate', 'ownerPhotoTitle', 'ownerCaption');
       var fileInput = byId('ownerFile');
       var prepared = await prepareImage(fileInput && fileInput.files ? fileInput.files[0] : null);
-      var path = makeStoragePath('owner', prepared.ext);
+      var path = makeAlbumStoragePath(albumId, prepared.ext);
 
       setBusy(submit, true, '发布中…');
       setMessage(message, '正在发布照片…', '');
 
-      var upload = await photoClient.storage.from(config.publicBucket).upload(path, prepared.file, {
+      var upload = await photoClient.storage.from(config.albumBucket).upload(path, prepared.file, {
         contentType: prepared.type,
         cacheControl: '31536000',
         upsert: false
@@ -256,24 +298,519 @@
         taken_date: meta.date,
         title: meta.title,
         caption: meta.caption,
-        storage_bucket: config.publicBucket,
+        album_id: albumId,
+        storage_bucket: config.albumBucket,
         storage_path: path,
         mime_type: prepared.type,
         width: prepared.width,
         height: prepared.height
       });
       if (insert.error) {
-        await photoClient.storage.from(config.publicBucket).remove([path]);
+        await photoClient.storage.from(config.albumBucket).remove([path]);
         throw insert.error;
       }
 
       form.reset();
       setDefaults();
-      setMessage(message, '已发布到「我的镜头」。刷新摄影集就能看到它。', 'success');
+      var albumSelect = byId('ownerAlbum');
+      if (albumSelect) albumSelect.value = albumId;
+      await loadAlbumManager();
+      if (albumSelect) albumSelect.value = albumId;
+      setMessage(
+        message,
+        '已发布到相册「' + targetAlbum.title + '」。' +
+          (targetAlbum.visibility === 'private'
+            ? '这是私密相册，访客需要输入相册密码才能看到它。'
+            : '刷新摄影集就能看到它。'),
+        'success'
+      );
     } catch (error) {
       setMessage(message, error && error.isValidation ? error.message : errorText(error), 'error');
     } finally {
       setBusy(submit, false);
+    }
+  }
+
+  var albumManagerPromise = null;
+  var albumManagerReloadNeeded = false;
+
+  async function fetchOwnerPhotos() {
+    var result = await photoClient
+      .from('photography_photos')
+      .select('id, album_id, taken_date, title, caption, credit_name, storage_bucket, storage_path, mime_type, width, height, created_at')
+      .eq('kind', 'owner')
+      .order('taken_date', { ascending: false })
+      .order('created_at', { ascending: false });
+    if (result.error) throw result.error;
+    return result.data || [];
+  }
+
+  async function migrateLegacyOwnerPhotos(photos) {
+    var mimeExtensions = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+      'image/avif': 'avif'
+    };
+
+    for (var i = 0; i < photos.length; i++) {
+      var photo = photos[i];
+      if (!photo.album_id) throw new Error('旧照片还没有指定相册，无法迁移。');
+      var ext = String(photo.storage_path || '').split('.').pop().toLowerCase();
+      if (!/^(jpg|jpeg|png|webp|avif)$/.test(ext)) {
+        ext = mimeExtensions[photo.mime_type] || 'jpg';
+      }
+      var newPath = makeAlbumStoragePath(photo.album_id, ext);
+
+      var download = await photoClient.storage.from(config.publicBucket).download(photo.storage_path);
+      if (download.error) throw download.error;
+      var upload = await photoClient.storage.from(config.albumBucket).upload(newPath, download.data, {
+        contentType: photo.mime_type || download.data.type || 'image/jpeg',
+        cacheControl: '31536000',
+        upsert: false
+      });
+      if (upload.error) throw upload.error;
+
+      var update = await photoClient
+        .from('photography_photos')
+        .update({ storage_bucket: config.albumBucket, storage_path: newPath })
+        .eq('id', photo.id);
+      if (update.error) {
+        await photoClient.storage.from(config.albumBucket).remove([newPath]);
+        throw update.error;
+      }
+
+      var removeOld = await photoClient.storage.from(config.publicBucket).remove([photo.storage_path]);
+      if (removeOld.error) throw removeOld.error;
+    }
+  }
+
+  function renderOwnerAlbumSelect() {
+    var select = byId('ownerAlbum');
+    if (!select) return;
+    var previous = select.value;
+    select.replaceChildren();
+
+    if (!albums.length) {
+      var placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = '还没有相册，请先在相册管理里新建';
+      select.appendChild(placeholder);
+      select.disabled = true;
+      return;
+    }
+
+    select.disabled = false;
+    albums.forEach(function (album) {
+      var option = document.createElement('option');
+      option.value = album.id;
+      option.textContent = album.title + '（' + (album.visibility === 'private' ? '私密' : '公开') + '）';
+      select.appendChild(option);
+    });
+    if (previous && albums.some(function (album) { return album.id === previous; })) {
+      select.value = previous;
+    } else {
+      select.value = albums[0].id;
+    }
+  }
+
+  function syncAlbumPasswordFields() {
+    var visibility = byId('albumVisibility');
+    var fields = byId('albumPasswordFields');
+    var password = byId('albumPassword');
+    var passwordConfirm = byId('albumPasswordConfirm');
+    var hint = byId('albumPasswordHint');
+    if (!visibility || !fields) return;
+
+    var isPrivate = visibility.value === 'private';
+    fields.hidden = !isPrivate;
+    var keepingPassword = !!(editingAlbum && editingAlbum.visibility === 'private');
+
+    if (password) password.placeholder = keepingPassword ? '留空保持原密码' : '至少 4 位';
+    if (passwordConfirm) passwordConfirm.placeholder = keepingPassword ? '留空保持原密码' : '再输入一次';
+    if (hint) {
+      hint.textContent = keepingPassword
+        ? '留空则保持原密码；填写新密码会要求访客重新输入。'
+        : '访客要查看这个相册，需要输入这个密码（至少 4 位）。';
+    }
+  }
+
+  function closeAlbumForm() {
+    editingAlbum = null;
+    var form = byId('albumForm');
+    if (form) form.hidden = true;
+    var password = byId('albumPassword');
+    if (password) password.value = '';
+    var passwordConfirm = byId('albumPasswordConfirm');
+    if (passwordConfirm) passwordConfirm.value = '';
+  }
+
+  function openAlbumForm(album) {
+    editingAlbum = album || null;
+    var form = byId('albumForm');
+    if (!form) return;
+    byId('albumId').value = editingAlbum ? editingAlbum.id : '';
+    byId('albumTitle').value = editingAlbum ? editingAlbum.title : '';
+    byId('albumDescription').value = editingAlbum && editingAlbum.description ? editingAlbum.description : '';
+    byId('albumVisibility').value = editingAlbum ? editingAlbum.visibility : 'public';
+    byId('albumPassword').value = '';
+    byId('albumPasswordConfirm').value = '';
+    var submit = byId('albumSubmit');
+    if (submit) {
+      submit.textContent = editingAlbum ? '保存设置' : '创建相册';
+      submit.dataset.idleText = editingAlbum ? '保存设置' : '创建相册';
+    }
+    form.hidden = false;
+    syncAlbumPasswordFields();
+    setMessage(byId('albumManagerMessage'), '', '');
+    if (typeof form.scrollIntoView === 'function') form.scrollIntoView({ block: 'nearest' });
+    var title = byId('albumTitle');
+    if (title) title.focus();
+  }
+
+  async function handleAlbumSubmit(event) {
+    event.preventDefault();
+    var submit = byId('albumSubmit');
+    var message = byId('albumManagerMessage');
+    if (submit && submit.disabled) return;
+    if (!isOwner(currentSession)) {
+      setMessage(message, '请先用站长账号登录。', 'error');
+      return;
+    }
+
+    try {
+      setMessage(message, '', '');
+      var title = (byId('albumTitle').value || '').trim();
+      var description = (byId('albumDescription').value || '').trim();
+      var visibility = byId('albumVisibility').value;
+      if (!title) throw validationError('请填写相册名。');
+      if (title.length > 60) throw validationError('相册名最多 60 个字。');
+      if (description.length > 300) throw validationError('相册说明最多 300 个字。');
+
+      var password = byId('albumPassword').value || '';
+      var passwordConfirm = byId('albumPasswordConfirm').value || '';
+      var keepingPassword = !!(editingAlbum && editingAlbum.visibility === 'private');
+      if (visibility === 'private') {
+        if (password || passwordConfirm) {
+          if (password.length < 4 || password.length > 72) {
+            throw validationError('私密相册密码需为 4–72 位。');
+          }
+          if (password !== passwordConfirm) throw validationError('两次输入的密码不一致。');
+        } else if (!keepingPassword) {
+          throw validationError('私密相册必须设置密码（至少 4 位）。');
+        }
+      } else {
+        password = '';
+        passwordConfirm = '';
+      }
+
+      var editing = editingAlbum;
+      if (submit) submit.dataset.idleText = editing ? '保存设置' : '创建相册';
+      setBusy(submit, true, editing ? '保存中…' : '创建中…');
+
+      var result;
+      if (editing) {
+        result = await photoClient.rpc('photo_album_update', {
+          p_album_id: editing.id,
+          p_title: title,
+          p_description: description || null,
+          p_visibility: visibility,
+          p_password: visibility === 'private' && password ? password : null
+        });
+      } else {
+        result = await photoClient.rpc('photo_album_create', {
+          p_title: title,
+          p_description: description || null,
+          p_visibility: visibility,
+          p_password: visibility === 'private' ? password : null
+        });
+      }
+      if (result.error) throw result.error;
+
+      var newId = !editing && result.data ? String(result.data) : '';
+      closeAlbumForm();
+      await loadAlbumManager();
+      if (newId) {
+        var albumSelect = byId('ownerAlbum');
+        if (albumSelect) albumSelect.value = newId;
+      }
+      setMessage(
+        message,
+        editing
+          ? '相册设置已保存。'
+          : '已创建' + (visibility === 'private' ? '私密' : '公开') + '相册「' + title + '」。',
+        'success'
+      );
+    } catch (error) {
+      setMessage(message, error && error.isValidation ? error.message : albumErrorText(error), 'error');
+    } finally {
+      setBusy(submit, false);
+    }
+  }
+
+  function createManagePhotoRow(photo) {
+    var item = document.createElement('li');
+    item.className = 'photo-manage-photo';
+
+    var image = document.createElement('img');
+    image.className = 'photo-manage-thumb';
+    image.alt = '';
+    image.loading = 'lazy';
+    image.hidden = true;
+    photoDisplayUrl(photo).then(function (url) {
+      if (!url) return;
+      image.src = url;
+      image.hidden = false;
+    }).catch(function () {});
+
+    var info = document.createElement('div');
+    info.className = 'photo-manage-photo-info';
+
+    var title = document.createElement('span');
+    title.className = 'photo-manage-photo-title';
+    title.textContent = photo.title || '未命名照片';
+
+    var meta = document.createElement('span');
+    meta.className = 'photo-manage-photo-meta';
+    meta.textContent = formatDate(photo.taken_date) + (photo.credit_name ? ' · ' + photo.credit_name : '');
+
+    info.appendChild(title);
+    info.appendChild(meta);
+
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'demo-btn photo-manage-danger';
+    remove.textContent = '删除照片';
+    remove.setAttribute('aria-label', '删除照片：' + (photo.title || formatDate(photo.taken_date) || '未命名照片'));
+    remove.addEventListener('click', function () {
+      handleDeletePhoto(photo);
+    });
+
+    item.appendChild(image);
+    item.appendChild(info);
+    item.appendChild(remove);
+    return item;
+  }
+
+  function createManageAlbumCard(album, photos) {
+    var card = document.createElement('article');
+    card.className = 'photo-manage-card';
+
+    var head = document.createElement('div');
+    head.className = 'photo-manage-head';
+
+    var details = document.createElement('div');
+    var titleRow = document.createElement('div');
+    titleRow.className = 'photo-manage-title-row';
+
+    var title = document.createElement('h4');
+    title.className = 'photo-manage-title';
+    title.textContent = album.title;
+
+    var badge = document.createElement('span');
+    badge.className = 'photo-manage-badge' + (album.visibility === 'private' ? ' photo-manage-badge--private' : '');
+    badge.textContent = album.visibility === 'private' ? '私密' : '公开';
+
+    titleRow.appendChild(title);
+    titleRow.appendChild(badge);
+    details.appendChild(titleRow);
+
+    var meta = document.createElement('p');
+    meta.className = 'photo-manage-meta';
+    meta.textContent = '共 ' + photos.length + ' 张照片' +
+      (album.visibility === 'private' ? ' · 访客需要密码查看' : ' · 展示在摄影集里');
+    details.appendChild(meta);
+
+    if (album.description) {
+      var description = document.createElement('p');
+      description.className = 'photo-manage-description';
+      description.textContent = album.description;
+      details.appendChild(description);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'photo-manage-actions';
+
+    var edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'demo-btn';
+    edit.textContent = '编辑设置';
+    edit.addEventListener('click', function () {
+      openAlbumForm(album);
+    });
+
+    var removeAlbum = document.createElement('button');
+    removeAlbum.type = 'button';
+    removeAlbum.className = 'demo-btn photo-manage-danger';
+    removeAlbum.textContent = '删除相册';
+    removeAlbum.addEventListener('click', function () {
+      handleDeleteAlbum(album);
+    });
+
+    actions.appendChild(edit);
+    actions.appendChild(removeAlbum);
+    head.appendChild(details);
+    head.appendChild(actions);
+    card.appendChild(head);
+
+    if (photos.length) {
+      var list = document.createElement('ul');
+      list.className = 'photo-manage-photos';
+      photos.forEach(function (photo) {
+        list.appendChild(createManagePhotoRow(photo));
+      });
+      card.appendChild(list);
+    } else {
+      var empty = document.createElement('p');
+      empty.className = 'photo-manage-empty';
+      empty.textContent = '这个相册还没有照片。请在上方的“上传我的照片”里添加。';
+      card.appendChild(empty);
+    }
+
+    return card;
+  }
+
+  async function renderAlbumManager() {
+    var list = byId('albumManagerList');
+    var empty = byId('albumManagerEmpty');
+    var count = byId('ownerAlbumCount');
+    if (!list) return;
+
+    list.replaceChildren();
+    if (!albums.length) {
+      if (empty) empty.hidden = false;
+      if (count) count.textContent = '0 本';
+      return;
+    }
+    if (empty) empty.hidden = true;
+    if (count) count.textContent = albums.length + ' 本';
+
+    albums.forEach(function (album) {
+      var photos = ownerPhotos.filter(function (photo) { return photo.album_id === album.id; });
+      list.appendChild(createManageAlbumCard(album, photos));
+    });
+  }
+
+  async function loadAlbumManagerNow() {
+    if (!photoClient || !isOwner(currentSession)) return;
+    var message = byId('albumManagerMessage');
+    var count = byId('ownerAlbumCount');
+    var list = byId('albumManagerList');
+    var empty = byId('albumManagerEmpty');
+    if (count) count.textContent = '加载中…';
+
+    try {
+      var albumResult = await photoClient
+        .from('photography_albums')
+        .select('id, title, description, visibility, sort_order, created_at, updated_at')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: true });
+      if (albumResult.error) throw albumResult.error;
+      albums = albumResult.data || [];
+      ownerPhotos = await fetchOwnerPhotos();
+
+      var legacy = ownerPhotos.filter(function (photo) {
+        return photo.storage_bucket === config.publicBucket;
+      });
+      var migrationError = null;
+      var migrated = false;
+      if (legacy.length) {
+        setMessage(message, '正在把旧版照片迁移到相册私有存储…', '');
+        try {
+          await migrateLegacyOwnerPhotos(legacy);
+          ownerPhotos = await fetchOwnerPhotos();
+          migrated = true;
+        } catch (error) {
+          migrationError = error;
+        }
+      }
+
+      renderOwnerAlbumSelect();
+      await renderAlbumManager();
+
+      if (migrationError) {
+        setMessage(message, '旧照片迁移没有完成：' + albumErrorText(migrationError), 'error');
+      } else if (migrated) {
+        setMessage(message, '旧照片已迁移到相册私有存储，现在可以安全地把相册设为私密了。', 'success');
+      } else {
+        setMessage(message, '', '');
+      }
+    } catch (error) {
+      albums = [];
+      ownerPhotos = [];
+      if (list) list.replaceChildren();
+      if (empty) empty.hidden = true;
+      if (count) count.textContent = '暂不可用';
+      renderOwnerAlbumSelect();
+      setMessage(message, albumErrorText(error), 'error');
+    }
+  }
+
+  function loadAlbumManager() {
+    if (!photoClient || !isOwner(currentSession)) return Promise.resolve();
+    if (albumManagerPromise) {
+      albumManagerReloadNeeded = true;
+      return albumManagerPromise;
+    }
+    albumManagerPromise = (async function () {
+      try {
+        do {
+          albumManagerReloadNeeded = false;
+          await loadAlbumManagerNow();
+        } while (albumManagerReloadNeeded);
+      } finally {
+        albumManagerPromise = null;
+      }
+    })();
+    return albumManagerPromise;
+  }
+
+  async function handleDeletePhoto(photo) {
+    if (!isOwner(currentSession)) return;
+    var label = photo.title || formatDate(photo.taken_date) || '这张照片';
+    if (!window.confirm('确定删除照片「' + label + '」吗？此操作无法撤销。')) return;
+
+    var message = byId('albumManagerMessage');
+    try {
+      setMessage(message, '正在删除照片…', '');
+      var deleteResult = await photoClient.from('photography_photos').delete().eq('id', photo.id);
+      if (deleteResult.error) throw deleteResult.error;
+
+      var removeResult = await photoClient.storage.from(photo.storage_bucket).remove([photo.storage_path]);
+      if (removeResult.error) {
+        await loadAlbumManager();
+        setMessage(message, '照片记录已删除，但存储文件没有清理成功。请稍后重试，或到 Supabase Storage 手动清理。', 'error');
+        return;
+      }
+      await loadAlbumManager();
+      setMessage(message, '已删除照片。', 'success');
+    } catch (error) {
+      setMessage(message, albumErrorText(error), 'error');
+    }
+  }
+
+  async function handleDeleteAlbum(album) {
+    if (!isOwner(currentSession)) return;
+    var photos = ownerPhotos.filter(function (photo) { return photo.album_id === album.id; });
+    var question = '确定删除相册「' + album.title + '」吗？' +
+      (photos.length ? '里面的 ' + photos.length + ' 张照片也会一并删除，' : '') +
+      '此操作无法撤销。';
+    if (!window.confirm(question)) return;
+
+    var message = byId('albumManagerMessage');
+    try {
+      setMessage(message, '正在删除相册…', '');
+      for (var i = 0; i < photos.length; i++) {
+        var removeResult = await photoClient.storage.from(photos[i].storage_bucket).remove([photos[i].storage_path]);
+        if (removeResult.error) throw removeResult.error;
+      }
+      var result = await photoClient.rpc('photo_album_delete', { p_album_id: album.id });
+      if (result.error) throw result.error;
+      if (editingAlbum && editingAlbum.id === album.id) closeAlbumForm();
+      await loadAlbumManager();
+      setMessage(message, '已删除相册「' + album.title + '」。', 'success');
+    } catch (error) {
+      setMessage(message, albumErrorText(error), 'error');
     }
   }
 
@@ -578,6 +1115,7 @@
         setMessage(byId('ownerPasswordMessage'), '你已通过邮件链接登录。请设置一个登录密码，以后就可以用邮箱和密码登录。', 'success');
       }
       loadPending();
+      loadAlbumManager();
       return;
     }
 
@@ -656,6 +1194,18 @@
     if (ownerLoginForm) ownerLoginForm.addEventListener('submit', handleLogin);
     var ownerPasswordForm = byId('ownerPasswordForm');
     if (ownerPasswordForm) ownerPasswordForm.addEventListener('submit', handleSetPassword);
+    var albumForm = byId('albumForm');
+    if (albumForm) albumForm.addEventListener('submit', handleAlbumSubmit);
+    var albumNewToggle = byId('albumNewToggle');
+    if (albumNewToggle) {
+      albumNewToggle.addEventListener('click', function () {
+        openAlbumForm(null);
+      });
+    }
+    var albumCancel = byId('albumCancel');
+    if (albumCancel) albumCancel.addEventListener('click', closeAlbumForm);
+    var albumVisibility = byId('albumVisibility');
+    if (albumVisibility) albumVisibility.addEventListener('change', syncAlbumPasswordFields);
 
     var ownerRefresh = byId('ownerRefresh');
     if (ownerRefresh) ownerRefresh.addEventListener('click', loadPending);

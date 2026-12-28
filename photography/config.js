@@ -13,6 +13,7 @@ window.PHOTO_CONFIG = {
   ownerName: '杨新宇',
   publicBucket: 'photography-public',
   pendingBucket: 'photography-pending',
+  albumBucket: 'photography-albums',
   maxFileBytes: 15 * 1024 * 1024,
   pageSize: 6
 };

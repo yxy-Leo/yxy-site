@@ -115,7 +115,7 @@
             <p class="photo-eyebrow">OWNER</p>
             <h2 class="photo-card-title" id="ownerTitle">站长后台</h2>
           </div>
-          <p class="photo-owner-lead">上传自己的照片会直接展示；访客投稿在这里审核，通过后才会出现在摄影集里。</p>
+          <p class="photo-owner-lead">上传自己的照片到任意相册，并设置公开或私密；访客投稿在这里审核，通过后才会出现在摄影集里。</p>
         </div>
 
         <div id="ownerSignedOut">
@@ -174,13 +174,67 @@
           </details>
 
           <div class="photo-owner-area">
+            <section class="demo-panel photo-album-manager" aria-labelledby="ownerAlbumsTitle" id="ownerAlbums">
+              <div class="photo-pending-head">
+                <div>
+                  <p class="photo-eyebrow">ALBUMS</p>
+                  <h3 class="photo-card-title" id="ownerAlbumsTitle">相册管理</h3>
+                </div>
+                <div class="photo-pending-head-actions">
+                  <span class="photo-pending-count" id="ownerAlbumCount">加载中…</span>
+                  <button class="demo-btn" id="albumNewToggle" type="button">新建相册</button>
+                </div>
+              </div>
+              <p class="photo-login-note">公开相册会直接显示在摄影集；私密相册需要访客输入你设置的密码。照片可以在下方逐个删除，也可以在“上传我的照片”里添加到任意相册。</p>
+              <p class="photo-message" id="albumManagerMessage" role="status" aria-live="polite"></p>
+
+              <form class="photo-form photo-album-form" id="albumForm" hidden novalidate>
+                <input type="hidden" id="albumId">
+                <div class="photo-form-grid">
+                  <div class="photo-field">
+                    <label for="albumTitle">相册名<span class="photo-required">*</span></label>
+                    <input class="photo-input" id="albumTitle" type="text" maxlength="60" required>
+                  </div>
+                  <div class="photo-field">
+                    <label for="albumVisibility">可见性</label>
+                    <select class="photo-input photo-select" id="albumVisibility">
+                      <option value="public">公开 — 任何人可看</option>
+                      <option value="private">私密 — 需要密码</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="photo-field">
+                  <label for="albumDescription">相册说明<span class="photo-required">(可选)</span></label>
+                  <textarea class="photo-textarea" id="albumDescription" maxlength="300"></textarea>
+                </div>
+                <div class="photo-form-grid" id="albumPasswordFields" hidden>
+                  <div class="photo-field">
+                    <label for="albumPassword">私密密码</label>
+                    <input class="photo-input" id="albumPassword" type="password" minlength="4" maxlength="72" autocomplete="new-password" placeholder="至少 4 位">
+                    <span class="photo-field-note" id="albumPasswordHint">访客要查看这个相册，需要输入这个密码。</span>
+                  </div>
+                  <div class="photo-field">
+                    <label for="albumPasswordConfirm">确认密码</label>
+                    <input class="photo-input" id="albumPasswordConfirm" type="password" minlength="4" maxlength="72" autocomplete="new-password" placeholder="再输入一次">
+                  </div>
+                </div>
+                <div class="photo-form-actions">
+                  <button class="demo-btn demo-btn--primary" id="albumSubmit" type="submit">创建相册</button>
+                  <button class="demo-btn" id="albumCancel" type="button">取消</button>
+                </div>
+              </form>
+
+              <div class="photo-album-manager-list" id="albumManagerList"></div>
+              <p class="photo-empty photo-empty--owner" id="albumManagerEmpty" hidden>还没有相册。点击“新建相册”开始吧。</p>
+            </section>
+
             <section class="demo-panel photo-form-card" aria-labelledby="ownerUploadTitle">
               <div class="photo-card-head">
                 <div>
                   <p class="photo-eyebrow">OWNER UPLOAD</p>
                   <h3 class="photo-card-title" id="ownerUploadTitle">上传我的照片</h3>
                 </div>
-                <span class="photo-pill">立即展示</span>
+                <span class="photo-pill">按相册展示</span>
               </div>
               <form class="photo-form" id="ownerUploadForm" novalidate>
                 <div class="photo-form-grid">
@@ -194,9 +248,16 @@
                   </div>
                 </div>
                 <div class="photo-field">
+                  <label for="ownerAlbum">放入相册<span class="photo-required">*</span></label>
+                  <select class="photo-input photo-select" id="ownerAlbum" name="album_id" required>
+                    <option value="">正在加载相册…</option>
+                  </select>
+                  <span class="photo-field-note">新上传的照片会进入所选相册；私密相册只有输入相册密码才能查看。</span>
+                </div>
+                <div class="photo-field">
                   <label for="ownerFile">照片<span class="photo-required">*</span></label>
                   <input class="photo-file" id="ownerFile" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required>
-                  <span class="photo-field-note">JPG / PNG / WebP / AVIF，单张不超过 15 MB。照片会存放在公开的站长目录里。</span>
+                  <span class="photo-field-note">JPG / PNG / WebP / AVIF，单张不超过 15 MB。照片会存放在所选相册里。</span>
                 </div>
                 <div class="photo-field">
                   <label for="ownerPhotoTitle">标题<span class="photo-required">(可选)</span></label>

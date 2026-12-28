@@ -1,28 +1,33 @@
 # ｜留下世界一帧｜摄影集
 
-摄影集挂在首页 `#photography`，访客和站长都从 `photography/contribute.html` 进入上传。
+摄影集挂在首页 `#photography`。访客和站长都从 `photography/contribute.html` 进入上传；站长登录后可以创建相册、设置公开或私密，并增删照片。
 
 ## 结构
 
-- `../index.html#photography`：公开摄影集，只显示已通过的照片。
-- `contribute.html`：访客投稿、站长登录、站长上传与审核。
-- `config.js`：Supabase 项目地址、publishable key、站长邮箱。
-- `setup.sql`：建表、存储桶和 RLS 权限的一次性 SQL。
+- `../index.html#photography`：公开摄影集。显示公开相册和已通过的访客照片；私密相册显示密码输入框，输入正确密码后才能查看。
+- `contribute.html`：访客投稿、站长登录、相册管理、站长上传和访客投稿审核。
+- `config.js`：Supabase 项目地址、publishable key、站长邮箱和存储桶名称。
+- `setup.sql`：建表、存储桶、密码验证函数和 RLS 权限的一次性 SQL。
+- `gallery-home.js`：首页相册展示、访客照片展示和私密相册解锁。
+- `photography.css`：摄影集样式。
 
-## 启用步骤（只需要做一次）
+## 启用步骤
 
 ### 1. 运行 SQL
 
 打开 [Supabase SQL Editor](https://supabase.com/dashboard/project/mxkhcswrdkqmqhrcwjxl/sql/new)，把 `setup.sql` 的全部内容粘贴进去，点击 **Run**。
 
-这一步会创建：
+这一步会创建或更新：
 
-- 数据表 `photography_photos`（署名、拍摄日期、标题、说明、存储位置、审核状态）
-- 公开存储桶 `photography-public`（`owner/` 和已通过的 `visitors/`）
+- `photography_photos`：署名、日期、标题、说明、所属相册、存储位置、审核状态
+- `photography_albums`：相册标题、说明、公开/私密状态、加密保存的相册密码
+- `photo_album_access`：访客输入相册密码后获得的两小时临时访问记录
+- 公开存储桶 `photography-public`（保存已通过的访客投稿，以及少量旧版站长照片）
 - 私有待审核桶 `photography-pending`（`visitors/`）
-- 对应的 Row Level Security 权限
+- 私有相册桶 `photography-albums`（`<album_id>/`，站长所有新上传的相册照片）
+- 相册创建、修改、删除、密码验证、解锁和照片访问的数据库函数及 RLS 权限
 
-SQL 不会删除已有数据，可以重复执行。
+SQL 不会删除已有照片，可以重复执行。升级时会把站长原来的照片归入默认公开相册「我的镜头」；站长第一次打开新版后台时，旧版公开存储的站长照片会自动迁移到私有相册桶，迁移完成后这个相册才可以设为私密。
 
 ### 2. 创建站长登录账号
 
@@ -42,21 +47,32 @@ SQL 不会删除已有数据，可以重复执行。
 
 改完后重新运行 SQL，并使用新邮箱创建 Authentication 用户。
 
-访客不需要注册或登录，直接在上传页填写署名、日期和照片即可。建议在 Authentication 设置里关闭公开注册，只保留站长账号。
+### 3. 开启 Anonymous Sign-Ins
 
-### 3. 测试一次
+私密相册的密码验证需要 Supabase Auth 给访客一个匿名会话。普通浏览和访客投稿不需要它，只有有人输入相册密码时才会用到。
+
+1. 打开 Supabase Dashboard 的 **Authentication**。
+2. 进入 **Sign In / Providers**（旧版界面里叫 **Providers**）。
+3. 找到 **Anonymous Sign-Ins / 匿名登录**，打开开关并保存。
+4. 如果项目设置了 CAPTCHA，请确认匿名登录没有被误拦截。
+
+不要向任何人索要 Supabase 的 `service_role`、`sb_secret_` 或数据库密码；浏览器只使用 publishable key。
+
+### 4. 测试一次
 
 1. 打开 `photography/contribute.html`，登录站长后台。
-2. 上传一张照片，确认它出现在首页“我的镜头”。
-3. 用无痕窗口打开上传页，作为访客投递一张照片。
-4. 回到站长后台，在“待审核投稿”里点击“通过并发布”。
+2. 在“相册管理”里新建一个公开相册，在“上传我的照片”里选择它并上传一张照片；刷新首页，应该能在对应相册里看到。
+3. 新建一个私密相册并设置密码，再上传一张照片。首页应该只显示锁定卡片；输入错误密码不显示照片，输入正确密码后才显示。
+4. 用无痕窗口作为访客投递一张照片，再回到站长后台，在“待审核投稿”里点击“通过并发布”。
 5. 刷新首页，应该能在“访客的一帧”看到它。
 
 ## 文件和隐私
 
 - 访客照片先写入私有桶 `photography-pending`，未通过前不会出现在公开摄影集里，也不能被匿名读出。
 - 通过审核时，站长浏览器会把照片复制到公开桶 `photography-public/visitors/`，再删除待审核副本。
-- 站长照片直接写到 `photography-public/owner/`，不会混进访客目录。
+- 站长相册照片写入私有桶 `photography-albums/<album_id>/`。公开相册的照片通过 RLS 允许访客读取并生成短期签名地址；私密相册的照片只有输入密码、获得两小时临时访问记录后才能读取。
+- 站长原来保存在 `photography-public/owner/` 的照片会在首次打开新版相册管理时自动迁移到 `photography-albums/`，并从公开桶移除。
+- 私密相册的密码只保存 bcrypt 哈希（`photography_albums.password_hash`），不会通过 API 返回，也不会保存在照片元数据里。修改密码或改为公开会让已有的临时访问记录失效。
 - 照片可能带有拍摄设备写入的 EXIF 定位等信息；上传页要求投稿人确认自己拥有分享权，并提示不要上传不想公开的隐私信息。
 
 ## 依赖
