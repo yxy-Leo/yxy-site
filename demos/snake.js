@@ -322,6 +322,10 @@
   };
   var DIR_LIST = [DIRS.up, DIRS.down, DIRS.left, DIRS.right];
 
+  function cloneDirection(dir) {
+    return { x: dir.x, y: dir.y };
+  }
+
   function directionFromKeyEvent(event) {
     var key = typeof event.key === 'string' ? event.key.toLowerCase() : '';
     switch (key) {
@@ -426,7 +430,7 @@
     dangers.push({
       x: pos.x,
       y: pos.y,
-      dir: DIR_LIST[Math.floor(Math.random() * DIR_LIST.length)],
+      dir: cloneDirection(DIR_LIST[Math.floor(Math.random() * DIR_LIST.length)]),
       style: makeDangerStyle(dangers.length + Math.floor(Math.random() * 23))
     });
   }
@@ -542,7 +546,7 @@
       started = true;
       running = true;
       paused = false;
-      direction = initialDirection || DIRS.right;
+      direction = cloneDirection(initialDirection || DIRS.right);
       directionQueue = [];
       elapsed = 0;
       snakeAccumulator = 0;
@@ -611,7 +615,7 @@
     var oppositeDirection = base && base.x === -dir.x && base.y === -dir.y;
     if (paused) {
       if (!sameDirection && !oppositeDirection && directionQueue.length < 2) {
-        directionQueue.push(dir);
+        directionQueue.push(cloneDirection(dir));
       }
       resumeGame();
       return;
@@ -619,7 +623,7 @@
     if (sameDirection || oppositeDirection) return;
     if (!running) return;
     if (directionQueue.length >= 2) return;
-    directionQueue.push(dir);
+    directionQueue.push(cloneDirection(dir));
   }
 
   function stepSnake() {
@@ -667,18 +671,21 @@
     for (var i = 0; i < dangers.length && running && !over; i++) {
       var d = dangers[i];
       if (Math.random() < 0.18) {
-        d.dir = DIR_LIST[Math.floor(Math.random() * DIR_LIST.length)];
+        d.dir = cloneDirection(DIR_LIST[Math.floor(Math.random() * DIR_LIST.length)]);
       }
-      var nx = d.x + d.dir.x;
-      var ny = d.y + d.dir.y;
+      var dx = d.dir.x;
+      var dy = d.dir.y;
+      var nx = d.x + dx;
+      var ny = d.y + dy;
       if (nx < 0 || nx >= COLS) {
-        d.dir.x *= -1;
-        nx = d.x + d.dir.x;
+        dx = -dx;
+        nx = d.x + dx;
       }
       if (ny < 0 || ny >= ROWS) {
-        d.dir.y *= -1;
-        ny = d.y + d.dir.y;
+        dy = -dy;
+        ny = d.y + dy;
       }
+      d.dir = { x: dx, y: dy };
       d.x = nx;
       d.y = ny;
       if (sameCell(d, snake[0])) {
