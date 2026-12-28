@@ -614,6 +614,26 @@
   max-width: 34rem;
 }
 
+.photo-password-panel {
+  margin-bottom: 1rem;
+}
+
+.photo-password-panel summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.photo-password-panel[open] summary {
+  margin-bottom: 0.8rem;
+}
+
+.photo-password-panel .photo-login-note {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+}
+
 .photo-login-note {
   margin-top: 1rem;
   color: var(--muted);

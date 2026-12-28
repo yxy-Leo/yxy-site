@@ -152,6 +152,27 @@
             <button class="demo-btn" id="ownerLogout" type="button">退出登录</button>
           </div>
 
+          <details class="demo-panel photo-login-panel photo-password-panel" id="ownerPasswordPanel">
+            <summary>设置登录密码</summary>
+            <p class="photo-login-note">如果通过邀请邮件第一次登录，请在这里设置一个密码；以后就可以用邮箱和密码登录。</p>
+            <form class="photo-form" id="ownerPasswordForm" novalidate>
+              <div class="photo-form-grid">
+                <div class="photo-field">
+                  <label for="ownerNewPassword">新密码</label>
+                  <input class="photo-input" id="ownerNewPassword" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="至少 8 位">
+                </div>
+                <div class="photo-field">
+                  <label for="ownerNewPasswordConfirm">确认密码</label>
+                  <input class="photo-input" id="ownerNewPasswordConfirm" name="new_password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="再输入一次">
+                </div>
+              </div>
+              <div class="photo-form-actions">
+                <button class="demo-btn" id="ownerSetPassword" type="submit">保存新密码</button>
+              </div>
+              <p class="photo-message" id="ownerPasswordMessage" role="status" aria-live="polite"></p>
+            </form>
+          </details>
+
           <div class="photo-owner-area">
             <section class="demo-panel photo-form-card" aria-labelledby="ownerUploadTitle">
               <div class="photo-card-head">

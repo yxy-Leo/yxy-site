@@ -33,6 +33,8 @@ SQL 不会删除已有数据，可以重复执行。
 3. 邮箱填 `yangxinyu20070912@qq.com`，设置一个密码，并确认邮箱。
 4. 之后在 `photography/contribute.html` 的“站长后台”用这个邮箱和密码登录。
 
+也可以由站长在 Users 里发送邀请邮件。点击邀请链接后会回到上传页并自动登录，站长后台会展开“设置登录密码”面板；设置一次密码后，就可以一直用邮箱和密码登录。邀请链接使用的站点地址已在 Supabase 的 **Authentication → URL Configuration** 中配置为线上上传页。
+
 如果要把站长邮箱改成别的地址，需要同时改两个地方：
 
 - `photography/config.js` 里的 `ownerEmail`
