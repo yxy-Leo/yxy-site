@@ -289,6 +289,23 @@
               <p class="photo-empty photo-empty--owner" id="ownerPendingEmpty" hidden>目前没有待审核的访客投稿。</p>
               <p class="photo-message" id="ownerPendingMessage" role="status" aria-live="polite"></p>
             </section>
+
+            <section class="demo-panel photo-pending-panel photo-published-panel" aria-labelledby="ownerVisitorTitle">
+              <div class="photo-pending-head">
+                <div>
+                  <p class="photo-eyebrow">VISITOR PHOTOS</p>
+                  <h3 class="photo-card-title" id="ownerVisitorTitle">已发布的访客照片</h3>
+                </div>
+                <div class="photo-pending-head-actions">
+                  <span class="photo-pending-count" id="ownerVisitorCount">加载中…</span>
+                  <button class="demo-btn" id="ownerVisitorRefresh" type="button">刷新</button>
+                </div>
+              </div>
+              <p class="photo-login-note">这些照片已经显示在首页「访客的一帧」里。删除后会从首页和存储中永久移除，无法恢复。</p>
+              <div class="photo-pending-list" id="ownerVisitorList"></div>
+              <p class="photo-empty photo-empty--owner" id="ownerVisitorEmpty" hidden>目前没有已发布的访客照片。</p>
+              <p class="photo-message" id="ownerVisitorMessage" role="status" aria-live="polite"></p>
+            </section>
           </div>
         </div>
       </section>

@@ -1067,6 +1067,7 @@
 
       await photoClient.storage.from(sourceBucket).remove([row.storage_path]);
       await loadPending();
+      await loadPublishedVisitorPhotos();
       setMessage(message, '已通过并发布；它会出现在「访客的一帧」。', 'success');
     } catch (error) {
       approveButton.disabled = false;
@@ -1099,6 +1100,151 @@
     }
   }
 
+  async function loadPublishedVisitorPhotos() {
+    if (!isOwner(currentSession)) return;
+    var list = byId('ownerVisitorList');
+    var empty = byId('ownerVisitorEmpty');
+    var count = byId('ownerVisitorCount');
+    var message = byId('ownerVisitorMessage');
+    var refresh = byId('ownerVisitorRefresh');
+    if (!list) return;
+
+    if (refresh) refresh.disabled = true;
+    if (count) count.textContent = '加载中…';
+    setMessage(message, '', '');
+
+    try {
+      var result = await photoClient
+        .from('photography_photos')
+        .select('id, kind, status, credit_name, taken_date, title, caption, storage_bucket, storage_path, mime_type, width, height, created_at')
+        .eq('kind', 'visitor')
+        .eq('status', 'approved')
+        .order('taken_date', { ascending: false })
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (result.error) throw result.error;
+
+      var rows = result.data || [];
+      var imageUrls = {};
+      await Promise.all(rows.map(async function (row) {
+        try {
+          imageUrls[row.id] = await photoDisplayUrl(row);
+        } catch (error) {
+          imageUrls[row.id] = '';
+        }
+      }));
+
+      list.replaceChildren();
+      rows.forEach(function (row) {
+        list.appendChild(createPublishedVisitorCard(row, imageUrls[row.id], message));
+      });
+      if (empty) empty.hidden = rows.length !== 0;
+      if (count) count.textContent = totalLabel(rows.length);
+    } catch (error) {
+      if (count) count.textContent = '加载失败';
+      if (empty) empty.hidden = true;
+      setMessage(message, errorText(error), 'error');
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
+  function createPublishedVisitorCard(row, imageUrl, message) {
+    var card = document.createElement('article');
+    card.className = 'photo-pending-card';
+
+    if (imageUrl) {
+      var image = document.createElement('img');
+      image.className = 'photo-pending-image';
+      image.src = imageUrl;
+      image.alt = '访客照片：' + row.credit_name;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      card.appendChild(image);
+    } else {
+      var broken = document.createElement('div');
+      broken.className = 'photo-pending-image';
+      broken.style.display = 'grid';
+      broken.style.placeItems = 'center';
+      broken.style.color = 'var(--muted)';
+      broken.style.fontSize = '0.75rem';
+      broken.textContent = '无法预览照片';
+      card.appendChild(broken);
+    }
+
+    var body = document.createElement('div');
+    body.className = 'photo-pending-body';
+
+    var meta = document.createElement('div');
+    meta.className = 'photo-pending-meta';
+    meta.textContent = row.credit_name;
+
+    var date = document.createElement('time');
+    date.className = 'photo-pending-date';
+    date.dateTime = row.taken_date || '';
+    date.textContent = formatDate(row.taken_date);
+
+    var title = document.createElement('p');
+    title.className = 'photo-pending-title';
+    title.textContent = [row.title, row.caption].filter(Boolean).join(' · ') || '（没有附加说明）';
+
+    var actions = document.createElement('div');
+    actions.className = 'photo-pending-actions';
+
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'demo-btn photo-visitor-delete';
+    remove.textContent = '删除照片';
+    remove.setAttribute('aria-label', '删除访客照片：' + row.credit_name);
+    remove.addEventListener('click', function () {
+      deletePublishedVisitorPhoto(row, remove, message);
+    });
+
+    actions.appendChild(remove);
+    body.appendChild(meta);
+    body.appendChild(date);
+    body.appendChild(title);
+    body.appendChild(actions);
+    card.appendChild(body);
+    return card;
+  }
+
+  async function deletePublishedVisitorPhoto(row, button, message) {
+    if (button && button.disabled) return;
+    if (!window.confirm('确定删除访客「' + row.credit_name + '」的照片吗？删除后会从首页「访客的一帧」和存储中永久移除，无法恢复。')) return;
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = '删除中…';
+    }
+    setMessage(message, '', '');
+
+    var sourceBucket = row.storage_bucket || config.publicBucket;
+    var rowDeleted = false;
+    try {
+      var removal = await photoClient.from('photography_photos').delete().eq('id', row.id);
+      if (removal.error) throw removal.error;
+      rowDeleted = true;
+
+      var objectRemoval = await photoClient.storage.from(sourceBucket).remove([row.storage_path]);
+      if (objectRemoval.error) throw objectRemoval.error;
+
+      await loadPublishedVisitorPhotos();
+      setMessage(message, '已删除访客「' + row.credit_name + '」的照片。刷新首页后「访客的一帧」会更新。', 'success');
+    } catch (error) {
+      if (rowDeleted) {
+        await loadPublishedVisitorPhotos();
+        setMessage(message, '照片已从首页移除，但存储文件没有清理成功。请稍后重试或到 Supabase Storage 清理。', 'error');
+      } else {
+        if (button) {
+          button.disabled = false;
+          button.textContent = '删除照片';
+        }
+        setMessage(message, errorText(error), 'error');
+      }
+    }
+  }
+
   function renderAuth(session) {
     currentSession = session || null;
     var signedOut = byId('ownerSignedOut');
@@ -1118,6 +1264,7 @@
       }
       loadPending();
       loadAlbumManager();
+      loadPublishedVisitorPhotos();
       return;
     }
 
@@ -1127,6 +1274,10 @@
     if (list) list.replaceChildren();
     var count = byId('ownerPendingCount');
     if (count) count.textContent = '加载中…';
+    var visitorList = byId('ownerVisitorList');
+    if (visitorList) visitorList.replaceChildren();
+    var visitorCount = byId('ownerVisitorCount');
+    if (visitorCount) visitorCount.textContent = '加载中…';
 
     if (session) {
       var loginMessage = byId('ownerLoginMessage');
@@ -1211,6 +1362,8 @@
 
     var ownerRefresh = byId('ownerRefresh');
     if (ownerRefresh) ownerRefresh.addEventListener('click', loadPending);
+    var ownerVisitorRefresh = byId('ownerVisitorRefresh');
+    if (ownerVisitorRefresh) ownerVisitorRefresh.addEventListener('click', loadPublishedVisitorPhotos);
     var ownerLogout = byId('ownerLogout');
     if (ownerLogout) ownerLogout.addEventListener('click', handleLogout);
 
