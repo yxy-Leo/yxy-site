@@ -150,7 +150,7 @@
     if (/password/i.test(message)) {
       return '密码不符合要求，请换一个至少 8 位、未在其他网站用过的密码。';
     }
-    return '操作没有完成，请稍后再试。[' + message + ']';
+    return '操作没有完成，请稍后再试。';
   }
 
   function setBusy(button, busy, busyText) {
@@ -234,7 +234,7 @@
 
     try {
       setMessage(message, '', '');
-      var meta = validateMetadata('ownerName', 'ownerDate', 'ownerTitle', 'ownerCaption');
+      var meta = validateMetadata('ownerName', 'ownerDate', 'ownerPhotoTitle', 'ownerCaption');
       var fileInput = byId('ownerFile');
       var prepared = await prepareImage(fileInput && fileInput.files ? fileInput.files[0] : null);
       var path = makeStoragePath('owner', prepared.ext);
