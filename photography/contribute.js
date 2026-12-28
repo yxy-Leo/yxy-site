@@ -772,6 +772,7 @@
 
     var message = byId('albumManagerMessage');
     try {
+      setMessage(byId('ownerUploadMessage'), '', '');
       setMessage(message, '正在删除照片…', '');
       var deleteResult = await photoClient.from('photography_photos').delete().eq('id', photo.id);
       if (deleteResult.error) throw deleteResult.error;
@@ -799,6 +800,7 @@
 
     var message = byId('albumManagerMessage');
     try {
+      setMessage(byId('ownerUploadMessage'), '', '');
       setMessage(message, '正在删除相册…', '');
       for (var i = 0; i < photos.length; i++) {
         var removeResult = await photoClient.storage.from(photos[i].storage_bucket).remove([photos[i].storage_path]);
