@@ -1662,7 +1662,6 @@
     if (clear) clear.hidden = true;
     if (count) count.textContent = '加载中…';
     setMessage(byId('ownerCommentMessage'), '', '');
-    list.replaceChildren();
     try {
       var commentResult = await photoClient
         .from('journal_comments')
@@ -1687,6 +1686,7 @@
       });
 
       var rows = commentResult.data || [];
+      list.replaceChildren();
       rows.forEach(function (row) {
         list.appendChild(createOwnerCommentCard(row, commentTargetContext(row, logsById, messagesById)));
       });
@@ -1694,6 +1694,7 @@
       if (count) count.textContent = rows.length + ' 条';
       if (clear) clear.hidden = rows.length === 0;
     } catch (error) {
+      list.replaceChildren();
       if (count) count.textContent = '加载失败';
       if (empty) empty.hidden = true;
       setMessage(byId('ownerCommentMessage'), commentErrorText(error), 'error');
@@ -1753,6 +1754,7 @@
   }
 
   var initialHashScrollHandled = false;
+  var ownerLoginFallbackShown = false;
 
   function scrollToInitialHash() {
     if (initialHashScrollHandled) return;
@@ -1768,10 +1770,23 @@
     if (!/^[A-Za-z][\w-]*$/.test(id)) return;
     var target = byId(id);
     if (!target) return;
-    if (!isOwner(currentSession) && target.closest('#ownerSignedIn')) target = byId('owner');
+    if (!isOwner(currentSession) && target.closest('#ownerSignedIn')) {
+      if (ownerLoginFallbackShown) return;
+      ownerLoginFallbackShown = true;
+      var loginTarget = byId('owner');
+      if (!loginTarget) return;
+      window.setTimeout(function () {
+        loginTarget.scrollIntoView({ block: 'start' });
+      }, 0);
+      return;
+    }
     if (!target) return;
+    initialHashScrollHandled = true;
     window.setTimeout(function () {
-      if (target.hidden || target.closest('[hidden]')) return;
+      if (target.hidden || target.closest('[hidden]')) {
+        initialHashScrollHandled = false;
+        return;
+      }
       target.scrollIntoView({ block: 'start' });
     }, 0);
   }
@@ -1793,13 +1808,14 @@
         if (passwordPanel) passwordPanel.open = true;
         setMessage(byId('ownerPasswordMessage'), '你已通过邮件链接登录。请设置一个登录密码，以后就可以用邮箱和密码登录。', 'success');
       }
-      loadPending();
-      loadAlbumManager();
-      loadPublishedVisitorPhotos();
-      loadOwnerLogs();
-      loadOwnerGuestbook();
-      loadOwnerComments();
-      scrollToInitialHash();
+      Promise.all([
+        loadPending(),
+        loadAlbumManager(),
+        loadPublishedVisitorPhotos(),
+        loadOwnerLogs(),
+        loadOwnerGuestbook(),
+        loadOwnerComments()
+      ]).then(scrollToInitialHash, scrollToInitialHash);
       return;
     }
 
