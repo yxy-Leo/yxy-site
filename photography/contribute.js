@@ -1525,10 +1525,13 @@
     }
     setMessage(message, '', '');
     try {
-      var result = await photoClient.rpc('guestbook_clear_all');
+      var result = await photoClient
+        .from('guestbook_messages')
+        .delete()
+        .not('id', 'is', null);
       if (result.error) throw result.error;
       await loadOwnerGuestbook();
-      setMessage(message, '已清空全部访客留言' + (typeof result.data === 'number' ? '（' + result.data + ' 条）' : '') + '。', 'success');
+      setMessage(message, '已清空全部访客留言。', 'success');
     } catch (error) {
       setMessage(message, errorText(error), 'error');
     } finally {
