@@ -1550,6 +1550,30 @@
     }
   }
 
+  var initialHashScrollHandled = false;
+
+  function scrollToInitialHash() {
+    if (initialHashScrollHandled) return;
+    initialHashScrollHandled = true;
+    var raw = String(window.location.hash || '').slice(1);
+    if (!raw || raw.indexOf('=') !== -1) return;
+    var id;
+    try {
+      id = decodeURIComponent(raw);
+    } catch (error) {
+      return;
+    }
+    if (!/^[A-Za-z][\w-]*$/.test(id)) return;
+    var target = byId(id);
+    if (!target) return;
+    if (!isOwner(currentSession) && target.closest('#ownerSignedIn')) target = byId('owner');
+    if (!target) return;
+    window.setTimeout(function () {
+      if (target.hidden || target.closest('[hidden]')) return;
+      target.scrollIntoView({ block: 'start' });
+    }, 0);
+  }
+
   function renderAuth(session) {
     currentSession = session || null;
     var signedOut = byId('ownerSignedOut');
@@ -1572,6 +1596,7 @@
       loadPublishedVisitorPhotos();
       loadOwnerLogs();
       loadOwnerGuestbook();
+      scrollToInitialHash();
       return;
     }
 
@@ -1601,6 +1626,8 @@
       setMessage(loginMessage, '当前登录账号不是站长邮箱，已退出。', 'error');
       photoClient.auth.signOut();
     }
+
+    scrollToInitialHash();
   }
 
   function setDefaults() {

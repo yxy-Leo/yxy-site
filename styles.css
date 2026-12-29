@@ -1789,6 +1789,246 @@ img {
 }
 
 /* ==========================================================================
+   Owner hub · 站长入口
+   ========================================================================== */
+
+.owner-hub {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.owner-card {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: clamp(24px, 3vw, 36px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 14px 14px 0 var(--shadow);
+}
+
+.owner-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -58%;
+  right: -13%;
+  width: min(48vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 76%, transparent) 0%, color-mix(in srgb, var(--accent) 32%, transparent) 42%, transparent 72%);
+  opacity: 0.68;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.owner-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.owner-hub-head,
+.owner-hub-grid,
+.owner-hub-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.owner-hub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1.8rem;
+  padding-bottom: clamp(1rem, 2vw, 1.4rem);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.owner-hub-head .section-index {
+  margin-bottom: 0.6rem;
+}
+
+.owner-hub-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+.owner-hub-title em {
+  color: var(--muted);
+  font-family: var(--font-serif-cn);
+  font-size: 0.94em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.owner-hub-note {
+  margin: 0;
+  padding-bottom: 0.35rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.owner-hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 3.8rem);
+  padding: clamp(1.6rem, 3.2vw, 2.5rem) 0;
+}
+
+.owner-hub-copy > p {
+  max-width: 29rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.95;
+}
+
+.owner-hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+}
+
+.owner-hub-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.owner-hub-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+  padding: 0.88rem 0.95rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.owner-hub-link:hover {
+  border-color: var(--accent-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+}
+
+.owner-hub-link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.owner-hub-link-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.owner-hub-link-no {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.owner-hub-link-arrow {
+  font-size: 0.78rem;
+  line-height: 1;
+  opacity: 0.65;
+  transition: transform 0.25s ease;
+}
+
+.owner-hub-link:hover .owner-hub-link-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+.owner-hub-link strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.owner-hub-link small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.65;
+  transition: color 0.25s ease;
+}
+
+.owner-hub-link:hover small {
+  color: var(--accent-ink);
+  opacity: 0.8;
+}
+
+.owner-hub-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1.2rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .owner-hub-grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .owner-hub-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .owner-card {
+    padding: 1.25rem;
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--shadow);
+  }
+
+  .owner-hub-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-hub-link,
+  .owner-hub-link-arrow {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
    Contact
    ========================================================================== */
 
