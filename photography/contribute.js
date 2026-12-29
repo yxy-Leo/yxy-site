@@ -1245,6 +1245,300 @@
     }
   }
 
+  async function loadOwnerLogs() {
+    if (!isOwner(currentSession)) return;
+    var list = byId('ownerLogList');
+    var empty = byId('ownerLogEmpty');
+    var count = byId('ownerLogCount');
+    var refresh = byId('ownerLogRefresh');
+    if (!list) return;
+
+    if (refresh) refresh.disabled = true;
+    if (count) count.textContent = '加载中…';
+    setMessage(byId('ownerLogMessage'), '', '');
+    try {
+      var result = await photoClient
+        .from('journal_logs')
+        .select('id, title, content, log_date, created_at, updated_at')
+        .order('log_date', { ascending: false })
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (result.error) throw result.error;
+
+      var rows = result.data || [];
+      list.replaceChildren();
+      rows.forEach(function (row) {
+        list.appendChild(createOwnerLogCard(row));
+      });
+      if (empty) empty.hidden = rows.length !== 0;
+      if (count) count.textContent = rows.length + ' 篇';
+    } catch (error) {
+      if (count) count.textContent = '加载失败';
+      if (empty) empty.hidden = true;
+      setMessage(byId('ownerLogMessage'), errorText(error), 'error');
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
+  function createOwnerLogCard(log) {
+    var card = document.createElement('article');
+    card.className = 'photo-manage-card';
+
+    var head = document.createElement('div');
+    head.className = 'photo-manage-head';
+
+    var details = document.createElement('div');
+    var titleRow = document.createElement('div');
+    titleRow.className = 'photo-manage-title-row';
+
+    var title = document.createElement('h4');
+    title.className = 'photo-manage-title';
+    title.textContent = log.title;
+
+    var badge = document.createElement('span');
+    badge.className = 'photo-manage-badge';
+    badge.textContent = '我的日志';
+
+    titleRow.appendChild(title);
+    titleRow.appendChild(badge);
+    details.appendChild(titleRow);
+
+    var meta = document.createElement('p');
+    meta.className = 'photo-manage-meta';
+    meta.textContent = '日志日期：' + formatDate(log.log_date);
+    details.appendChild(meta);
+
+    var content = document.createElement('p');
+    content.className = 'photo-manage-description';
+    content.textContent = log.content;
+    details.appendChild(content);
+
+    var actions = document.createElement('div');
+    actions.className = 'photo-manage-actions';
+
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'demo-btn photo-manage-danger';
+    remove.textContent = '删除日志';
+    remove.addEventListener('click', function () {
+      deleteOwnerLog(log, remove);
+    });
+
+    actions.appendChild(remove);
+    head.appendChild(details);
+    head.appendChild(actions);
+    card.appendChild(head);
+    return card;
+  }
+
+  async function deleteOwnerLog(log, button) {
+    if (button && button.disabled) return;
+    if (!isOwner(currentSession)) return;
+    if (!window.confirm('确定删除日志「' + log.title + '」吗？删除后首页「我的日志」会将其移除，无法恢复。')) return;
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = '删除中…';
+    }
+    var message = byId('ownerLogMessage');
+    try {
+      var result = await photoClient.from('journal_logs').delete().eq('id', log.id);
+      if (result.error) throw result.error;
+      await loadOwnerLogs();
+      setMessage(message, '已删除日志「' + log.title + '」。', 'success');
+    } catch (error) {
+      if (button) {
+        button.disabled = false;
+        button.textContent = '删除日志';
+      }
+      setMessage(message, errorText(error), 'error');
+    }
+  }
+
+  async function handleOwnerLogSubmit(event) {
+    event.preventDefault();
+    var form = event.currentTarget;
+    var submit = byId('ownerLogSubmit');
+    var message = byId('ownerLogMessage');
+    if (submit && submit.disabled) return;
+    if (!isOwner(currentSession)) {
+      setMessage(message, '请先用站长账号登录。', 'error');
+      return;
+    }
+
+    try {
+      setMessage(message, '', '');
+      var title = (byId('ownerLogTitle').value || '').trim();
+      var content = (byId('ownerLogContent').value || '').trim();
+      var date = (byId('ownerLogDate').value || '').trim();
+      if (!date) throw validationError('请选择日志日期。');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw validationError('日志日期格式不正确。');
+      if (date > todayString()) throw validationError('日志日期不能晚于今天。');
+      if (!title) throw validationError('请填写日志标题。');
+      if (title.length > 100) throw validationError('日志标题最多 100 个字。');
+      if (!content) throw validationError('请填写日志正文。');
+      if (content.length > 8000) throw validationError('日志正文最多 8000 个字。');
+
+      setBusy(submit, true, '发布中…');
+      var result = await photoClient.from('journal_logs').insert({
+        title: title,
+        content: content,
+        log_date: date
+      });
+      if (result.error) throw result.error;
+
+      form.reset();
+      setDefaults();
+      await loadOwnerLogs();
+      setMessage(message, '日志已发布，它会出现在首页「我的日志」里。', 'success');
+    } catch (error) {
+      setMessage(message, error && error.isValidation ? error.message : errorText(error), 'error');
+    } finally {
+      setBusy(submit, false);
+    }
+  }
+
+  async function loadOwnerGuestbook() {
+    if (!isOwner(currentSession)) return;
+    var list = byId('ownerGuestbookList');
+    var empty = byId('ownerGuestbookEmpty');
+    var count = byId('ownerGuestbookCount');
+    var clear = byId('ownerGuestbookClear');
+    var refresh = byId('ownerGuestbookRefresh');
+    if (!list) return;
+
+    if (refresh) refresh.disabled = true;
+    if (clear) clear.hidden = true;
+    if (count) count.textContent = '加载中…';
+    setMessage(byId('ownerGuestbookMessage'), '', '');
+    try {
+      var result = await photoClient
+        .from('guestbook_messages')
+        .select('id, name, message, created_at')
+        .order('created_at', { ascending: false })
+        .limit(500);
+      if (result.error) throw result.error;
+
+      var rows = result.data || [];
+      list.replaceChildren();
+      rows.forEach(function (row) {
+        list.appendChild(createOwnerGuestbookCard(row));
+      });
+      if (empty) empty.hidden = rows.length !== 0;
+      if (count) count.textContent = rows.length + ' 条';
+      if (clear) clear.hidden = rows.length === 0;
+    } catch (error) {
+      if (count) count.textContent = '加载失败';
+      if (empty) empty.hidden = true;
+      setMessage(byId('ownerGuestbookMessage'), errorText(error), 'error');
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
+  function createOwnerGuestbookCard(row) {
+    var card = document.createElement('article');
+    card.className = 'photo-manage-card';
+
+    var head = document.createElement('div');
+    head.className = 'photo-manage-head';
+
+    var details = document.createElement('div');
+    var titleRow = document.createElement('div');
+    titleRow.className = 'photo-manage-title-row';
+
+    var name = document.createElement('h4');
+    name.className = 'photo-manage-title';
+    name.textContent = row.name;
+
+    var badge = document.createElement('span');
+    badge.className = 'photo-manage-badge';
+    badge.textContent = '访客留言';
+
+    titleRow.appendChild(name);
+    titleRow.appendChild(badge);
+    details.appendChild(titleRow);
+
+    var meta = document.createElement('p');
+    meta.className = 'photo-manage-meta';
+    meta.textContent = formatDateTime(row.created_at);
+    details.appendChild(meta);
+
+    var content = document.createElement('p');
+    content.className = 'photo-manage-description';
+    content.textContent = row.message;
+    details.appendChild(content);
+
+    var actions = document.createElement('div');
+    actions.className = 'photo-manage-actions';
+
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'demo-btn photo-manage-danger';
+    remove.textContent = '删除留言';
+    remove.addEventListener('click', function () {
+      deleteGuestbookMessage(row, remove);
+    });
+
+    actions.appendChild(remove);
+    head.appendChild(details);
+    head.appendChild(actions);
+    card.appendChild(head);
+    return card;
+  }
+
+  async function deleteGuestbookMessage(row, button) {
+    if (button && button.disabled) return;
+    if (!isOwner(currentSession)) return;
+    if (!window.confirm('确定删除访客「' + row.name + '」的这条留言吗？删除后首页会立即移除，无法恢复。')) return;
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = '删除中…';
+    }
+    var message = byId('ownerGuestbookMessage');
+    try {
+      var result = await photoClient.from('guestbook_messages').delete().eq('id', row.id);
+      if (result.error) throw result.error;
+      await loadOwnerGuestbook();
+      setMessage(message, '已删除访客「' + row.name + '」的留言。', 'success');
+    } catch (error) {
+      if (button) {
+        button.disabled = false;
+        button.textContent = '删除留言';
+      }
+      setMessage(message, errorText(error), 'error');
+    }
+  }
+
+  async function clearAllGuestbook() {
+    if (!isOwner(currentSession)) return;
+    var button = byId('ownerGuestbookClear');
+    var message = byId('ownerGuestbookMessage');
+    if (button && button.disabled) return;
+    if (!window.confirm('确定清空全部访客留言吗？所有留言都会从首页移除，此操作无法恢复。')) return;
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = '清空中…';
+    }
+    setMessage(message, '', '');
+    try {
+      var result = await photoClient.rpc('guestbook_clear_all');
+      if (result.error) throw result.error;
+      await loadOwnerGuestbook();
+      setMessage(message, '已清空全部访客留言' + (typeof result.data === 'number' ? '（' + result.data + ' 条）' : '') + '。', 'success');
+    } catch (error) {
+      setMessage(message, errorText(error), 'error');
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = '清空全部';
+      }
+    }
+  }
+
   function renderAuth(session) {
     currentSession = session || null;
     var signedOut = byId('ownerSignedOut');
@@ -1265,6 +1559,8 @@
       loadPending();
       loadAlbumManager();
       loadPublishedVisitorPhotos();
+      loadOwnerLogs();
+      loadOwnerGuestbook();
       return;
     }
 
@@ -1278,6 +1574,16 @@
     if (visitorList) visitorList.replaceChildren();
     var visitorCount = byId('ownerVisitorCount');
     if (visitorCount) visitorCount.textContent = '加载中…';
+    var logList = byId('ownerLogList');
+    if (logList) logList.replaceChildren();
+    var logCount = byId('ownerLogCount');
+    if (logCount) logCount.textContent = '加载中…';
+    var guestbookList = byId('ownerGuestbookList');
+    if (guestbookList) guestbookList.replaceChildren();
+    var guestbookCount = byId('ownerGuestbookCount');
+    if (guestbookCount) guestbookCount.textContent = '加载中…';
+    var guestbookClear = byId('ownerGuestbookClear');
+    if (guestbookClear) guestbookClear.hidden = true;
 
     if (session) {
       var loginMessage = byId('ownerLoginMessage');
@@ -1288,7 +1594,7 @@
 
   function setDefaults() {
     var today = todayString();
-    ['visitorDate', 'ownerDate'].forEach(function (id) {
+    ['visitorDate', 'ownerDate', 'ownerLogDate'].forEach(function (id) {
       var input = byId(id);
       if (!input) return;
       input.max = today;
@@ -1364,6 +1670,14 @@
     if (ownerRefresh) ownerRefresh.addEventListener('click', loadPending);
     var ownerVisitorRefresh = byId('ownerVisitorRefresh');
     if (ownerVisitorRefresh) ownerVisitorRefresh.addEventListener('click', loadPublishedVisitorPhotos);
+    var ownerLogForm = byId('ownerLogForm');
+    if (ownerLogForm) ownerLogForm.addEventListener('submit', handleOwnerLogSubmit);
+    var ownerLogRefresh = byId('ownerLogRefresh');
+    if (ownerLogRefresh) ownerLogRefresh.addEventListener('click', loadOwnerLogs);
+    var ownerGuestbookRefresh = byId('ownerGuestbookRefresh');
+    if (ownerGuestbookRefresh) ownerGuestbookRefresh.addEventListener('click', loadOwnerGuestbook);
+    var ownerGuestbookClear = byId('ownerGuestbookClear');
+    if (ownerGuestbookClear) ownerGuestbookClear.addEventListener('click', clearAllGuestbook);
     var ownerLogout = byId('ownerLogout');
     if (ownerLogout) ownerLogout.addEventListener('click', handleLogout);
 

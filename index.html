@@ -14,8 +14,9 @@
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="photography/photography.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="photography/photography.css">
+<link rel="stylesheet" href="journal/journal.css">
   <script>
     (function () {
       var root = document.documentElement;
@@ -475,6 +476,61 @@
             <span class="note-arrow" aria-hidden="true">✦</span>
           </article>
         </div>
+
+        <section class="journal" id="journal" aria-labelledby="journalHeadingTitle">
+          <div class="journal-heading">
+            <div>
+              <p class="journal-kicker">JOURNAL / 日志与留言</p>
+              <h3 class="journal-heading-title" id="journalHeadingTitle">写下的，和路过的话。</h3>
+            </div>
+            <p class="journal-heading-note">我的日志和访客留言分开摆在这里。访客留言无需审核，发布后就会直接出现。</p>
+          </div>
+
+          <div class="journal-columns">
+            <section class="journal-panel" aria-labelledby="journalLogsTitle">
+              <div class="journal-panel-head">
+                <div>
+                  <p class="journal-label">MY LOGS / 我的日志</p>
+                  <h4 class="journal-title" id="journalLogsTitle">我的日志</h4>
+                </div>
+                <span class="journal-count" id="journalLogCount">加载中…</span>
+              </div>
+              <div class="journal-log-list" id="journalLogList"></div>
+              <p class="journal-empty" id="journalLogEmpty" hidden>还没有日志。等站长写下第一篇。</p>
+              <p class="journal-status" id="journalLogStatus" role="status" aria-live="polite">正在加载日志…</p>
+            </section>
+
+            <section class="journal-panel journal-panel--guestbook" id="guestbook" aria-labelledby="journalGuestbookTitle">
+              <div class="journal-panel-head">
+                <div>
+                  <p class="journal-label">GUESTBOOK / 访客留言</p>
+                  <h4 class="journal-title" id="journalGuestbookTitle">访客留言</h4>
+                </div>
+                <span class="journal-count" id="journalGuestCount">加载中…</span>
+              </div>
+
+              <form class="journal-guestbook-form" id="journalGuestForm" novalidate>
+                <div class="journal-field">
+                  <label for="journalGuestName">你的称呼<span aria-hidden="true">*</span></label>
+                  <input class="journal-input" id="journalGuestName" type="text" maxlength="40" autocomplete="name" placeholder="怎么称呼你？" required>
+                </div>
+                <div class="journal-field">
+                  <label for="journalGuestMessage">留言内容<span aria-hidden="true">*</span></label>
+                  <textarea class="journal-textarea" id="journalGuestMessage" maxlength="1000" rows="3" placeholder="想说什么，就写在这里。" required></textarea>
+                </div>
+                <div class="journal-form-foot">
+                  <button class="btn btn-accent journal-submit" id="journalGuestSubmit" type="submit">发布留言 <span aria-hidden="true">↗</span></button>
+                  <span class="journal-hint">直接公开，无需审核。请不要填写隐私信息。</span>
+                </div>
+                <p class="journal-form-message" id="journalGuestMessageBox" role="status" aria-live="polite"></p>
+              </form>
+
+              <div class="journal-guest-list" id="journalGuestList"></div>
+              <p class="journal-empty" id="journalGuestEmpty" hidden>还没有访客留言，欢迎写第一条。</p>
+              <p class="journal-status" id="journalGuestStatus" role="status" aria-live="polite">正在加载留言…</p>
+            </section>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -624,5 +680,6 @@
   <script src="assets/vendor/supabase.min.js"></script>
   <script src="photography/config.js"></script>
   <script src="photography/gallery-home.js"></script>
+  <script src="journal/journal-home.js"></script>
 </body>
 </html>

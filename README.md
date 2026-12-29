@@ -38,6 +38,11 @@ yxy-site/
 │  ├─ photography.css               摄影集样式
 │  ├─ setup.sql                     建表、存储桶和权限 SQL
 │  └─ README.md                     摄影集启用说明
+├─ journal/           自留地 · 日志与访客留言
+│  ├─ journal-home.js               首页日志、留言展示与留言提交
+│  ├─ journal.css                   日志与留言样式
+│  ├─ setup.sql                     日志、留言表和权限 SQL
+│  └─ README.md                     日志与留言启用说明
 ├─ assets/
 │  ├─ favicon.svg
 │  ├─ yxy-mark.webp    首页的 Y 字母主视觉
@@ -77,6 +82,16 @@ yxy-site/
 - 首页在「我的相册」和「访客的一帧」两个区域展示照片；私密相册在解锁前只显示锁定卡片。
 
 摄影集使用的是 Supabase 免费后端。启用前需要在 SQL Editor 里运行 `photography/setup.sql`，在 Authentication 里创建站长账号，并开启 **Anonymous Sign-Ins**（供私密相册密码验证使用）。完整步骤见 [`photography/README.md`](photography/README.md)。
+
+## 自留地 · 日志与留言
+
+首页「04 / 自留地」的静态便签下面新增了「日志与留言」区域，左右分成两栏：
+
+- **我的日志**：站长在站长后台通过「我的日志」表单发布标题、日期和正文，也可以逐篇删除。
+- **访客留言**：访客在首页填写称呼和留言，点击发布后直接公开，不需要审核；站长可在后台的「访客留言管理」逐条删除，或使用「清空全部」。
+- 日志和留言存在不同的数据表里：`journal_logs` 只有站长可写、公开可读；`guestbook_messages` 所有人可读可发布，但只有站长能删除。
+
+启用时，在 SQL Editor 里执行 `journal/setup.sql`。它依赖 `photography/setup.sql` 里的站长身份函数。完整步骤见 [`journal/README.md`](journal/README.md)。
 
 ## 可以继续调整的地方
 
@@ -122,6 +137,7 @@ const SITE_CONFIG = {
 - 四个项目各自的「项目笔记」弹窗，支持 Esc、点击遮罩关闭
 - 四个作品都可以在线体验：分声道试听、动态壁纸视频、生命游戏、网页贪吃蛇
 - 摄影集「留下世界一帧」：访客投稿、站长上传与审核、站长自建公开/私密相册与照片增删、密码解锁
+- 自留地「日志与留言」：站长发布/删除日志、访客免审核留言、站长逐条删除或清空全部留言
 - 配置邮箱后支持一键复制邮箱，带提示条
 - 移动端全宽下拉菜单
 - 支持 `prefers-reduced-motion`（减少动态效果）
