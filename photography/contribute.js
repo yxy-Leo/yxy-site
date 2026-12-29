@@ -1525,13 +1525,21 @@
     }
     setMessage(message, '', '');
     try {
-      var result = await photoClient
-        .from('guestbook_messages')
-        .delete()
-        .not('id', 'is', null);
-      if (result.error) throw result.error;
+      var deletedCount = 0;
+      for (var round = 0; round < 20; round++) {
+        var batch = await photoClient.from('guestbook_messages').select('id').limit(500);
+        if (batch.error) throw batch.error;
+        var ids = (batch.data || []).map(function (row) { return row.id; });
+        if (!ids.length) break;
+        for (var i = 0; i < ids.length; i++) {
+          var result = await photoClient.from('guestbook_messages').delete().eq('id', ids[i]);
+          if (result.error) throw result.error;
+          deletedCount += 1;
+        }
+        if (ids.length < 500) break;
+      }
       await loadOwnerGuestbook();
-      setMessage(message, '已清空全部访客留言。', 'success');
+      setMessage(message, '已清空全部访客留言。' + (deletedCount ? '（' + deletedCount + ' 条）' : ''), 'success');
     } catch (error) {
       setMessage(message, errorText(error), 'error');
     } finally {
