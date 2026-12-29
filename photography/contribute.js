@@ -65,6 +65,18 @@
     return year + '.' + month + '.' + day;
   }
 
+  function formatTimestamp(value) {
+    if (!value) return '';
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return '';
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    var hour = String(date.getHours()).padStart(2, '0');
+    var minute = String(date.getMinutes()).padStart(2, '0');
+    return year + '.' + month + '.' + day + ' ' + hour + ':' + minute;
+  }
+
   function detectFileType(file) {
     var type = (file.type || '').toLowerCase();
     var name = (file.name || '').toLowerCase();
@@ -159,6 +171,17 @@
       return '密码不符合要求，请换一个至少 8 位、未在其他网站用过的密码。';
     }
     return '操作没有完成，请稍后再试。';
+  }
+
+  function commentErrorText(error) {
+    var message = String((error && (error.message || error.error_description)) || error || '');
+    if (/Could not find the function|schema cache|does not exist/i.test(message)) {
+      return '评论功能还没有初始化，请站长先运行日志和留言 SQL。';
+    }
+    if (/row-level security|permission|not allowed|violates/i.test(message)) {
+      return '没有权限完成这个评论操作，请确认站长账号和日志评论权限。';
+    }
+    return '评论操作没有完成，请稍后再试。';
   }
 
   function albumErrorText(error) {
@@ -1346,6 +1369,7 @@
       var result = await photoClient.from('journal_logs').delete().eq('id', log.id);
       if (result.error) throw result.error;
       await loadOwnerLogs();
+      await loadOwnerComments();
       setMessage(message, '已删除日志「' + log.title + '」。', 'success');
     } catch (error) {
       if (button) {
@@ -1502,6 +1526,7 @@
       var result = await photoClient.from('guestbook_messages').delete().eq('id', row.id);
       if (result.error) throw result.error;
       await loadOwnerGuestbook();
+      await loadOwnerComments();
       setMessage(message, '已删除访客「' + row.name + '」的留言。', 'success');
     } catch (error) {
       if (button) {
@@ -1539,6 +1564,7 @@
         if (ids.length < 500) break;
       }
       await loadOwnerGuestbook();
+      await loadOwnerComments();
       setMessage(message, '已清空全部访客留言。' + (deletedCount ? '（' + deletedCount + ' 条）' : ''), 'success');
     } catch (error) {
       setMessage(message, errorText(error), 'error');
@@ -1547,6 +1573,182 @@
         button.disabled = false;
         button.textContent = '清空全部';
       }
+    }
+  }
+
+  function shortenCommentContext(value, maxLength) {
+    var text = String(value || '').replace(/\s+/g, ' ').trim();
+    if (text.length <= maxLength) return text;
+    return text.slice(0, maxLength - 1) + '…';
+  }
+
+  function commentTargetContext(row, logsById, messagesById) {
+    if (row.target_type === 'log') {
+      var log = logsById.get(row.target_id);
+      return log
+        ? '日志《' + shortenCommentContext(log.title, 40) + '》'
+        : '一篇已删除的日志';
+    }
+    if (row.target_type === 'guestbook') {
+      var message = messagesById.get(row.target_id);
+      return message
+        ? '留言 · ' + shortenCommentContext(message.name, 20) + '：' + shortenCommentContext(message.message, 56)
+        : '一条已删除的留言';
+    }
+    return '未知目标';
+  }
+
+  function createOwnerCommentCard(row, context) {
+    var card = document.createElement('article');
+    card.className = 'photo-manage-card';
+
+    var head = document.createElement('div');
+    head.className = 'photo-manage-head';
+
+    var details = document.createElement('div');
+    var titleRow = document.createElement('div');
+    titleRow.className = 'photo-manage-title-row';
+
+    var name = document.createElement('h4');
+    name.className = 'photo-manage-title';
+    name.textContent = row.name;
+
+    var badge = document.createElement('span');
+    badge.className = 'photo-manage-badge';
+    badge.textContent = row.target_type === 'log' ? '日志评论' : '留言评论';
+
+    titleRow.appendChild(name);
+    titleRow.appendChild(badge);
+    details.appendChild(titleRow);
+
+    var meta = document.createElement('p');
+    meta.className = 'photo-manage-meta';
+    meta.textContent = formatTimestamp(row.created_at) + ' · ' + context;
+    details.appendChild(meta);
+
+    var content = document.createElement('p');
+    content.className = 'photo-manage-description';
+    content.textContent = row.content;
+    details.appendChild(content);
+
+    var actions = document.createElement('div');
+    actions.className = 'photo-manage-actions';
+
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'demo-btn photo-manage-danger';
+    remove.textContent = '删除评论';
+    remove.addEventListener('click', function () {
+      deleteJournalComment(row, remove);
+    });
+
+    actions.appendChild(remove);
+    head.appendChild(details);
+    head.appendChild(actions);
+    card.appendChild(head);
+    return card;
+  }
+
+  async function loadOwnerComments() {
+    if (!isOwner(currentSession)) return;
+    var list = byId('ownerCommentList');
+    var empty = byId('ownerCommentEmpty');
+    var count = byId('ownerCommentCount');
+    var clear = byId('ownerCommentClear');
+    var refresh = byId('ownerCommentRefresh');
+    if (!list) return;
+
+    if (refresh) refresh.disabled = true;
+    if (clear) clear.hidden = true;
+    if (count) count.textContent = '加载中…';
+    setMessage(byId('ownerCommentMessage'), '', '');
+    list.replaceChildren();
+    try {
+      var commentResult = await photoClient
+        .from('journal_comments')
+        .select('id, target_type, target_id, name, content, created_at')
+        .order('created_at', { ascending: false })
+        .limit(1000);
+      if (commentResult.error) throw commentResult.error;
+
+      var logsResult = await photoClient.from('journal_logs').select('id, title').limit(200);
+      if (logsResult.error) throw logsResult.error;
+
+      var messagesResult = await photoClient.from('guestbook_messages').select('id, name, message').limit(500);
+      if (messagesResult.error) throw messagesResult.error;
+
+      var logsById = new Map();
+      (logsResult.data || []).forEach(function (log) {
+        logsById.set(log.id, log);
+      });
+      var messagesById = new Map();
+      (messagesResult.data || []).forEach(function (message) {
+        messagesById.set(message.id, message);
+      });
+
+      var rows = commentResult.data || [];
+      rows.forEach(function (row) {
+        list.appendChild(createOwnerCommentCard(row, commentTargetContext(row, logsById, messagesById)));
+      });
+      if (empty) empty.hidden = rows.length !== 0;
+      if (count) count.textContent = rows.length + ' 条';
+      if (clear) clear.hidden = rows.length === 0;
+    } catch (error) {
+      if (count) count.textContent = '加载失败';
+      if (empty) empty.hidden = true;
+      setMessage(byId('ownerCommentMessage'), commentErrorText(error), 'error');
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
+  async function deleteJournalComment(row, button) {
+    if (button && button.disabled) return;
+    if (!isOwner(currentSession)) return;
+    if (!window.confirm('确定删除 ' + row.name + ' 的这条评论吗？删除后首页会立即移除，无法恢复。')) return;
+
+    setBusy(button, true, '删除中…');
+    var message = byId('ownerCommentMessage');
+    try {
+      var result = await photoClient.from('journal_comments').delete().eq('id', row.id);
+      if (result.error) throw result.error;
+      await loadOwnerComments();
+      setMessage(message, '已删除 ' + row.name + ' 的评论。', 'success');
+    } catch (error) {
+      setBusy(button, false);
+      setMessage(message, commentErrorText(error), 'error');
+    }
+  }
+
+  async function clearAllComments() {
+    if (!isOwner(currentSession)) return;
+    var button = byId('ownerCommentClear');
+    var message = byId('ownerCommentMessage');
+    if (button && button.disabled) return;
+    if (!window.confirm('确定清空全部评论吗？所有日志和留言下的评论都会从首页移除，此操作无法恢复。')) return;
+
+    setBusy(button, true, '清空中…');
+    setMessage(message, '', '');
+    try {
+      var deletedCount = 0;
+      for (var round = 0; round < 20; round++) {
+        var batch = await photoClient.from('journal_comments').select('id').limit(500);
+        if (batch.error) throw batch.error;
+        var ids = (batch.data || []).map(function (row) { return row.id; });
+        if (!ids.length) break;
+        for (var i = 0; i < ids.length; i++) {
+          var result = await photoClient.from('journal_comments').delete().eq('id', ids[i]);
+          if (result.error) throw result.error;
+          deletedCount += 1;
+        }
+        if (ids.length < 500) break;
+      }
+      await loadOwnerComments();
+      setMessage(message, '已清空全部评论。' + (deletedCount ? '（' + deletedCount + ' 条）' : ''), 'success');
+    } catch (error) {
+      setMessage(message, commentErrorText(error), 'error');
+    } finally {
+      setBusy(button, false);
     }
   }
 
@@ -1596,6 +1798,7 @@
       loadPublishedVisitorPhotos();
       loadOwnerLogs();
       loadOwnerGuestbook();
+      loadOwnerComments();
       scrollToInitialHash();
       return;
     }
@@ -1620,6 +1823,12 @@
     if (guestbookCount) guestbookCount.textContent = '加载中…';
     var guestbookClear = byId('ownerGuestbookClear');
     if (guestbookClear) guestbookClear.hidden = true;
+    var commentList = byId('ownerCommentList');
+    if (commentList) commentList.replaceChildren();
+    var commentCount = byId('ownerCommentCount');
+    if (commentCount) commentCount.textContent = '加载中…';
+    var commentClear = byId('ownerCommentClear');
+    if (commentClear) commentClear.hidden = true;
 
     if (session) {
       var loginMessage = byId('ownerLoginMessage');
@@ -1716,6 +1925,10 @@
     if (ownerGuestbookRefresh) ownerGuestbookRefresh.addEventListener('click', loadOwnerGuestbook);
     var ownerGuestbookClear = byId('ownerGuestbookClear');
     if (ownerGuestbookClear) ownerGuestbookClear.addEventListener('click', clearAllGuestbook);
+    var ownerCommentRefresh = byId('ownerCommentRefresh');
+    if (ownerCommentRefresh) ownerCommentRefresh.addEventListener('click', loadOwnerComments);
+    var ownerCommentClear = byId('ownerCommentClear');
+    if (ownerCommentClear) ownerCommentClear.addEventListener('click', clearAllComments);
     var ownerLogout = byId('ownerLogout');
     if (ownerLogout) ownerLogout.addEventListener('click', handleLogout);
 

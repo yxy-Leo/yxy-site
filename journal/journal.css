@@ -305,6 +305,210 @@
   text-align: center;
 }
 
+/* Comments under logs and guestbook messages */
+
+.journal-thread {
+  margin-top: 0.72rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.journal-thread-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.58rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.journal-thread-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.journal-thread-toggle::after {
+  content: "+";
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.journal-thread-toggle:hover {
+  border-color: var(--line);
+}
+
+.journal-thread-toggle:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.journal-thread[open] > .journal-thread-toggle::after {
+  content: "−";
+}
+
+.journal-thread-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.journal-thread-body {
+  margin-top: 0.65rem;
+}
+
+.journal-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journal-comment {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.journal-comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.journal-comment-name {
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.journal-comment-time {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.journal-comment-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.76rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.journal-thread-empty {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.journal-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.journal-comment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.journal-comment-caption {
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.journal-comment-star {
+  margin-left: 0.12rem;
+  color: var(--orange);
+}
+
+.journal-comment-form .journal-input,
+.journal-comment-form .journal-textarea {
+  padding: 0.55rem 0.7rem;
+  font-size: 0.76rem;
+}
+
+.journal-comment-form .journal-textarea {
+  min-height: 3.6rem;
+}
+
+.journal-comment-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+}
+
+.journal-comment-submit {
+  padding: 0.48rem 0.78rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.journal-comment-hint {
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+.journal-comment-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.6;
+}
+
+.journal-comment-message:empty {
+  display: none;
+}
+
+.journal-comment-message.is-error {
+  color: var(--orange);
+}
+
+.journal-comment-message.is-success {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 @media (max-width: 900px) {
   .journal-columns {
     grid-template-columns: 1fr;
@@ -328,7 +532,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .journal-input,
-  .journal-textarea {
+  .journal-textarea,
+  .journal-thread-toggle {
     transition: none;
   }
 }

@@ -14,9 +14,9 @@
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261229-owner">
+<link rel="stylesheet" href="styles.css?v=20261229-comments">
 <link rel="stylesheet" href="photography/photography.css">
-<link rel="stylesheet" href="journal/journal.css">
+<link rel="stylesheet" href="journal/journal.css?v=20261229-comments">
   <script>
     (function () {
       var root = document.documentElement;
@@ -484,7 +484,7 @@
               <p class="journal-kicker">JOURNAL / 日志与留言</p>
               <h3 class="journal-heading-title" id="journalHeadingTitle">写下的，和路过的话。</h3>
             </div>
-            <p class="journal-heading-note">我的日志和访客留言分开摆在这里。访客留言无需审核，发布后就会直接出现。</p>
+            <p class="journal-heading-note">我的日志和访客留言分开摆在这里。每条日志和留言下都能评论，留言和评论都无需审核，发布后直接出现。</p>
           </div>
 
           <div class="journal-columns">
@@ -598,7 +598,7 @@
 
           <div class="owner-hub-grid">
             <div class="owner-hub-copy">
-              <p>照片、相册、日志和访客留言，都在同一个后台里管理。写日志、上传照片、设置私密相册，或者删除访客留言，都从这里进去。</p>
+              <p>照片、相册、日志、留言和评论，都在同一个后台里管理。写日志、上传照片、设置私密相册，或者删除访客留言与评论，都从这里进去。</p>
               <div class="owner-hub-actions">
                 <a class="btn btn-accent" href="photography/contribute.html#owner">进入站长后台 <span aria-hidden="true">↗</span></a>
               </div>
@@ -620,15 +620,20 @@
                 <strong>访客留言</strong>
                 <small>逐条删除或清空全部留言</small>
               </a>
-              <a class="owner-hub-link" href="photography/contribute.html#pendingTitle">
+              <a class="owner-hub-link" href="photography/contribute.html#ownerCommentManagement">
                 <span class="owner-hub-link-top"><span class="owner-hub-link-no">04</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>评论管理</strong>
+                <small>查看并删除日志 / 留言下的评论</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html#pendingTitle">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">05</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
                 <strong>投稿审核</strong>
                 <small>通过或拒绝访客照片</small>
               </a>
             </nav>
           </div>
 
-          <p class="owner-hub-foot"><span>照片 · 相册 · 日志 · 留言 · 投稿审核</span><span>仅站长邮箱登录后可操作</span></p>
+          <p class="owner-hub-foot"><span>照片 · 相册 · 日志 · 留言 · 评论 · 投稿审核</span><span>仅站长邮箱登录后可操作</span></p>
         </div>
       </div>
     </section>
@@ -729,6 +734,6 @@
   <script src="assets/vendor/supabase.min.js"></script>
   <script src="photography/config.js"></script>
   <script src="photography/gallery-home.js"></script>
-  <script src="journal/journal-home.js"></script>
+  <script src="journal/journal-home.js?v=20261229-comments"></script>
 </body>
 </html>

@@ -360,6 +360,24 @@
               <p class="photo-empty photo-empty--owner" id="ownerGuestbookEmpty" hidden>目前没有访客留言。</p>
               <p class="photo-message" id="ownerGuestbookMessage" role="status" aria-live="polite"></p>
             </section>
+
+            <section class="demo-panel photo-pending-panel" id="ownerCommentManagement" aria-labelledby="ownerCommentsTitle">
+              <div class="photo-pending-head">
+                <div>
+                  <p class="photo-eyebrow">COMMENTS</p>
+                  <h3 class="photo-card-title" id="ownerCommentsTitle">评论管理</h3>
+                </div>
+                <div class="photo-pending-head-actions">
+                  <span class="photo-pending-count" id="ownerCommentCount">加载中…</span>
+                  <button class="demo-btn" id="ownerCommentRefresh" type="button">刷新</button>
+                  <button class="demo-btn photo-manage-danger" id="ownerCommentClear" type="button" hidden>清空全部</button>
+                </div>
+              </div>
+              <p class="photo-login-note">访客可以在任意日志和留言下评论；评论无需审核、直接公开。你可以在这里删除任意一条评论，或一次清空全部评论。</p>
+              <div class="photo-album-manager-list" id="ownerCommentList"></div>
+              <p class="photo-empty photo-empty--owner" id="ownerCommentEmpty" hidden>目前没有评论。</p>
+              <p class="photo-message" id="ownerCommentMessage" role="status" aria-live="polite"></p>
+            </section>
           </div>
         </div>
       </section>
@@ -375,6 +393,6 @@
   <script src="../assets/vendor/supabase.min.js"></script>
   <script src="config.js"></script>
   <script src="../demos/demo.js"></script>
-<script src="contribute.js?v=20261229-owner"></script>
+<script src="contribute.js?v=20261229-comments"></script>
 </body>
 </html>
