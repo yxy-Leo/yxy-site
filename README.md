@@ -64,8 +64,8 @@ yxy-site/
 │     ├─ supabase.min.js   @supabase/supabase-js 2.121.0
 │     └─ supabase.LICENSE.txt
 ├─ preview/
-│  ├─ desktop.jpg      桌面端首页截图
-│  └─ mobile.jpg       移动端首页截图
+│  ├─ desktop.jpg      旧版单页桌面端首页截图（重构前）
+│  └─ mobile.jpg       旧版单页移动端首页截图（重构前）
 └─ README.md
 ```
 
@@ -117,7 +117,7 @@ yxy-site/
 | 访客留言 | `photography/contribute.html?view=guestbook` |
 | 评论管理 | `photography/contribute.html?view=comments` |
 
-每个 `view` 只显示对应的面板；登录后页面顶部提供「站长工作台导航」，可以随时切换到其他任务，也可以回 `owner.html` 站长首页。没有 `view` 参数时，`photography/contribute.html` 仍然是访客投稿页。
+每个 `view` 只显示对应的面板；带 `view` 的页面顶部会显示「站长工作台导航」，可以随时切换到其他任务，也可以回 `owner.html` 站长首页（未登录时只显示登录框）。没有 `view` 参数时，`photography/contribute.html` 仍然是访客投稿页。
 
 ## 可以继续调整的地方
 
