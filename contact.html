@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系 — yxy-Leo</title>
+  <meta name="description" content="有个想法？那就聊聊。通过 GitHub 或邮箱联系杨新宇。">
+  <meta name="author" content="杨新宇">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <meta property="og:title" content="联系 — yxy-Leo">
+  <meta property="og:description" content="有个想法？那就聊聊。通过 GitHub 或邮箱联系杨新宇。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=20261230-pages">
+  <link rel="stylesheet" href="pages.css?v=20261230-pages">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      if (new URLSearchParams(window.location.search).has('still')) {
+        root.classList.add('no-anim');
+      }
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="site-page" id="top" data-page="contact">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="yxy-Leo，回到顶部">
+      <span class="brand-mark" aria-hidden="true">y</span>
+      <span class="brand-name">yxy-Leo</span>
+      <span class="brand-cn">杨新宇</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="about.html" data-nav="about"><span>01</span>关于</a>
+      <a href="work.html" data-nav="work"><span>02</span>作品</a>
+      <a href="toolbox.html" data-nav="toolbox"><span>03</span>工具</a>
+      <a href="notes.html" data-nav="notes"><span>04</span>自留地</a>
+      <a href="photography.html" data-nav="photography"><span>05</span>摄影</a>
+      <a href="owner.html" data-nav="owner"><span>06</span>站长</a>
+      <a href="contact.html" data-nav="contact"><span>07</span>联系</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+        </svg>
+      </button>
+      <a class="header-hire" href="contact.html">Say hi <span aria-hidden="true">↗</span></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-controls="mainNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+<!-- ==================== CONTACT ==================== -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <div class="contact-head">
+            <p class="section-index">07 / SAY HI</p>
+            <p class="contact-avail"><i aria-hidden="true"></i> 开放交流</p>
+          </div>
+          <div class="contact-grid">
+            <h2 class="contact-title" id="contactTitle">有个想法？<br><em>那就聊聊。</em></h2>
+            <div class="contact-copy">
+              <p>无论是项目合作、技术交流，还是单纯想打个招呼，欢迎来 GitHub 找我，也可以直接给我写邮件。我通常会尽快回复。</p>
+              <div class="contact-actions">
+                <a class="btn btn-accent" href="https://github.com/yxy-Leo" target="_blank" rel="noopener noreferrer">来 GitHub 找我 <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-accent" id="emailButton" href="#" hidden data-contact-email>写信给我 <span aria-hidden="true">↗</span></a>
+                <button class="btn btn-outline-light" id="copyEmailButton" type="button" hidden data-contact-email>复制邮箱</button>
+              </div>
+              <ul class="contact-list">
+                <li data-contact-email hidden>
+                  <span>EMAIL</span>
+                  <a id="emailText" href="#" data-email-text></a>
+                </li>
+                <li data-social="github" hidden>
+                  <span>GITHUB</span>
+                  <a id="githubLink" href="https://github.com/yxy-Leo" target="_blank" rel="noopener noreferrer">github.com/yxy-Leo</a>
+                </li>
+                <li data-social="wechat" hidden>
+                  <span>WECHAT</span>
+                  <span id="wechatText">yxy</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="contact-foot"><span>P.S.</span> 我读每一条消息，也欢迎你带着奇奇怪怪的想法来。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <div class="page-return container">
+      <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 回板块索引</a>
+    </div>
+  </main>
+
+<!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-word" aria-hidden="true">yxy</div>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top" aria-label="yxy-Leo，回到顶部">
+        <span class="brand-mark" aria-hidden="true">y</span>
+        <span class="brand-name">yxy-Leo</span>
+      </a>
+      <p>© <span id="year">2026</span> yxy-Leo. 保留所有好奇。</p>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=20261230-pages"></script>
+
+</body>
+</html>

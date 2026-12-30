@@ -4,19 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>yxy-Leo — 杨新宇的个人网站</title>
-  <meta name="description" content="Anderson Leo（杨新宇）的个人网站：探索未知，无限进步。这里有我的作品、工具箱和一些还没写成长文的小想法。">
+  <meta name="description" content="Anderson Leo（杨新宇）的个人网站：作品、工具箱、自留地、摄影、站长入口与联系方式。">
   <meta name="author" content="杨新宇">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1eee4">
-  <meta property="og:title" content="Anderson Leo — 杨新宇的个人网站">
-  <meta property="og:description" content="把好奇心写进代码，把日常过成作品。欢迎来到我的数字自留地。">
+  <meta property="og:title" content="yxy-Leo — 杨新宇的个人网站">
+  <meta property="og:description" content="Anderson Leo（杨新宇）的个人网站：作品、工具箱、自留地、摄影、站长入口与联系方式。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261229-comments">
-<link rel="stylesheet" href="photography/photography.css">
-<link rel="stylesheet" href="journal/journal.css?v=20261229-comments">
+  <link rel="stylesheet" href="styles.css?v=20261230-pages">
+  <link rel="stylesheet" href="pages.css?v=20261230-pages">
   <script>
     (function () {
       var root = document.documentElement;
@@ -36,25 +35,25 @@
     })();
   </script>
 </head>
-<body>
+<body class="site-page site-home" id="top" data-page="home">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="site-header" id="siteHeader">
-    <a class="brand" href="#top" aria-label="yxy-Leo，回到顶部">
+<header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="yxy-Leo，回到顶部">
       <span class="brand-mark" aria-hidden="true">y</span>
       <span class="brand-name">yxy-Leo</span>
       <span class="brand-cn">杨新宇</span>
     </a>
 
     <nav class="main-nav" id="mainNav" aria-label="主导航">
-      <a href="#about" data-nav="about"><span>01</span>关于</a>
-      <a href="#work" data-nav="work"><span>02</span>作品</a>
-      <a href="#toolbox" data-nav="toolbox"><span>03</span>工具</a>
-      <a href="#notes" data-nav="notes"><span>04</span>自留地</a>
-      <a href="#photography" data-nav="photography"><span>05</span>摄影</a>
-      <a href="#owner" data-nav="owner"><span>06</span>站长</a>
-      <a href="#contact" data-nav="contact"><span>07</span>联系</a>
+      <a href="about.html" data-nav="about"><span>01</span>关于</a>
+      <a href="work.html" data-nav="work"><span>02</span>作品</a>
+      <a href="toolbox.html" data-nav="toolbox"><span>03</span>工具</a>
+      <a href="notes.html" data-nav="notes"><span>04</span>自留地</a>
+      <a href="photography.html" data-nav="photography"><span>05</span>摄影</a>
+      <a href="owner.html" data-nav="owner"><span>06</span>站长</a>
+      <a href="contact.html" data-nav="contact"><span>07</span>联系</a>
     </nav>
 
     <div class="header-tools">
@@ -67,7 +66,7 @@
           <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
         </svg>
       </button>
-      <a class="header-hire" href="#contact">Say hi <span aria-hidden="true">↗</span></a>
+      <a class="header-hire" href="contact.html">Say hi <span aria-hidden="true">↗</span></a>
       <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-controls="mainNav" aria-expanded="false">
         <span></span>
         <span></span>
@@ -76,8 +75,8 @@
   </header>
 
   <main id="main">
-    <!-- ==================== HERO ==================== -->
-    <section class="hero" id="top" aria-labelledby="heroTitle">
+<!-- ==================== HERO ==================== -->
+    <section class="hero" aria-labelledby="heroTitle">
       <div class="container hero-container">
         <div class="hero-topline" data-reveal>
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> HELLO, WORLD — I'M</p>
@@ -97,8 +96,8 @@
             </div>
 
             <div class="hero-actions" data-reveal style="--delay: 220ms">
-              <a class="btn btn-solid" href="#work">看看我的作品 <span class="btn-arrow" aria-hidden="true">↘</span></a>
-              <a class="btn btn-ghost" href="#about">认识我一下</a>
+              <a class="btn btn-solid" href="work.html">看看我的作品 <span class="btn-arrow" aria-hidden="true">↘</span></a>
+              <a class="btn btn-ghost" href="about.html">认识我一下</a>
             </div>
           </div>
 
@@ -128,7 +127,7 @@
         </div>
 
         <div class="hero-footer">
-          <a class="scroll-cue" href="#about"><span class="scroll-cue-icon" aria-hidden="true">↓</span> Scroll to explore</a>
+          <a class="scroll-cue" href="about.html"><span class="scroll-cue-icon" aria-hidden="true">↓</span> Scroll to explore</a>
           <p class="hero-status"><span class="pulse" aria-hidden="true"></span> 开放交流 · 欢迎来玩</p>
           <p class="hero-time"><span id="localTime">--:--</span> CST</p>
         </div>
@@ -173,511 +172,79 @@
       </div>
     </div>
 
-    <!-- ==================== ABOUT ==================== -->
-    <section class="section about" id="about" aria-labelledby="aboutTitle">
+    <!-- ==================== PAGE DIRECTORY ==================== -->
+    <section class="section site-map" id="directory" aria-labelledby="siteMapTitle">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <p class="section-index">01 / ABOUT</p>
-            <h2 class="section-title" id="aboutTitle">在数字世界里，<br><em>到处闲逛。</em></h2>
+            <p class="section-index">SITEMAP / 板块索引</p>
+            <h2 class="section-title" id="siteMapTitle">七个板块，<br><em>各有一页。</em></h2>
           </div>
-          <p class="section-head-note">不太擅长一本正经地自我介绍，但如果你愿意往下看，也许会多了解我一点。</p>
+          <p class="section-head-note">网站已经按板块分成独立页面。挑一个想看的，或者先翻翻我最近在做什么。</p>
         </div>
-
-        <div class="about-grid">
-          <div class="about-copy" data-reveal>
-            <p class="lead">我是 <strong>杨新宇</strong>，也可以叫我 <strong>Anderson Leo</strong>。一个喜欢把想法快速做成实物的人。</p>
-            <p>我喜欢把念头变成看得见、摸得着的小东西：一个网页、一段动画、一个桌面小工具，或者一帧让人会心一笑的画面。</p>
-            <p>对我来说，编程不只是技能，更是一种表达方式。技术是骨架，设计和文字是皮肤，好奇心让一切保持呼吸。</p>
-            <p>这个网站没有宏大的叙事，只有我正在学习、正在创造、正在喜欢的东西。</p>
-            <a class="text-link" href="#work">看看我做了什么 <span aria-hidden="true">↘</span></a>
-          </div>
-
-          <aside class="now-board" data-reveal style="--delay: 140ms" aria-label="此刻状态">
-            <div class="board-head">
-              <span><i class="board-dot" aria-hidden="true"></i> NOW / 此刻</span>
-              <span>UPDATED — 2026</span>
-            </div>
-            <ul class="board-list">
-              <li>
-                <span class="board-label">正在做</span>
-                <span>学习、创造，把想法变成小作品</span>
-              </li>
-              <li>
-                <span class="board-label">常用工具</span>
-                <span>C# · Python · JavaScript · AI</span>
-              </li>
-              <li>
-                <span class="board-label">最近迷上</span>
-                <span>动态壁纸、桌面小玩意、生成式视觉</span>
-              </li>
-              <li>
-                <span class="board-label">此刻状态</span>
-                <span class="is-online"><i aria-hidden="true"></i> 开放交流与合作</span>
-              </li>
-            </ul>
-            <div class="board-foot">
-              <p class="board-quote">“Stay curious.<br>Make things.”</p>
-              <div class="board-stamp" aria-hidden="true">
-                <span>YXY</span>
-                <span>✦</span>
-                <span>2026</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="principles" data-reveal>
-          <article class="principle">
-            <span class="principle-no">01</span>
-            <h3>先做出来</h3>
-            <p>完美主义是拖延的漂亮借口。先让东西跑起来，再慢慢变好。</p>
-          </article>
-          <article class="principle">
-            <span class="principle-no">02</span>
-            <h3>保持好奇</h3>
-            <p>看到不懂的东西，先拆开看看。很多好玩的起点，都来自一句「这是怎么做到的？」</p>
-          </article>
-          <article class="principle">
-            <span class="principle-no">03</span>
-            <h3>留一点好玩</h3>
-            <p>有用的工具很多，但让人想再打开一次的工具，往往多了一点没必要的可爱。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== WORK ==================== -->
-    <section class="section work" id="work" aria-labelledby="workTitle">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-index">02 / SELECTED WORKS</p>
-            <h2 class="section-title" id="workTitle">一些做过的东西，<br><em>都挺喜欢。</em></h2>
-          </div>
-          <p class="section-head-note">从桌面工具、小游戏到动态壁纸，每一件都始于一句「要不，我自己做一个？」</p>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card project-card--wide" data-reveal>
-            <div class="project-media">
-              <span class="project-badge">01 / AUDIO TOOL</span>
-              <img src="assets/audio-cover.webp" width="1280" height="800" alt="黄绿色与橙色的双音轨波形抽象插画">
-              <a class="project-media-link" href="demos/audio.html" target="_blank" rel="noopener" aria-label="在线体验：双语音频播放器"></a>
-            </div>
-            <div class="project-body">
-              <p class="project-kicker">C# · Whisper · WinForms</p>
-              <h3 class="project-title">双语音频播放器</h3>
-              <p class="project-desc">把英文音频变成可以跟读、可以校对的双语素材。从语音识别、翻译到双轨合成，一个人把一整套桌面工具做了出来。</p>
-              <div class="tag-row">
-                <span class="tag">本地语音识别</span>
-                <span class="tag">双语字幕</span>
-                <span class="tag">WAV / MP3 / SRT</span>
-              </div>
-              <div class="project-actions">
-                <a class="project-demo" href="demos/audio.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>试听演示</a>
-                <button class="project-link" type="button" data-project="audio" aria-haspopup="dialog" aria-label="查看双语音频播放器项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-reveal style="--delay: 100ms">
-            <div class="project-media">
-              <span class="project-badge">02 / MOTION LOOP</span>
-              <img src="assets/forest-spirits.webp" width="1280" height="720" alt="绿色森林里，一只黑猫趴在草地上，周围漂浮着发光的白色光灵">
-              <a class="project-media-link" href="demos/wallpaper.html" target="_blank" rel="noopener" aria-label="在线体验：林间光灵动态壁纸"></a>
-            </div>
-            <div class="project-body">
-              <p class="project-kicker">Animation · Electron · 2D</p>
-              <h3 class="project-title">林间光灵 · 动态壁纸</h3>
-              <p class="project-desc">16 秒无缝循环的森林光影：光灵漂浮、萤火明灭、叶子轻摆，还有一只黑猫在偷偷眨眼。</p>
-              <div class="tag-row">
-                <span class="tag">16s Loop</span>
-                <span class="tag">1920 × 1080</span>
-                <span class="tag">30 fps</span>
-              </div>
-              <div class="project-actions">
-                <a class="project-demo" href="demos/wallpaper.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>播放壁纸</a>
-                <button class="project-link" type="button" data-project="wallpaper" aria-haspopup="dialog" aria-label="查看林间光灵动态壁纸项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-reveal style="--delay: 180ms">
-            <div class="project-media">
-              <span class="project-badge">03 / CELLULAR AUTOMATON</span>
-              <img src="assets/life-game-cover.webp" width="1280" height="880" alt="米色背景上的生命游戏棋盘插画：部分格子填充黄绿色、橙色与蓝色，右侧写着 LIFE" loading="lazy">
-              <a class="project-media-link" href="demos/life.html" target="_blank" rel="noopener" aria-label="在线体验：生命游戏"></a>
-            </div>
-            <div class="project-body">
-              <p class="project-kicker">C 语言 · 二维数组 · 四邻域</p>
-              <h3 class="project-title">生命游戏</h3>
-              <p class="project-desc">一个 C 语言写的细胞自动机：在最多 100 × 100 的培养皿里随机播下约一半活细胞，让它们一代代演化。环绕边界、逐代可视化、周期检测，都在这份课程作业里做了一遍。</p>
-              <div class="tag-row">
-                <span class="tag">C 语言</span>
-                <span class="tag">细胞自动机</span>
-                <span class="tag">周期检测</span>
-              </div>
-              <div class="project-actions">
-                <a class="project-demo" href="demos/life.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>开始演化</a>
-                <button class="project-link" type="button" data-project="life" aria-haspopup="dialog" aria-label="查看生命游戏项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-card--wide" data-reveal>
-            <div class="project-media">
-              <span class="project-badge">04 / DESKTOP GAME</span>
-              <img src="assets/snake-cover.webp" width="1280" height="800" alt="深色游戏棋盘插画：由彩色头像方块组成的贪吃蛇，旁边有金色边框的食物和红色边框的危险方块" loading="lazy">
-              <a class="project-media-link" href="demos/snake.html" target="_blank" rel="noopener" aria-label="在线试玩：贪吃蛇 · 同学头像版"></a>
-            </div>
-            <div class="project-body">
-              <p class="project-kicker">Windows · 全屏游戏 · 同学头像</p>
-              <h3 class="project-title">贪吃蛇 · 同学头像版</h3>
-              <p class="project-desc">给桌面加一点恶作剧：把 23 位同学的头像塞进一只贪吃蛇，金色边框的食物是下一位同学，红色边框的危险方块会越飞越快。一个双击就能运行的 Windows 小游戏。</p>
-              <div class="tag-row">
-                <span class="tag">23 位同学头像</span>
-                <span class="tag">动态难度</span>
-                <span class="tag">全屏</span>
-                <span class="tag">Windows 10+</span>
-              </div>
-              <div class="project-actions">
-                <a class="project-demo" href="demos/snake.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>开始游戏</a>
-                <button class="project-link" type="button" data-project="snake" aria-haspopup="dialog" aria-label="查看贪吃蛇项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="work-foot" data-reveal>
-          <p>更多实验，正在发生。</p>
-          <a class="text-link" href="#contact">来聊聊你的想法 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TOOLBOX ==================== -->
-    <section class="section toolbox" id="toolbox" aria-labelledby="toolboxTitle">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-index">03 / TOOLBOX</p>
-            <h2 class="section-title" id="toolboxTitle">顺手的家伙，<br><em>和还在长的技能。</em></h2>
-          </div>
-          <p class="section-head-note">不追求样样精通，更享受需要什么就学什么。工具会过时，折腾的习惯不会。</p>
-        </div>
-
-        <div class="tool-grid">
-          <article class="tool-card tool-card--lime" data-reveal>
-            <div class="tool-top">
-              <span class="tool-no">A</span>
-              <span class="tool-kind">CODE</span>
-            </div>
-            <h3>语言 &amp; 框架</h3>
-            <p>从桌面小工具到网页，什么顺手用什么。</p>
-            <ul class="tool-list">
-              <li>C#</li>
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>HTML / CSS</li>
-              <li>PowerShell</li>
-            </ul>
-            <span class="tool-glyph" aria-hidden="true">{ }</span>
-          </article>
-
-          <article class="tool-card tool-card--blue" data-reveal style="--delay: 90ms">
-            <div class="tool-top">
-              <span class="tool-no">B</span>
-              <span class="tool-kind">MAKE</span>
-            </div>
-            <h3>创作 &amp; 工具</h3>
-            <p>喜欢把想法一步一步，做成看得见的样子。</p>
-            <ul class="tool-list">
-              <li>图像处理</li>
-              <li>2D 动画</li>
-              <li>视频剪辑</li>
-              <li>AI 工具</li>
-              <li>Git</li>
-            </ul>
-            <span class="tool-glyph" aria-hidden="true">✦</span>
-          </article>
-
-          <article class="tool-card tool-card--orange" data-reveal style="--delay: 140ms">
-            <div class="tool-top">
-              <span class="tool-no">C</span>
-              <span class="tool-kind">LEARNING</span>
-            </div>
-            <h3>正在学习</h3>
-            <p>还在路上，但一直往前。</p>
-            <ul class="tool-list">
-              <li>创意编程</li>
-              <li>交互设计</li>
-              <li>英语</li>
-              <li>表达</li>
-            </ul>
-            <span class="tool-glyph" aria-hidden="true">→</span>
-          </article>
-
-          <article class="tool-card tool-card--ink" data-reveal style="--delay: 200ms">
-            <div class="tool-top">
-              <span class="tool-no">D</span>
-              <span class="tool-kind">HUMAN</span>
-            </div>
-            <h3>自带技能</h3>
-            <p>比起「会不会」，更在意「想不想做」。</p>
-            <ul class="tool-list">
-              <li>拆解问题</li>
-              <li>快速原型</li>
-              <li>自己动手</li>
-              <li>持续迭代</li>
-            </ul>
-            <span class="tool-glyph" aria-hidden="true">!</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== NOTES ==================== -->
-    <section class="section notes" id="notes" aria-labelledby="notesTitle">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-index">04 / NOTES</p>
-            <h2 class="section-title" id="notesTitle">一些还没写成长文的，<br><em>小念头。</em></h2>
-          </div>
-          <p class="section-head-note">不保证正确，但保证真诚。也许哪天会把它们展开写写。</p>
-        </div>
-
-        <div class="note-list">
-          <article class="note-item" data-reveal>
-            <span class="note-no">001</span>
-            <div class="note-main">
-              <h3>先做出来，再做好。</h3>
-              <p>很多想法不是想清楚的，而是做出来的。开始之后，答案会自己长出来。</p>
-            </div>
-            <span class="note-tag">行动</span>
-            <span class="note-arrow" aria-hidden="true">✦</span>
-          </article>
-          <article class="note-item" data-reveal style="--delay: 80ms">
-            <span class="note-no">002</span>
-            <div class="note-main">
-              <h3>给代码加一点人味。</h3>
-              <p>技术决定它能不能用，设计决定别人想不想打开第二次。</p>
-            </div>
-            <span class="note-tag">设计</span>
-            <span class="note-arrow" aria-hidden="true">✦</span>
-          </article>
-          <article class="note-item" data-reveal style="--delay: 140ms">
-            <span class="note-no">003</span>
-            <div class="note-main">
-              <h3>保持一点不务正业。</h3>
-              <p>那些看起来没什么用的东西，往往是灵感的入口。比如一片会呼吸的森林，或者一局只有方格的游戏。</p>
-            </div>
-            <span class="note-tag">生活</span>
-            <span class="note-arrow" aria-hidden="true">✦</span>
-          </article>
-        </div>
-
-        <section class="journal" id="journal" aria-labelledby="journalHeadingTitle">
-          <div class="journal-heading">
-            <div>
-              <p class="journal-kicker">JOURNAL / 日志与留言</p>
-              <h3 class="journal-heading-title" id="journalHeadingTitle">写下的，和路过的话。</h3>
-            </div>
-            <p class="journal-heading-note">我的日志和访客留言分开摆在这里。每条日志和留言下都能评论，留言和评论都无需审核，发布后直接出现。</p>
-          </div>
-
-          <div class="journal-columns">
-            <section class="journal-panel" aria-labelledby="journalLogsTitle">
-              <div class="journal-panel-head">
-                <div>
-                  <p class="journal-label">MY LOGS / 我的日志</p>
-                  <h4 class="journal-title" id="journalLogsTitle">我的日志</h4>
-                </div>
-                <span class="journal-count" id="journalLogCount">加载中…</span>
-              </div>
-              <div class="journal-log-list" id="journalLogList"></div>
-              <p class="journal-empty" id="journalLogEmpty" hidden>还没有日志。等站长写下第一篇。</p>
-              <p class="journal-status" id="journalLogStatus" role="status" aria-live="polite">正在加载日志…</p>
-            </section>
-
-            <section class="journal-panel journal-panel--guestbook" id="guestbook" aria-labelledby="journalGuestbookTitle">
-              <div class="journal-panel-head">
-                <div>
-                  <p class="journal-label">GUESTBOOK / 访客留言</p>
-                  <h4 class="journal-title" id="journalGuestbookTitle">访客留言</h4>
-                </div>
-                <span class="journal-count" id="journalGuestCount">加载中…</span>
-              </div>
-
-              <form class="journal-guestbook-form" id="journalGuestForm" novalidate>
-                <div class="journal-field">
-                  <label for="journalGuestName">你的称呼<span aria-hidden="true">*</span></label>
-                  <input class="journal-input" id="journalGuestName" type="text" maxlength="40" autocomplete="name" placeholder="怎么称呼你？" required>
-                </div>
-                <div class="journal-field">
-                  <label for="journalGuestMessage">留言内容<span aria-hidden="true">*</span></label>
-                  <textarea class="journal-textarea" id="journalGuestMessage" maxlength="1000" rows="3" placeholder="想说什么，就写在这里。" required></textarea>
-                </div>
-                <div class="journal-form-foot">
-                  <button class="btn btn-accent journal-submit" id="journalGuestSubmit" type="submit">发布留言 <span aria-hidden="true">↗</span></button>
-                  <span class="journal-hint">直接公开，无需审核。请不要填写隐私信息。</span>
-                </div>
-                <p class="journal-form-message" id="journalGuestMessageBox" role="status" aria-live="polite"></p>
-              </form>
-
-              <div class="journal-guest-list" id="journalGuestList"></div>
-              <p class="journal-empty" id="journalGuestEmpty" hidden>还没有访客留言，欢迎写第一条。</p>
-              <p class="journal-status" id="journalGuestStatus" role="status" aria-live="polite">正在加载留言…</p>
-            </section>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ==================== PHOTOGRAPHY ==================== -->
-    <section class="section photography" id="photography" aria-labelledby="photographyTitle">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-index">05 / PHOTOGRAPHY</p>
-            <h2 class="section-title" id="photographyTitle">留下世界<em>一帧。</em></h2>
-          </div>
-          <p class="section-head-note">有些瞬间不适合写成长篇，就留一张照片吧。这里是我和路过的人一起攒下的摄影集。</p>
-        </div>
-
-        <div class="photo-intro" data-reveal>
-          <div class="photo-intro-copy">
-            <p>不按技术挑片，只收那些“我确实想停一下”的画面。我的照片和访客投稿分开存放、分开展示；访客照片会先经过审核，再出现在这里。</p>
-          </div>
-          <div class="photo-actions">
-            <a class="btn btn-accent" href="photography/contribute.html">我也留下一帧 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <section class="photo-group photo-albums" aria-labelledby="photoAlbumsTitle" data-reveal>
-          <div class="photo-group-head">
-            <div>
-              <p class="photo-group-label">ALBUMS / 我的相册</p>
-              <h3 class="photo-group-title" id="photoAlbumsTitle">我的相册</h3>
-            </div>
-            <p class="photo-group-note"><span id="photoAlbumCount">加载中…</span> · 公开相册可随意浏览，私密相册需要输入相册密码</p>
-          </div>
-          <div class="photo-album-list" id="photoAlbumList"></div>
-          <p class="photo-empty" id="photoAlbumEmpty" hidden>这里还没有相册。第一帧，可能就在今天。</p>
-          <p class="photo-status" id="photoAlbumStatus" role="status" aria-live="polite">正在加载相册…</p>
-        </section>
-
-        <section class="photo-group photo-group--visitors" aria-labelledby="photoVisitorTitle" data-reveal>
-          <div class="photo-group-head">
-            <div>
-              <p class="photo-group-label">GUESTS / 访客投稿</p>
-              <h3 class="photo-group-title" id="photoVisitorTitle">访客的一帧</h3>
-            </div>
-            <p class="photo-group-note"><span id="photoVisitorCount">加载中…</span> · 署名与日期由投稿人填写 · 站长审核后展示</p>
-          </div>
-          <div class="photo-grid" id="photoVisitorGrid"></div>
-          <p class="photo-empty" id="photoVisitorEmpty" hidden>还没有访客留下照片。你可以是第一个。</p>
-          <p class="photo-status" id="photoVisitorStatus" role="status" aria-live="polite">正在加载摄影集…</p>
-          <button class="btn btn-ghost photo-more" id="photoVisitorMore" type="button" hidden>加载更多</button>
-        </section>
-      </div>
-    </section>
-
-    <!-- ==================== OWNER ==================== -->
-    <section class="section owner-hub" id="owner" aria-labelledby="ownerHubTitle">
-      <div class="container">
-        <div class="owner-card" data-reveal>
-          <div class="owner-hub-head">
-            <div>
-              <p class="section-index">06 / OWNER</p>
-              <h2 class="owner-hub-title" id="ownerHubTitle">站长<em>入口。</em></h2>
-            </div>
-            <p class="owner-hub-note">OWNER ACCESS · 仅站长登录后操作</p>
-          </div>
-
-          <div class="owner-hub-grid">
-            <div class="owner-hub-copy">
-              <p>照片、相册、日志、留言和评论，都在同一个后台里管理。写日志、上传照片、设置私密相册，或者删除访客留言与评论，都从这里进去。</p>
-              <div class="owner-hub-actions">
-                <a class="btn btn-accent" href="photography/contribute.html#owner">进入站长后台 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-
-            <nav class="owner-hub-links" aria-label="站长功能快捷入口">
-              <a class="owner-hub-link" href="photography/contribute.html#ownerAlbums">
-                <span class="owner-hub-link-top"><span class="owner-hub-link-no">01</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
-                <strong>照片与相册</strong>
-                <small>上传、删除、公开 / 私密设置</small>
-              </a>
-              <a class="owner-hub-link" href="photography/contribute.html#ownerJournal">
-                <span class="owner-hub-link-top"><span class="owner-hub-link-no">02</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
-                <strong>我的日志</strong>
-                <small>发布和删除我的日志</small>
-              </a>
-              <a class="owner-hub-link" href="photography/contribute.html#ownerGuestbookManagement">
-                <span class="owner-hub-link-top"><span class="owner-hub-link-no">03</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
-                <strong>访客留言</strong>
-                <small>逐条删除或清空全部留言</small>
-              </a>
-              <a class="owner-hub-link" href="photography/contribute.html#ownerCommentManagement">
-                <span class="owner-hub-link-top"><span class="owner-hub-link-no">04</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
-                <strong>评论管理</strong>
-                <small>查看并删除日志 / 留言下的评论</small>
-              </a>
-              <a class="owner-hub-link" href="photography/contribute.html#pendingTitle">
-                <span class="owner-hub-link-top"><span class="owner-hub-link-no">05</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
-                <strong>投稿审核</strong>
-                <small>通过或拒绝访客照片</small>
-              </a>
-            </nav>
-          </div>
-
-          <p class="owner-hub-foot"><span>照片 · 相册 · 日志 · 留言 · 评论 · 投稿审核</span><span>仅站长邮箱登录后可操作</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section class="section contact" id="contact" aria-labelledby="contactTitle">
-      <div class="container">
-        <div class="contact-card" data-reveal>
-          <div class="contact-head">
-            <p class="section-index">07 / SAY HI</p>
-            <p class="contact-avail"><i aria-hidden="true"></i> 开放交流</p>
-          </div>
-          <div class="contact-grid">
-            <h2 class="contact-title" id="contactTitle">有个想法？<br><em>那就聊聊。</em></h2>
-            <div class="contact-copy">
-              <p>无论是项目合作、技术交流，还是单纯想打个招呼，欢迎来 GitHub 找我，也可以直接给我写邮件。我通常会尽快回复。</p>
-              <div class="contact-actions">
-                <a class="btn btn-accent" href="https://github.com/yxy-Leo" target="_blank" rel="noopener noreferrer">来 GitHub 找我 <span aria-hidden="true">↗</span></a>
-                <a class="btn btn-accent" id="emailButton" href="#" hidden data-contact-email>写信给我 <span aria-hidden="true">↗</span></a>
-                <button class="btn btn-outline-light" id="copyEmailButton" type="button" hidden data-contact-email>复制邮箱</button>
-              </div>
-              <ul class="contact-list">
-                <li data-contact-email hidden>
-                  <span>EMAIL</span>
-                  <a id="emailText" href="#" data-email-text></a>
-                </li>
-                <li data-social="github" hidden>
-                  <span>GITHUB</span>
-                  <a id="githubLink" href="https://github.com/yxy-Leo" target="_blank" rel="noopener noreferrer">github.com/yxy-Leo</a>
-                </li>
-                <li data-social="wechat" hidden>
-                  <span>WECHAT</span>
-                  <span id="wechatText">yxy</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <p class="contact-foot"><span>P.S.</span> 我读每一条消息，也欢迎你带着奇奇怪怪的想法来。</p>
+        <div class="site-map-grid">
+      <a class="site-map-card" href="about.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">01</span><span class="site-map-en">ABOUT</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">关于</strong>
+          <span class="site-map-desc">在数字世界里，到处闲逛。关于我、现在在做什么，以及三件相信的小事。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="site-map-card" href="work.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">02</span><span class="site-map-en">SELECTED WORKS</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">作品</strong>
+          <span class="site-map-desc">四个做过的小作品：双语音频播放器、动态壁纸、生命游戏、贪吃蛇。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="site-map-card" href="toolbox.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">03</span><span class="site-map-en">TOOLBOX</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">工具</strong>
+          <span class="site-map-desc">顺手的家伙，和还在长的技能：常用工具、创作工具与正在学习的方向。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="site-map-card" href="notes.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">04</span><span class="site-map-en">NOTES & JOURNAL</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">自留地</strong>
+          <span class="site-map-desc">一些还没写成长文的小念头，我的日志，访客留言，以及大家的评论。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="site-map-card" href="photography.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">05</span><span class="site-map-en">PHOTOGRAPHY</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">摄影</strong>
+          <span class="site-map-desc">留下世界一帧：我的公开与私密相册、访客的一帧，以及投稿入口。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="site-map-card site-map-card--owner" href="owner.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">06</span><span class="site-map-en">OWNER WORKBENCH</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">站长入口</strong>
+          <span class="site-map-desc">按任务直达的站长工作台：相册、照片、投稿审核、日志、留言和评论。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="site-map-card site-map-card--contact" href="contact.html" data-reveal>
+        <span class="site-map-top"><span class="site-map-no">07</span><span class="site-map-en">SAY HI</span></span>
+        <span class="site-map-body">
+          <strong class="site-map-title">联系</strong>
+          <span class="site-map-desc">有个想法？那就聊聊。GitHub、邮箱，以及所有能找我聊天的方式。</span>
+        </span>
+        <span class="site-map-arrow" aria-hidden="true">↗</span>
+      </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+<!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="footer-word" aria-hidden="true">yxy</div>
     <div class="container footer-inner">
@@ -690,50 +257,14 @@
     </div>
   </footer>
 
-  <!-- ==================== PHOTO LIGHTBOX ==================== -->
-  <dialog class="photo-lightbox" id="photoLightbox" aria-labelledby="photoLightboxCredit">
-    <div class="photo-lightbox-inner">
-      <button class="dialog-close" id="photoLightboxClose" type="button" aria-label="关闭照片">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <img class="photo-lightbox-image" id="photoLightboxImage" alt="" decoding="async">
-      <div class="photo-lightbox-meta">
-        <strong class="photo-lightbox-credit" id="photoLightboxCredit"></strong>
-        <time class="photo-lightbox-date" id="photoLightboxDate"></time>
-        <p class="photo-lightbox-title" id="photoLightboxTitle" hidden></p>
-        <p class="photo-lightbox-caption" id="photoLightboxCaption" hidden></p>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ==================== PROJECT DIALOG ==================== -->
-  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
-    <div class="dialog-inner">
-      <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭项目笔记">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <p class="dialog-kicker" id="dialogKicker"></p>
-      <h2 class="dialog-title" id="dialogTitle"></h2>
-      <p class="dialog-summary" id="dialogSummary"></p>
-      <div class="dialog-grid">
-        <div>
-          <h3>项目里有什么</h3>
-          <ul class="dialog-list" id="dialogList"></ul>
-        </div>
-        <div>
-          <h3>用到的家伙</h3>
-          <div class="tag-row" id="dialogTags"></div>
-        </div>
-      </div>
-      <p class="dialog-note">想直接上手，或者聊聊实现？<a href="#" id="dialogDemo" target="_blank" rel="noopener">打开在线体验 <span aria-hidden="true">↗</span></a><span>或者</span><a href="#contact" id="dialogContact">来打个招呼 <span aria-hidden="true">→</span></a></p>
-    </div>
-  </dialog>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-  <script src="assets/vendor/supabase.min.js"></script>
-  <script src="photography/config.js"></script>
-  <script src="photography/gallery-home.js"></script>
-  <script src="journal/journal-home.js?v=20261229-comments"></script>
+  <script>
+    (function () {
+      var legacy = String(window.location.hash || '').slice(1);
+      var pages = { about: 'about.html', work: 'work.html', toolbox: 'toolbox.html', notes: 'notes.html', photography: 'photography.html', owner: 'owner.html', contact: 'contact.html', journal: 'notes.html#journal', guestbook: 'notes.html#guestbook' };
+      if (pages[legacy]) window.location.replace(pages[legacy]);
+    })();
+  </script>
+  <script src="script.js?v=20261230-pages"></script>
 </body>
 </html>

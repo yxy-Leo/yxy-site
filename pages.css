@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Multi-page layout · 板块分页
+   ========================================================================== */
+
+.page-main {
+  padding-top: clamp(5rem, 8vw, 6.8rem);
+}
+
+.page-main > .section:first-child {
+  padding-top: clamp(1.4rem, 3vw, 2.5rem);
+}
+
+.page-main > .section:last-of-type {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.page-return {
+  padding: 0.4rem 0 clamp(3rem, 6vw, 4.8rem);
+}
+
+.page-return .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Homepage · 板块索引 */
+
+.site-map {
+  padding-top: clamp(2.6rem, 5vw, 4.2rem);
+}
+
+.site-map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.site-map-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 16rem;
+  padding: 1.2rem 1.25rem 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-map-card:hover {
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+  transform: translateY(-4px);
+}
+
+.site-map-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.site-map-no {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site-map-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.35rem;
+}
+
+.site-map-title {
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.site-map-desc {
+  max-width: 22rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.site-map-arrow {
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-top: 1.3rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.site-map-card:hover .site-map-arrow {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transform: translate(2px, -2px);
+}
+
+.site-map-card--owner {
+  border-color: var(--accent-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.site-map-card--owner .site-map-top,
+.site-map-card--owner .site-map-desc {
+  color: color-mix(in srgb, var(--accent-ink) 68%, transparent);
+}
+
+.site-map-card--owner .site-map-top {
+  border-bottom-color: color-mix(in srgb, var(--accent-ink) 22%, transparent);
+}
+
+.site-map-card--owner .site-map-no {
+  color: var(--accent-ink);
+}
+
+.site-map-card--owner .site-map-arrow {
+  border-color: color-mix(in srgb, var(--accent-ink) 32%, transparent);
+}
+
+.site-map-card--owner:hover .site-map-arrow {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+.site-map-card--contact {
+  grid-column: 1 / -1;
+  min-height: 12rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site-map-card--contact .site-map-top,
+.site-map-card--contact .site-map-no,
+.site-map-card--contact .site-map-desc {
+  color: color-mix(in srgb, var(--paper) 68%, transparent);
+}
+
+.site-map-card--contact .site-map-top {
+  border-bottom-color: color-mix(in srgb, var(--paper) 22%, transparent);
+}
+
+.site-map-card--contact .site-map-arrow {
+  border-color: color-mix(in srgb, var(--paper) 28%, transparent);
+}
+
+.site-map-card--contact:hover {
+  border-color: var(--ink);
+}
+
+.site-map-card--contact:hover .site-map-arrow {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 980px) {
+  .site-map-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .site-map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-map-card,
+  .site-map-card--contact {
+    grid-column: auto;
+    min-height: 0;
+  }
+
+  .site-map-card {
+    padding: 1.05rem;
+  }
+}
+
+/* Owner workbench · 站长按任务分视图 */
+
+.owner-workbench-nav {
+  display: none;
+}
+
+.owner-focus .owner-workbench-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  margin-bottom: 1rem;
+  padding: 0.42rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.owner-workbench-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.45rem 0.68rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.owner-workbench-nav a span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.02em;
+  opacity: 0.76;
+}
+
+.owner-workbench-nav a:hover {
+  background: var(--surface-2);
+}
+
+.owner-workbench-nav a.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.owner-workbench-nav a.is-active span {
+  color: var(--paper);
+  opacity: 0.68;
+}
+
+.owner-workbench-nav .owner-workbench-home {
+  margin-right: 0.2rem;
+  border-color: var(--line-soft);
+  color: var(--muted);
+}
+
+.owner-focus .photo-contribute-layout,
+.owner-focus .demo-head {
+  display: none;
+}
+
+.owner-focus .demo-main {
+  padding-top: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+.owner-focus .photo-owner {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.owner-focus .photo-owner-head {
+  margin-bottom: 0.9rem;
+}
+
+.owner-focus .photo-owner-lead {
+  max-width: 38rem;
+}
+
+.owner-focus .photo-owner-area > .demo-panel {
+  display: none;
+}
+
+.owner-focus[data-owner-view="albums"] .photo-owner-area > #ownerAlbums,
+.owner-focus[data-owner-view="upload"] .photo-owner-area > #ownerUpload,
+.owner-focus[data-owner-view="pending"] .photo-owner-area > #ownerPending,
+.owner-focus[data-owner-view="published"] .photo-owner-area > #ownerPublishedVisitors,
+.owner-focus[data-owner-view="logs"] .photo-owner-area > #ownerJournal,
+.owner-focus[data-owner-view="guestbook"] .photo-owner-area > #ownerGuestbookManagement,
+.owner-focus[data-owner-view="comments"] .photo-owner-area > #ownerCommentManagement {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .owner-focus .owner-workbench-nav {
+    align-items: stretch;
+    border-radius: 18px;
+  }
+
+  .owner-workbench-nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.42rem 0.55rem;
+    font-size: 0.68rem;
+  }
+
+  .owner-workbench-nav .owner-workbench-home {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-map-card,
+  .site-map-arrow {
+    transition: none;
+  }
+
+  .site-map-card:hover {
+    transform: none;
+  }
+}

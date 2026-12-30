@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品 — yxy-Leo</title>
+  <meta name="description" content="杨新宇做过的一些作品：双语音频播放器、动态壁纸、生命游戏、贪吃蛇。">
+  <meta name="author" content="杨新宇">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <meta property="og:title" content="作品 — yxy-Leo">
+  <meta property="og:description" content="杨新宇做过的一些作品：双语音频播放器、动态壁纸、生命游戏、贪吃蛇。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=20261230-pages">
+  <link rel="stylesheet" href="pages.css?v=20261230-pages">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      if (new URLSearchParams(window.location.search).has('still')) {
+        root.classList.add('no-anim');
+      }
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="site-page" id="top" data-page="work">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="yxy-Leo，回到顶部">
+      <span class="brand-mark" aria-hidden="true">y</span>
+      <span class="brand-name">yxy-Leo</span>
+      <span class="brand-cn">杨新宇</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="about.html" data-nav="about"><span>01</span>关于</a>
+      <a href="work.html" data-nav="work"><span>02</span>作品</a>
+      <a href="toolbox.html" data-nav="toolbox"><span>03</span>工具</a>
+      <a href="notes.html" data-nav="notes"><span>04</span>自留地</a>
+      <a href="photography.html" data-nav="photography"><span>05</span>摄影</a>
+      <a href="owner.html" data-nav="owner"><span>06</span>站长</a>
+      <a href="contact.html" data-nav="contact"><span>07</span>联系</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+        </svg>
+      </button>
+      <a class="header-hire" href="contact.html">Say hi <span aria-hidden="true">↗</span></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-controls="mainNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+<!-- ==================== WORK ==================== -->
+    <section class="section work" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-index">02 / SELECTED WORKS</p>
+            <h2 class="section-title" id="workTitle">一些做过的东西，<br><em>都挺喜欢。</em></h2>
+          </div>
+          <p class="section-head-note">从桌面工具、小游戏到动态壁纸，每一件都始于一句「要不，我自己做一个？」</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-card--wide" data-reveal>
+            <div class="project-media">
+              <span class="project-badge">01 / AUDIO TOOL</span>
+              <img src="assets/audio-cover.webp" width="1280" height="800" alt="黄绿色与橙色的双音轨波形抽象插画">
+              <a class="project-media-link" href="demos/audio.html" target="_blank" rel="noopener" aria-label="在线体验：双语音频播放器"></a>
+            </div>
+            <div class="project-body">
+              <p class="project-kicker">C# · Whisper · WinForms</p>
+              <h3 class="project-title">双语音频播放器</h3>
+              <p class="project-desc">把英文音频变成可以跟读、可以校对的双语素材。从语音识别、翻译到双轨合成，一个人把一整套桌面工具做了出来。</p>
+              <div class="tag-row">
+                <span class="tag">本地语音识别</span>
+                <span class="tag">双语字幕</span>
+                <span class="tag">WAV / MP3 / SRT</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-demo" href="demos/audio.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>试听演示</a>
+                <button class="project-link" type="button" data-project="audio" aria-haspopup="dialog" aria-label="查看双语音频播放器项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal style="--delay: 100ms">
+            <div class="project-media">
+              <span class="project-badge">02 / MOTION LOOP</span>
+              <img src="assets/forest-spirits.webp" width="1280" height="720" alt="绿色森林里，一只黑猫趴在草地上，周围漂浮着发光的白色光灵">
+              <a class="project-media-link" href="demos/wallpaper.html" target="_blank" rel="noopener" aria-label="在线体验：林间光灵动态壁纸"></a>
+            </div>
+            <div class="project-body">
+              <p class="project-kicker">Animation · Electron · 2D</p>
+              <h3 class="project-title">林间光灵 · 动态壁纸</h3>
+              <p class="project-desc">16 秒无缝循环的森林光影：光灵漂浮、萤火明灭、叶子轻摆，还有一只黑猫在偷偷眨眼。</p>
+              <div class="tag-row">
+                <span class="tag">16s Loop</span>
+                <span class="tag">1920 × 1080</span>
+                <span class="tag">30 fps</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-demo" href="demos/wallpaper.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>播放壁纸</a>
+                <button class="project-link" type="button" data-project="wallpaper" aria-haspopup="dialog" aria-label="查看林间光灵动态壁纸项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal style="--delay: 180ms">
+            <div class="project-media">
+              <span class="project-badge">03 / CELLULAR AUTOMATON</span>
+              <img src="assets/life-game-cover.webp" width="1280" height="880" alt="米色背景上的生命游戏棋盘插画：部分格子填充黄绿色、橙色与蓝色，右侧写着 LIFE" loading="lazy">
+              <a class="project-media-link" href="demos/life.html" target="_blank" rel="noopener" aria-label="在线体验：生命游戏"></a>
+            </div>
+            <div class="project-body">
+              <p class="project-kicker">C 语言 · 二维数组 · 四邻域</p>
+              <h3 class="project-title">生命游戏</h3>
+              <p class="project-desc">一个 C 语言写的细胞自动机：在最多 100 × 100 的培养皿里随机播下约一半活细胞，让它们一代代演化。环绕边界、逐代可视化、周期检测，都在这份课程作业里做了一遍。</p>
+              <div class="tag-row">
+                <span class="tag">C 语言</span>
+                <span class="tag">细胞自动机</span>
+                <span class="tag">周期检测</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-demo" href="demos/life.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>开始演化</a>
+                <button class="project-link" type="button" data-project="life" aria-haspopup="dialog" aria-label="查看生命游戏项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--wide" data-reveal>
+            <div class="project-media">
+              <span class="project-badge">04 / DESKTOP GAME</span>
+              <img src="assets/snake-cover.webp" width="1280" height="800" alt="深色游戏棋盘插画：由彩色头像方块组成的贪吃蛇，旁边有金色边框的食物和红色边框的危险方块" loading="lazy">
+              <a class="project-media-link" href="demos/snake.html" target="_blank" rel="noopener" aria-label="在线试玩：贪吃蛇 · 同学头像版"></a>
+            </div>
+            <div class="project-body">
+              <p class="project-kicker">Windows · 全屏游戏 · 同学头像</p>
+              <h3 class="project-title">贪吃蛇 · 同学头像版</h3>
+              <p class="project-desc">给桌面加一点恶作剧：把 23 位同学的头像塞进一只贪吃蛇，金色边框的食物是下一位同学，红色边框的危险方块会越飞越快。一个双击就能运行的 Windows 小游戏。</p>
+              <div class="tag-row">
+                <span class="tag">23 位同学头像</span>
+                <span class="tag">动态难度</span>
+                <span class="tag">全屏</span>
+                <span class="tag">Windows 10+</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-demo" href="demos/snake.html" target="_blank" rel="noopener"><span class="project-demo-icon" aria-hidden="true">▶</span>开始游戏</a>
+                <button class="project-link" type="button" data-project="snake" aria-haspopup="dialog" aria-label="查看贪吃蛇项目笔记">查看项目笔记 <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="work-foot" data-reveal>
+          <p>更多实验，正在发生。</p>
+          <a class="text-link" href="contact.html">来聊聊你的想法 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-return container">
+      <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 回板块索引</a>
+    </div>
+  </main>
+
+<!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-word" aria-hidden="true">yxy</div>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top" aria-label="yxy-Leo，回到顶部">
+        <span class="brand-mark" aria-hidden="true">y</span>
+        <span class="brand-name">yxy-Leo</span>
+      </a>
+      <p>© <span id="year">2026</span> yxy-Leo. 保留所有好奇。</p>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+<!-- ==================== PROJECT DIALOG ==================== -->
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭项目笔记">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="dialog-kicker" id="dialogKicker"></p>
+      <h2 class="dialog-title" id="dialogTitle"></h2>
+      <p class="dialog-summary" id="dialogSummary"></p>
+      <div class="dialog-grid">
+        <div>
+          <h3>项目里有什么</h3>
+          <ul class="dialog-list" id="dialogList"></ul>
+        </div>
+        <div>
+          <h3>用到的家伙</h3>
+          <div class="tag-row" id="dialogTags"></div>
+        </div>
+      </div>
+      <p class="dialog-note">想直接上手，或者聊聊实现？<a href="#" id="dialogDemo" target="_blank" rel="noopener">打开在线体验 <span aria-hidden="true">↗</span></a><span>或者</span><a href="contact.html" id="dialogContact">来打个招呼 <span aria-hidden="true">→</span></a></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=20261230-pages"></script>
+
+</body>
+</html>

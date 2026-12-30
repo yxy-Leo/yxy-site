@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>站长入口 — yxy-Leo</title>
+  <meta name="description" content="站长工作台入口：按任务进入相册、照片、投稿审核、日志、访客留言和评论管理。">
+  <meta name="author" content="杨新宇">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1eee4">
+  <meta property="og:title" content="站长入口 — yxy-Leo">
+  <meta property="og:description" content="站长工作台入口：按任务进入相册、照片、投稿审核、日志、访客留言和评论管理。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=20261230-pages">
+  <link rel="stylesheet" href="pages.css?v=20261230-pages">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      if (new URLSearchParams(window.location.search).has('still')) {
+        root.classList.add('no-anim');
+      }
+      try {
+        var saved = localStorage.getItem('yxy-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="site-page" id="top" data-page="owner">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="yxy-Leo，回到顶部">
+      <span class="brand-mark" aria-hidden="true">y</span>
+      <span class="brand-name">yxy-Leo</span>
+      <span class="brand-cn">杨新宇</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="about.html" data-nav="about"><span>01</span>关于</a>
+      <a href="work.html" data-nav="work"><span>02</span>作品</a>
+      <a href="toolbox.html" data-nav="toolbox"><span>03</span>工具</a>
+      <a href="notes.html" data-nav="notes"><span>04</span>自留地</a>
+      <a href="photography.html" data-nav="photography"><span>05</span>摄影</a>
+      <a href="owner.html" data-nav="owner"><span>06</span>站长</a>
+      <a href="contact.html" data-nav="contact"><span>07</span>联系</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+        </svg>
+      </button>
+      <a class="header-hire" href="contact.html">Say hi <span aria-hidden="true">↗</span></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-controls="mainNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <!-- ==================== OWNER ==================== -->
+    <section class="section owner-hub" id="owner" aria-labelledby="ownerHubTitle">
+      <div class="container">
+        <div class="owner-card" data-reveal>
+          <div class="owner-hub-head">
+            <div>
+              <p class="section-index">06 / OWNER</p>
+              <h2 class="owner-hub-title" id="ownerHubTitle">站长<em>入口。</em></h2>
+            </div>
+            <p class="owner-hub-note">OWNER WORKBENCH · 按任务直达</p>
+          </div>
+
+          <div class="owner-hub-grid">
+            <div class="owner-hub-copy">
+              <p>站长后台已经按任务拆成独立视图：点进哪一项，就只显示哪一项，不用再翻过其他面板。登录后可以在「站长工作台」里随时切换。</p>
+              <div class="owner-hub-actions">
+                <a class="btn btn-accent" href="photography/contribute.html?view=albums">进入站长工作台 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <nav class="owner-hub-links" aria-label="站长任务入口">
+              <a class="owner-hub-link" href="photography/contribute.html?view=albums">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">01</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>相册管理</strong>
+                <small>新建相册，编辑名称与私密密码</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html?view=upload">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">02</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>上传我的照片</strong>
+                <small>把照片放进指定相册并公开或设为私密</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html?view=pending">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">03</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>投稿审核</strong>
+                <small>查看待审核的访客照片并决定去留</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html?view=published">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">04</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>已发布访客照片</strong>
+                <small>查看、删除已经公开的访客投稿</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html?view=logs">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">05</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>我的日志</strong>
+                <small>发布新日志、管理已发布的日志</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html?view=guestbook">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">06</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>访客留言</strong>
+                <small>逐条删除留言或清空全部留言</small>
+              </a>
+              <a class="owner-hub-link" href="photography/contribute.html?view=comments">
+                <span class="owner-hub-link-top"><span class="owner-hub-link-no">07</span><span class="owner-hub-link-arrow" aria-hidden="true">↗</span></span>
+                <strong>评论管理</strong>
+                <small>查看并删除日志 / 留言下的评论</small>
+              </a>
+            </nav>
+          </div>
+
+          <p class="owner-hub-foot"><span>相册 · 照片 · 投稿审核 · 日志 · 留言 · 评论</span><span>仅站长邮箱登录后可操作</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-return container">
+      <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 回板块索引</a>
+    </div>
+  </main>
+
+<!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-word" aria-hidden="true">yxy</div>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top" aria-label="yxy-Leo，回到顶部">
+        <span class="brand-mark" aria-hidden="true">y</span>
+        <span class="brand-name">yxy-Leo</span>
+      </a>
+      <p>© <span id="year">2026</span> yxy-Leo. 保留所有好奇。</p>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=20261230-pages"></script>
+
+</body>
+</html>

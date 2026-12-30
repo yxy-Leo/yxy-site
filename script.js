@@ -328,7 +328,23 @@ function initReveal() {
 
 function initActiveNav() {
   const links = $$('.main-nav a[data-nav]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
+  if (!links.length) return;
+
+  const page = document.body.dataset.page || '';
+  if (page) {
+    links.forEach((link) => {
+      const active = link.dataset.nav === page;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) return;
 
   const visible = new Map();
   const sections = links
@@ -421,7 +437,7 @@ function initProjectDialog() {
   if (typeof dialog.showModal !== 'function') {
     triggers.forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        window.location.hash = '#contact';
+        window.location.href = 'contact.html';
       });
     });
     return;
@@ -498,10 +514,11 @@ function initProjectDialog() {
 
   if (contactLink) {
     contactLink.addEventListener('click', (event) => {
+      const contact = $('#contact');
+      if (!contact) return;
       event.preventDefault();
       dialog.close();
       window.setTimeout(() => {
-        const contact = $('#contact');
         if (contact) {
           contact.scrollIntoView({
             behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',

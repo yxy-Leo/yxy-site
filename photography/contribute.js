@@ -1886,6 +1886,28 @@
     }
 
     ownerEmail = String(config.ownerEmail || '').trim().toLowerCase();
+    var ownerView = document.documentElement.dataset.ownerView || '';
+    var ownerViewLabels = {
+      albums: '相册管理',
+      upload: '上传我的照片',
+      pending: '投稿审核',
+      published: '已发布访客照片',
+      logs: '我的日志',
+      guestbook: '访客留言',
+      comments: '评论管理'
+    };
+    if (ownerView && ownerViewLabels[ownerView]) {
+      document.title = ownerViewLabels[ownerView] + ' · 站长工作台 — yxy-Leo';
+      var ownerHeading = byId('ownerTitle');
+      if (ownerHeading) ownerHeading.textContent = '站长工作台';
+      var ownerViewLinks = document.querySelectorAll('[data-owner-view-link]');
+      for (var viewIndex = 0; viewIndex < ownerViewLinks.length; viewIndex++) {
+        if (ownerViewLinks[viewIndex].getAttribute('data-owner-view-link') === ownerView) {
+          ownerViewLinks[viewIndex].classList.add('is-active');
+          ownerViewLinks[viewIndex].setAttribute('aria-current', 'page');
+        }
+      }
+    }
     try {
       var hashParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
       var queryParams = new URLSearchParams(String(window.location.search || ''));

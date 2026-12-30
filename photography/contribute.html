@@ -8,9 +8,10 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1eee4">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261230-pages">
   <link rel="stylesheet" href="../demos/demo.css">
   <link rel="stylesheet" href="photography.css">
+  <link rel="stylesheet" href="../pages.css?v=20261230-pages">
   <script>
     (function () {
       var root = document.documentElement;
@@ -26,13 +27,23 @@
       }
     })();
   </script>
+  <script>
+    (function () {
+      var view = new URLSearchParams(window.location.search).get('view') || '';
+      var allowed = { albums: 1, upload: 1, pending: 1, published: 1, logs: 1, guestbook: 1, comments: 1 };
+      if (allowed[view]) {
+        document.documentElement.dataset.ownerView = view;
+        document.documentElement.classList.add('owner-focus');
+      }
+    })();
+  </script>
 </head>
 <body class="demo-body">
   <a class="skip-link" href="#demoMain">跳到主要内容</a>
 
   <header class="demo-bar">
     <div class="demo-container demo-bar-inner">
-      <a class="demo-back" href="../index.html#photography"><span aria-hidden="true">←</span> 返回摄影集</a>
+      <a class="demo-back" href="../photography.html"><span aria-hidden="true">←</span> 返回摄影集</a>
       <a class="demo-logo" href="../index.html">yxy-Leo <span>/ PHOTOGRAPHY</span></a>
       <button class="demo-theme" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换主题"><span aria-hidden="true">◐</span></button>
     </div>
@@ -117,6 +128,17 @@
           </div>
           <p class="photo-owner-lead">上传自己的照片到任意相册，并设置公开或私密；访客投稿在这里审核，通过后才会出现在摄影集里。</p>
         </div>
+
+        <nav class="owner-workbench-nav" id="ownerWorkbenchNav" aria-label="站长工作台导航">
+          <a class="owner-workbench-home" href="../owner.html"><span aria-hidden="true">←</span> 站长首页</a>
+          <a href="?view=albums" data-owner-view-link="albums"><span>01</span>相册管理</a>
+          <a href="?view=upload" data-owner-view-link="upload"><span>02</span>上传我的照片</a>
+          <a href="?view=pending" data-owner-view-link="pending"><span>03</span>投稿审核</a>
+          <a href="?view=published" data-owner-view-link="published"><span>04</span>已发布访客照片</a>
+          <a href="?view=logs" data-owner-view-link="logs"><span>05</span>我的日志</a>
+          <a href="?view=guestbook" data-owner-view-link="guestbook"><span>06</span>访客留言</a>
+          <a href="?view=comments" data-owner-view-link="comments"><span>07</span>评论管理</a>
+        </nav>
 
         <div id="ownerSignedOut">
           <section class="demo-panel photo-login-panel" aria-label="站长登录">
@@ -228,7 +250,7 @@
               <p class="photo-empty photo-empty--owner" id="albumManagerEmpty" hidden>还没有相册。点击“新建相册”开始吧。</p>
             </section>
 
-            <section class="demo-panel photo-form-card" aria-labelledby="ownerUploadTitle">
+            <section class="demo-panel photo-form-card" id="ownerUpload" aria-labelledby="ownerUploadTitle">
               <div class="photo-card-head">
                 <div>
                   <p class="photo-eyebrow">OWNER UPLOAD</p>
@@ -274,7 +296,7 @@
               </form>
             </section>
 
-            <section class="demo-panel photo-pending-panel" aria-labelledby="pendingTitle">
+            <section class="demo-panel photo-pending-panel" id="ownerPending" aria-labelledby="pendingTitle">
               <div class="photo-pending-head">
                 <div>
                   <p class="photo-eyebrow">MODERATION</p>
@@ -290,7 +312,7 @@
               <p class="photo-message" id="ownerPendingMessage" role="status" aria-live="polite"></p>
             </section>
 
-            <section class="demo-panel photo-pending-panel photo-published-panel" aria-labelledby="ownerVisitorTitle">
+            <section class="demo-panel photo-pending-panel photo-published-panel" id="ownerPublishedVisitors" aria-labelledby="ownerVisitorTitle">
               <div class="photo-pending-head">
                 <div>
                   <p class="photo-eyebrow">VISITOR PHOTOS</p>
@@ -383,7 +405,7 @@
       </section>
 
       <footer class="demo-foot">
-        <a href="../index.html#photography">← 回到摄影集</a>
+        <a href="../photography.html">← 回到摄影集</a>
         <span>留下世界一帧 · 上传与审核</span>
       </footer>
     </div>
@@ -393,6 +415,6 @@
   <script src="../assets/vendor/supabase.min.js"></script>
   <script src="config.js"></script>
   <script src="../demos/demo.js"></script>
-<script src="contribute.js?v=20261229-comments2"></script>
+<script src="contribute.js?v=20261230-pages"></script>
 </body>
 </html>
