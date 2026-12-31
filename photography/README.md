@@ -5,7 +5,7 @@
 ## 结构
 
 - `../photography.html`：公开摄影集。显示公开相册和已通过的访客照片；私密相册显示密码输入框，输入正确密码后才能查看。
-- `contribute.html`：访客投稿页；带 `?view=albums`、`?view=upload`、`?view=pending`、`?view=published`、`?view=logs`、`?view=guestbook` 或 `?view=comments` 时变成站长工作台的对应任务视图（一次只显示一个面板）。不带 `view` 时显示完整访客投稿页与站长登录入口。
+- `contribute.html`：访客投稿页；带 `?view=albums`、`?view=upload`、`?view=pending`、`?view=published`、`?view=logs`、`?view=guestbook`、`?view=comments` 或 `?view=qa` 时变成站长工作台的对应任务视图（一次只显示一个面板）。不带 `view` 时显示完整访客投稿页与站长登录入口。
 - `config.js`：Supabase 项目地址、publishable key、站长邮箱和存储桶名称。
 - `setup.sql`：建表、存储桶、密码验证函数和 RLS 权限的一次性 SQL。
 - `gallery-home.js`：摄影页相册展示、访客照片展示和私密相册解锁。

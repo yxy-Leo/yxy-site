@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=20261230-pages">
   <link rel="stylesheet" href="../demos/demo.css">
-  <link rel="stylesheet" href="photography.css">
-  <link rel="stylesheet" href="../pages.css?v=20261230-pages">
+  <link rel="stylesheet" href="photography.css?v=20261231-qa">
+  <link rel="stylesheet" href="../pages.css?v=20261231-qa">
   <script>
     (function () {
       var root = document.documentElement;
@@ -30,7 +30,7 @@
   <script>
     (function () {
       var view = new URLSearchParams(window.location.search).get('view') || '';
-      var allowed = { albums: 1, upload: 1, pending: 1, published: 1, logs: 1, guestbook: 1, comments: 1 };
+      var allowed = { albums: 1, upload: 1, pending: 1, published: 1, logs: 1, guestbook: 1, comments: 1, qa: 1 };
       if (allowed[view]) {
         document.documentElement.dataset.ownerView = view;
         document.documentElement.classList.add('owner-focus');
@@ -138,6 +138,7 @@
           <a href="?view=logs" data-owner-view-link="logs"><span>05</span>我的日志</a>
           <a href="?view=guestbook" data-owner-view-link="guestbook"><span>06</span>访客留言</a>
           <a href="?view=comments" data-owner-view-link="comments"><span>07</span>评论管理</a>
+          <a href="?view=qa" data-owner-view-link="qa"><span>08</span>提问箱</a>
         </nav>
 
         <div id="ownerSignedOut">
@@ -400,6 +401,23 @@
               <p class="photo-empty photo-empty--owner" id="ownerCommentEmpty" hidden>目前没有评论。</p>
               <p class="photo-message" id="ownerCommentMessage" role="status" aria-live="polite"></p>
             </section>
+
+            <section class="demo-panel photo-pending-panel" id="ownerQa" aria-labelledby="ownerQaTitle">
+              <div class="photo-pending-head">
+                <div>
+                  <p class="photo-eyebrow">Q&amp;A</p>
+                  <h3 class="photo-card-title" id="ownerQaTitle">提问箱</h3>
+                </div>
+                <div class="photo-pending-head-actions">
+                  <span class="photo-pending-count" id="ownerQaCount">加载中…</span>
+                  <button class="demo-btn" id="ownerQaRefresh" type="button">刷新</button>
+                </div>
+              </div>
+              <p class="photo-login-note">访客可以匿名或署名提问，提问会直接显示在自留地的提问箱里。只有你可以回答或修改回答；每条提问下的访客留言也可以在这里删除。删除一条提问会同时删除它的回答和全部留言。</p>
+              <div class="photo-album-manager-list" id="ownerQaList"></div>
+              <p class="photo-empty photo-empty--owner" id="ownerQaEmpty" hidden>目前没有访客提问。</p>
+              <p class="photo-message" id="ownerQaMessage" role="status" aria-live="polite"></p>
+            </section>
           </div>
         </div>
       </section>
@@ -416,6 +434,6 @@
 <script src="config.js"></script>
 <script src="../demos/demo.js"></script>
 <script src="../visitor-name-guard.js?v=20261231-nameguard"></script>
-<script src="contribute.js?v=20261231-nameguard"></script>
+<script src="contribute.js?v=20261231-qa"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@ yxy-site/
 ├─ about.html          01 / 关于
 ├─ work.html           02 / 作品
 ├─ toolbox.html        03 / 工具箱
-├─ notes.html          04 / 自留地：便签、日志、留言与评论
+├─ notes.html          04 / 自留地：便签、日志、留言、评论与提问箱
 ├─ photography.html    05 / 摄影：相册与访客照片
 ├─ owner.html          06 / 站长入口：工作台任务总览
 ├─ contact.html        07 / 联系
@@ -53,6 +53,11 @@ yxy-site/
 │  ├─ journal.css                   日志与留言样式
 │  ├─ setup.sql                     日志、留言表和权限 SQL
 │  └─ README.md                     日志与留言启用说明
+├─ qa/                自留地 · 提问箱
+│  ├─ qa-home.js                    提问、站长回答、访客留言展示与提交
+│  ├─ qa.css                        提问箱样式
+│  ├─ setup.sql                     提问、回答、留言表和权限 SQL
+│  └─ README.md                     提问箱启用说明
 ├─ assets/
 │  ├─ favicon.svg
 │  ├─ yxy-mark.webp    首页的 Y 字母主视觉
@@ -105,6 +110,17 @@ yxy-site/
 
 启用时，在 SQL Editor 里执行 `journal/setup.sql`。它依赖 `photography/setup.sql` 里的站长身份函数。完整步骤见 [`journal/README.md`](journal/README.md)。
 
+## 自留地 · 提问箱
+
+「自留地」页面的日志与留言下面新增了提问箱：
+
+- **提问**：访客填写问题，可以选择「匿名提问」或「署名提问」；署名时需要填写自己的称呼，同样不能冒用站长名字。提问提交后直接公开，不需要审核。
+- **回答**：每条提问下只有站长能回答。站长在 `owner.html` 的「提问箱」里发布、修改或删除回答；未回答的问题显示「等待站长回答…」。每个提问最多一条站长回答。
+- **留言**：访客可以点开任意一条提问下的「留言」，匿名或署名留言；留言直接公开，站长可以在工作台逐条删除。
+- **管理**：站长可以删除整条提问（会连同它的回答和留言一起删除），也可以单独删除回答或访客留言。
+
+数据表：`qa_questions`（提问）、`qa_answers`（站长回答）、`qa_comments`（访客留言）。启用时在 SQL Editor 执行 `qa/setup.sql`，它依赖 `photography/setup.sql` 的 `public.is_photo_owner()` 和 `visitor-name-guard.sql` 的署名保护函数。完整步骤见 [`qa/README.md`](qa/README.md)。
+
 ## 站长工作台
 
 `owner.html` 是站长任务总览，按任务拆成独立视图，不用再翻过其他面板：
@@ -118,12 +134,13 @@ yxy-site/
 | 我的日志 | `photography/contribute.html?view=logs` |
 | 访客留言 | `photography/contribute.html?view=guestbook` |
 | 评论管理 | `photography/contribute.html?view=comments` |
+| 提问箱 | `photography/contribute.html?view=qa` |
 
 每个 `view` 只显示对应的面板；带 `view` 的页面顶部会显示「站长工作台导航」，可以随时切换到其他任务，也可以回 `owner.html` 站长首页（未登录时只显示登录框）。没有 `view` 参数时，`photography/contribute.html` 仍然是访客投稿页。
 
 ## 访客署名保护
 
-访客在留言、评论和摄影投稿里填写署名时，不能使用站长的名字或常见别名：`yxy`、`Leo`、`Anderson`、`Yang Xinyu`、`杨新宇`，以及 `yxy-Leo`、`Anderson Leo` 等组合（不区分大小写、全半角和常见分隔符）。`Leon` 等更长的普通名字不会被误拦。
+访客在留言、评论、提问、提问下的留言和摄影投稿里填写署名时，不能使用站长的名字或常见别名：`yxy`、`Leo`、`Anderson`、`Yang Xinyu`、`杨新宇`，以及 `yxy-Leo`、`Anderson Leo` 等组合（不区分大小写、全半角和常见分隔符）。`Leon` 等更长的普通名字不会被误拦。
 
 前端会在发布前给出提示；Supabase 的插入策略也会用 `public.is_reserved_visitor_name()` 做同样的校验，绕过网页直接写接口也会被拒绝。站长自己的相册照片不受影响；已经存在的历史内容不会被自动修改。
 
@@ -176,8 +193,9 @@ const SITE_CONFIG = {
 - 四个作品都可以在线体验：分声道试听、动态壁纸视频、生命游戏、网页贪吃蛇
 - 摄影集「留下世界一帧」：访客投稿、站长上传与审核、站长自建公开/私密相册与照片增删、密码解锁
 - 自留地「日志与留言」：站长发布/删除日志、访客免审核留言、每条日志和留言下免审核评论、站长逐条删除或清空全部留言与评论
-- 访客署名保护：留言、评论和摄影投稿不允许冒用站长的名字或别名（前端提示 + Supabase 数据库策略双重拦截）
-- 独立「06 / 站长入口」页面：顶部「站长」导航直达，集中提供相册、照片、投稿审核、日志、留言、评论的按任务直达入口
+- 自留地「提问箱」：访客匿名或署名提问、每条提问只有站长可以回答、每条提问下访客可以匿名或署名留言；站长工作台可发布/修改/删除回答、删除提问与留言
+- 访客署名保护：留言、评论、提问、提问下的留言和摄影投稿不允许冒用站长的名字或别名（前端提示 + Supabase 数据库策略双重拦截）
+- 独立「06 / 站长入口」页面：顶部「站长」导航直达，集中提供相册、照片、投稿审核、日志、留言、评论、提问箱的按任务直达入口
 - 配置邮箱后支持一键复制邮箱，带提示条
 - 移动端全宽下拉菜单
 - 支持 `prefers-reduced-motion`（减少动态效果）

@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>自留地 · 日志与留言 — yxy-Leo</title>
-  <meta name="description" content="一些还没写成长文的小念头，我的日志，以及访客留言和评论。">
+  <title>自留地 · 日志、留言与提问 — yxy-Leo</title>
+  <meta name="description" content="一些还没写成长文的小念头，我的日志、访客留言和评论，以及可以匿名或署名提问的提问箱。">
   <meta name="author" content="杨新宇">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1eee4">
-  <meta property="og:title" content="自留地 · 日志与留言 — yxy-Leo">
-  <meta property="og:description" content="一些还没写成长文的小念头，我的日志，以及访客留言和评论。">
+  <meta property="og:title" content="自留地 · 日志、留言与提问 — yxy-Leo">
+  <meta property="og:description" content="一些还没写成长文的小念头，我的日志、访客留言和评论，以及可以匿名或署名提问的提问箱。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css?v=20261230-pages">
-  <link rel="stylesheet" href="pages.css?v=20261230-pages">
+  <link rel="stylesheet" href="pages.css?v=20261231-qa">
   <link rel="stylesheet" href="journal/journal.css?v=20261230-pages">
+  <link rel="stylesheet" href="qa/qa.css?v=20261231-qa">
   <script>
     (function () {
       var root = document.documentElement;
@@ -171,6 +172,68 @@
             </section>
           </div>
         </section>
+
+        <section class="qa" id="qa" aria-labelledby="qaHeadingTitle">
+          <div class="qa-heading">
+            <div>
+              <p class="qa-kicker">ASK / 提问箱</p>
+              <h3 class="qa-heading-title" id="qaHeadingTitle">你问，我答。</h3>
+            </div>
+            <p class="qa-heading-note">可以匿名，也可以署名。提问会直接公开，只有站长能回答；每条提问下，访客都可以继续留言。</p>
+          </div>
+
+          <div class="qa-layout">
+            <section class="qa-panel qa-ask-panel" aria-labelledby="qaAskTitle">
+              <div class="qa-panel-head">
+                <div>
+                  <p class="qa-label">ASK A QUESTION / 向我提问</p>
+                  <h4 class="qa-title" id="qaAskTitle">问我一个问题</h4>
+                </div>
+                <span class="qa-count">匿名 / 署名</span>
+              </div>
+
+              <form class="qa-form" id="qaAskForm" novalidate>
+                <div class="qa-identity" role="radiogroup" aria-labelledby="qaAskIdentityLabel">
+                  <span class="qa-identity-label" id="qaAskIdentityLabel">怎么称呼你？</span>
+                  <label class="qa-radio">
+                    <input type="radio" name="qaAskIdentity" value="anonymous" checked>
+                    <span>匿名提问</span>
+                  </label>
+                  <label class="qa-radio">
+                    <input type="radio" name="qaAskIdentity" value="named">
+                    <span>署名提问</span>
+                  </label>
+                </div>
+                <div class="qa-field qa-name-field" id="qaAskNameField" hidden>
+                  <label for="qaAskName">你的署名<span class="qa-star" aria-hidden="true"> *</span></label>
+                  <input class="qa-input" id="qaAskName" type="text" maxlength="40" autocomplete="name" placeholder="怎么称呼你？">
+                </div>
+                <div class="qa-field">
+                  <label for="qaAskContent">你的问题<span class="qa-star" aria-hidden="true"> *</span></label>
+                  <textarea class="qa-textarea" id="qaAskContent" maxlength="1000" rows="4" placeholder="想问我什么？" required></textarea>
+                </div>
+                <div class="qa-form-foot">
+                  <button class="btn btn-accent qa-submit" id="qaAskSubmit" type="submit">提交提问 <span aria-hidden="true">↗</span></button>
+                  <span class="qa-hint">提问直接公开，无需审核。请不要填写隐私信息。</span>
+                </div>
+                <p class="qa-form-message" id="qaAskMessage" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section class="qa-panel qa-list-panel" aria-labelledby="qaListTitle">
+              <div class="qa-panel-head">
+                <div>
+                  <p class="qa-label">QUESTIONS &amp; ANSWERS / 问答</p>
+                  <h4 class="qa-title" id="qaListTitle">大家的问题</h4>
+                </div>
+                <span class="qa-count" id="qaCount">加载中…</span>
+              </div>
+              <div class="qa-list" id="qaList"></div>
+              <p class="qa-empty" id="qaEmpty" hidden>还没有人提问。来问第一个问题吧。</p>
+              <p class="qa-status" id="qaStatus" role="status" aria-live="polite">正在加载提问…</p>
+            </section>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -199,6 +262,7 @@
   <script src="photography/config.js"></script>
   <script src="visitor-name-guard.js?v=20261231-nameguard"></script>
   <script src="journal/journal-home.js?v=20261231-nameguard"></script>
+  <script src="qa/qa-home.js?v=20261231-qa"></script>
 
 </body>
 </html>

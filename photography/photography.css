@@ -1057,3 +1057,142 @@
     flex: 1 1 auto;
   }
 }
+
+/* Q&A owner panel · 站长管理提问箱 */
+
+.qa-owner-details {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.qa-owner-question {
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.qa-owner-answer {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.8rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.qa-owner-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.qa-owner-textarea {
+  min-height: 5rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+}
+
+.qa-owner-answer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.qa-owner-answer-foot .demo-btn {
+  min-height: 2rem;
+  padding: 0.4rem 0.68rem;
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+
+.qa-owner-comments {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.qa-owner-comments-title {
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.qa-owner-comments-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  margin-left: 0.2rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.qa-owner-comments-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.qa-owner-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qa-owner-comment {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.qa-owner-comment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin-bottom: 0.2rem;
+}
+
+.qa-owner-comment-head strong {
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.qa-owner-comment-head time {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1.5;
+}
+
+.qa-owner-comment-head .qa-owner-comment-delete {
+  margin-left: auto;
+  min-height: 0;
+  padding: 0.24rem 0.5rem;
+  font-size: 0.6rem;
+}
+
+.qa-owner-comment-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

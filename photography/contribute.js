@@ -1756,6 +1756,340 @@
     }
   }
 
+  function qaErrorText(error) {
+    var message = String((error && (error.message || error.error_description)) || error || '');
+    if (/Could not find the function|schema cache|does not exist/i.test(message)) {
+      return '提问箱还没有初始化，请站长先在 Supabase 运行 qa/setup.sql。';
+    }
+    if (/row-level security|permission|not allowed|violates/i.test(message)) {
+      return '没有权限完成这个提问箱操作，请确认站长账号和提问箱权限。';
+    }
+    return '提问箱操作没有完成，请稍后再试。';
+  }
+
+  var qaChunkSize = 40;
+
+  async function fetchQaGrouped(table, columns, ids, orderColumn) {
+    var grouped = new Map();
+    if (!ids.length) return grouped;
+    for (var start = 0; start < ids.length; start += qaChunkSize) {
+      var chunk = ids.slice(start, start + qaChunkSize);
+      var query = photoClient.from(table).select(columns).in('question_id', chunk);
+      if (orderColumn) query = query.order(orderColumn, { ascending: true });
+      var result = await query;
+      if (result.error) throw result.error;
+      (result.data || []).forEach(function (row) {
+        if (!grouped.has(row.question_id)) grouped.set(row.question_id, []);
+        grouped.get(row.question_id).push(row);
+      });
+    }
+    return grouped;
+  }
+
+  async function loadOwnerQa() {
+    if (!isOwner(currentSession)) return;
+    var list = byId('ownerQaList');
+    var empty = byId('ownerQaEmpty');
+    var count = byId('ownerQaCount');
+    var refresh = byId('ownerQaRefresh');
+    if (!list) return;
+
+    if (refresh) refresh.disabled = true;
+    if (count) count.textContent = '加载中…';
+    setMessage(byId('ownerQaMessage'), '', '');
+    try {
+      var questionResult = await photoClient
+        .from('qa_questions')
+        .select('id, content, asker_name, created_at')
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (questionResult.error) throw questionResult.error;
+
+      var questions = questionResult.data || [];
+      var ids = questions.map(function (question) { return question.id; });
+      var groupedComments = await fetchQaGrouped(
+        'qa_comments',
+        'id, question_id, name, content, created_at',
+        ids,
+        'created_at'
+      );
+      var groupedAnswers = await fetchQaGrouped(
+        'qa_answers',
+        'id, question_id, content, created_at, updated_at',
+        ids
+      );
+
+      list.replaceChildren();
+      questions.forEach(function (question) {
+        list.appendChild(createOwnerQaCard(
+          question,
+          (groupedAnswers.get(question.id) || [])[0] || null,
+          groupedComments.get(question.id) || []
+        ));
+      });
+      if (empty) empty.hidden = questions.length !== 0;
+      if (count) count.textContent = questions.length + ' 个提问';
+    } catch (error) {
+      list.replaceChildren();
+      if (count) count.textContent = '加载失败';
+      if (empty) empty.hidden = true;
+      setMessage(byId('ownerQaMessage'), qaErrorText(error), 'error');
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
+  function createOwnerQaCard(question, answer, comments) {
+    var card = document.createElement('article');
+    card.className = 'photo-manage-card qa-owner-card';
+
+    var head = document.createElement('div');
+    head.className = 'photo-manage-head';
+
+    var details = document.createElement('div');
+    details.className = 'qa-owner-details';
+
+    var titleRow = document.createElement('div');
+    titleRow.className = 'photo-manage-title-row';
+
+    var asker = document.createElement('h4');
+    asker.className = 'photo-manage-title';
+    asker.textContent = question.asker_name || '匿名访客';
+
+    var badge = document.createElement('span');
+    badge.className = 'photo-manage-badge';
+    badge.textContent = question.asker_name ? '署名提问' : '匿名提问';
+
+    titleRow.appendChild(asker);
+    titleRow.appendChild(badge);
+    details.appendChild(titleRow);
+
+    var meta = document.createElement('p');
+    meta.className = 'photo-manage-meta';
+    meta.textContent = formatTimestamp(question.created_at);
+    details.appendChild(meta);
+
+    var content = document.createElement('p');
+    content.className = 'photo-manage-description qa-owner-question';
+    content.textContent = question.content;
+    details.appendChild(content);
+
+    var actions = document.createElement('div');
+    actions.className = 'photo-manage-actions';
+
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'demo-btn photo-manage-danger';
+    remove.textContent = '删除提问';
+    remove.addEventListener('click', function () {
+      deleteQaQuestion(question, remove);
+    });
+    actions.appendChild(remove);
+
+    head.appendChild(details);
+    head.appendChild(actions);
+    card.appendChild(head);
+
+    var answerBox = document.createElement('div');
+    answerBox.className = 'qa-owner-answer';
+
+    var answerLabel = document.createElement('label');
+    answerLabel.className = 'qa-owner-label';
+    answerLabel.htmlFor = 'qaAnswer-' + question.id;
+    answerLabel.textContent = answer ? '站长回答（可修改）' : '站长回答';
+
+    var textarea = document.createElement('textarea');
+    textarea.className = 'photo-textarea qa-owner-textarea';
+    textarea.id = 'qaAnswer-' + question.id;
+    textarea.rows = 3;
+    textarea.maxLength = 8000;
+    textarea.placeholder = '写下你的回答…';
+    textarea.value = answer ? answer.content : '';
+
+    answerBox.appendChild(answerLabel);
+    answerBox.appendChild(textarea);
+
+    var answerFoot = document.createElement('div');
+    answerFoot.className = 'qa-owner-answer-foot';
+
+    var removeAnswer = null;
+    if (answer) {
+      removeAnswer = document.createElement('button');
+      removeAnswer.type = 'button';
+      removeAnswer.className = 'demo-btn photo-manage-danger';
+      removeAnswer.textContent = '删除回答';
+      removeAnswer.addEventListener('click', function () {
+        deleteQaAnswer(answer, removeAnswer);
+      });
+    }
+
+    var save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'demo-btn demo-btn--primary qa-owner-save';
+    save.textContent = answer ? '更新回答' : '发布回答';
+    save.addEventListener('click', function () {
+      saveQaAnswer(question, answer, textarea, save);
+    });
+
+    answerFoot.appendChild(save);
+    if (removeAnswer) answerFoot.appendChild(removeAnswer);
+    answerBox.appendChild(answerFoot);
+    card.appendChild(answerBox);
+
+    var commentsBox = document.createElement('div');
+    commentsBox.className = 'qa-owner-comments';
+
+    var commentsTitle = document.createElement('p');
+    commentsTitle.className = 'qa-owner-comments-title';
+    commentsTitle.textContent = '访客留言 ';
+    var commentsCount = document.createElement('span');
+    commentsCount.textContent = String(comments.length);
+    commentsTitle.appendChild(commentsCount);
+    commentsBox.appendChild(commentsTitle);
+
+    if (!comments.length) {
+      var noComments = document.createElement('p');
+      noComments.className = 'qa-owner-comments-empty';
+      noComments.textContent = '还没有访客留言。';
+      commentsBox.appendChild(noComments);
+    } else {
+      var commentList = document.createElement('ul');
+      commentList.className = 'qa-owner-comment-list';
+      comments.forEach(function (comment) {
+        var commentItem = document.createElement('li');
+        commentItem.className = 'qa-owner-comment';
+
+        var commentHead = document.createElement('div');
+        commentHead.className = 'qa-owner-comment-head';
+
+        var commentName = document.createElement('strong');
+        commentName.textContent = comment.name || '匿名访客';
+
+        var commentTime = document.createElement('time');
+        commentTime.dateTime = comment.created_at || '';
+        commentTime.textContent = formatTimestamp(comment.created_at);
+
+        var commentRemove = document.createElement('button');
+        commentRemove.type = 'button';
+        commentRemove.className = 'demo-btn photo-manage-danger qa-owner-comment-delete';
+        commentRemove.textContent = '删除留言';
+        commentRemove.addEventListener('click', function () {
+          deleteQaComment(comment, commentRemove);
+        });
+
+        commentHead.appendChild(commentName);
+        commentHead.appendChild(commentTime);
+        commentHead.appendChild(commentRemove);
+
+        var commentText = document.createElement('p');
+        commentText.className = 'qa-owner-comment-text';
+        commentText.textContent = comment.content;
+
+        commentItem.appendChild(commentHead);
+        commentItem.appendChild(commentText);
+        commentList.appendChild(commentItem);
+      });
+      commentsBox.appendChild(commentList);
+    }
+    card.appendChild(commentsBox);
+
+    return card;
+  }
+
+  async function saveQaAnswer(question, answer, textarea, button) {
+    if (!isOwner(currentSession)) return;
+    if (button && button.disabled) return;
+    var message = byId('ownerQaMessage');
+    var content = (textarea && textarea.value ? textarea.value : '').trim();
+    if (!content) {
+      setMessage(message, '请先写下回答内容。', 'error');
+      if (textarea) textarea.focus();
+      return;
+    }
+    if (content.length > 8000) {
+      setMessage(message, '回答最多 8000 个字。', 'error');
+      if (textarea) textarea.focus();
+      return;
+    }
+
+    setBusy(button, true, '保存中…');
+    setMessage(message, '', '');
+    try {
+      var result;
+      if (answer) {
+        result = await photoClient
+          .from('qa_answers')
+          .update({ content: content, updated_at: new Date().toISOString() })
+          .eq('id', answer.id);
+      } else {
+        result = await photoClient
+          .from('qa_answers')
+          .insert({ question_id: question.id, content: content });
+      }
+      if (result.error) throw result.error;
+
+      await loadOwnerQa();
+      setMessage(byId('ownerQaMessage'), answer ? '回答已更新。' : '回答已发布，会显示在提问箱里。', 'success');
+    } catch (error) {
+      setBusy(button, false);
+      setMessage(message, qaErrorText(error), 'error');
+    }
+  }
+
+  async function deleteQaAnswer(answer, button) {
+    if (button && button.disabled) return;
+    if (!isOwner(currentSession)) return;
+    if (!window.confirm('确定删除这条回答吗？删除后提问会重新显示为「等待站长回答」。')) return;
+
+    setBusy(button, true, '删除中…');
+    var message = byId('ownerQaMessage');
+    try {
+      var result = await photoClient.from('qa_answers').delete().eq('id', answer.id);
+      if (result.error) throw result.error;
+      await loadOwnerQa();
+      setMessage(byId('ownerQaMessage'), '回答已删除。', 'success');
+    } catch (error) {
+      setBusy(button, false);
+      setMessage(message, qaErrorText(error), 'error');
+    }
+  }
+
+  async function deleteQaQuestion(question, button) {
+    if (button && button.disabled) return;
+    if (!isOwner(currentSession)) return;
+    if (!window.confirm('确定删除这条提问吗？它下面的回答和访客留言也会一起删除，无法恢复。')) return;
+
+    setBusy(button, true, '删除中…');
+    var message = byId('ownerQaMessage');
+    try {
+      var result = await photoClient.from('qa_questions').delete().eq('id', question.id);
+      if (result.error) throw result.error;
+      await loadOwnerQa();
+      setMessage(byId('ownerQaMessage'), '提问及其回答、留言已删除。', 'success');
+    } catch (error) {
+      setBusy(button, false);
+      setMessage(message, qaErrorText(error), 'error');
+    }
+  }
+
+  async function deleteQaComment(comment, button) {
+    if (button && button.disabled) return;
+    if (!isOwner(currentSession)) return;
+    if (!window.confirm('确定删除 ' + (comment.name || '匿名访客') + ' 的这条留言吗？删除后无法恢复。')) return;
+
+    setBusy(button, true, '删除中…');
+    var message = byId('ownerQaMessage');
+    try {
+      var result = await photoClient.from('qa_comments').delete().eq('id', comment.id);
+      if (result.error) throw result.error;
+      await loadOwnerQa();
+      setMessage(byId('ownerQaMessage'), '访客留言已删除。', 'success');
+    } catch (error) {
+      setBusy(button, false);
+      setMessage(message, qaErrorText(error), 'error');
+    }
+  }
+
   var initialHashScrollHandled = false;
   var ownerLoginFallbackShown = false;
 
@@ -1817,7 +2151,8 @@
         loadPublishedVisitorPhotos(),
         loadOwnerLogs(),
         loadOwnerGuestbook(),
-        loadOwnerComments()
+        loadOwnerComments(),
+        loadOwnerQa()
       ]).then(scrollToInitialHash, scrollToInitialHash);
       return;
     }
@@ -1848,6 +2183,10 @@
     if (commentCount) commentCount.textContent = '加载中…';
     var commentClear = byId('ownerCommentClear');
     if (commentClear) commentClear.hidden = true;
+    var qaList = byId('ownerQaList');
+    if (qaList) qaList.replaceChildren();
+    var qaCount = byId('ownerQaCount');
+    if (qaCount) qaCount.textContent = '加载中…';
 
     if (session) {
       var loginMessage = byId('ownerLoginMessage');
@@ -1897,7 +2236,8 @@
       published: '已发布访客照片',
       logs: '我的日志',
       guestbook: '访客留言',
-      comments: '评论管理'
+      comments: '评论管理',
+      qa: '提问箱'
     };
     if (ownerView && ownerViewLabels[ownerView]) {
       document.title = ownerViewLabels[ownerView] + ' · 站长工作台 — yxy-Leo';
@@ -1970,6 +2310,8 @@
     if (ownerCommentRefresh) ownerCommentRefresh.addEventListener('click', loadOwnerComments);
     var ownerCommentClear = byId('ownerCommentClear');
     if (ownerCommentClear) ownerCommentClear.addEventListener('click', clearAllComments);
+    var ownerQaRefresh = byId('ownerQaRefresh');
+    if (ownerQaRefresh) ownerQaRefresh.addEventListener('click', loadOwnerQa);
     var ownerLogout = byId('ownerLogout');
     if (ownerLogout) ownerLogout.addEventListener('click', handleLogout);
 

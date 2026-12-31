@@ -297,7 +297,8 @@
 .owner-focus[data-owner-view="published"] .photo-owner-area > #ownerPublishedVisitors,
 .owner-focus[data-owner-view="logs"] .photo-owner-area > #ownerJournal,
 .owner-focus[data-owner-view="guestbook"] .photo-owner-area > #ownerGuestbookManagement,
-.owner-focus[data-owner-view="comments"] .photo-owner-area > #ownerCommentManagement {
+.owner-focus[data-owner-view="comments"] .photo-owner-area > #ownerCommentManagement,
+.owner-focus[data-owner-view="qa"] .photo-owner-area > #ownerQa {
   display: block;
 }
 
