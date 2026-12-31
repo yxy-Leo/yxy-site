@@ -331,3 +331,235 @@
     transform: none;
   }
 }
+
+/* Owner home · 登录与设置登录密码 */
+
+.owner-account {
+  position: relative;
+  z-index: 1;
+  margin: clamp(1.2rem, 2.6vw, 2rem) 0;
+  padding-top: clamp(1.2rem, 2.6vw, 1.8rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.owner-account-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.45rem 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.owner-account-eyebrow,
+.owner-account-label {
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+.owner-account-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.owner-account-state {
+  margin: 0;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.owner-account-state.is-signed-in {
+  border-color: color-mix(in srgb, var(--accent-strong) 65%, var(--line));
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.owner-account-panel {
+  padding: clamp(0.9rem, 1.8vw, 1.15rem);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  background: var(--paper);
+}
+
+.owner-account-lead {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+.owner-account-form {
+  margin: 0;
+}
+
+.owner-account-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+}
+
+.owner-account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  min-width: 0;
+}
+
+.owner-account-field label {
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.owner-account-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.66rem 0.8rem;
+  border: 1.5px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.owner-account-input::placeholder {
+  color: color-mix(in srgb, var(--muted) 78%, transparent);
+}
+
+.owner-account-input:focus-visible {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 22%, transparent);
+}
+
+.owner-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.8rem;
+}
+
+.owner-account-submit {
+  white-space: nowrap;
+}
+
+.owner-account-submit:disabled {
+  cursor: progress;
+  opacity: 0.62;
+}
+
+.owner-account-message {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+
+.owner-account-message:empty {
+  display: none;
+}
+
+.owner-account-message.is-error {
+  color: var(--orange);
+}
+
+.owner-account-message.is-success {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.owner-account-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.owner-account-bar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.owner-account-bar strong {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.owner-account-logout {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.owner-account-logout:hover {
+  border-color: var(--ink);
+}
+
+.owner-account-logout:disabled {
+  cursor: progress;
+  opacity: 0.62;
+}
+
+.owner-account-password {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.owner-account-password-head {
+  margin-bottom: 0.45rem;
+}
+
+.owner-account-password-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+@media (max-width: 620px) {
+  .owner-account-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-account-input,
+  .owner-account-logout {
+    transition: none;
+  }
+}

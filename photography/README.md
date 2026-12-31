@@ -37,9 +37,9 @@ SQL 不会删除已有照片，可以重复执行。升级时会把站长原来�
 1. 在项目左侧打开 **Authentication → Users**。
 2. 点击 **Add user**（或“Create a new user”）。
 3. 邮箱填 `yangxinyu20070912@qq.com`，设置一个密码，并确认邮箱。
-4. 之后在 `owner.html`（或 `photography/contribute.html?view=albums`）的“站长工作台”用这个邮箱和密码登录。
+4. 之后可以在 `owner.html` 站长首页的「登录站长账号」里登录，也可以在 `photography/contribute.html?view=albums` 的登录框里登录。
 
-也可以由站长在 Users 里发送邀请邮件。点击邀请链接后会回到上传页并自动登录，站长后台会展开“设置登录密码”面板；设置一次密码后，就可以一直用邮箱和密码登录。邀请链接使用的站点地址已在 Supabase 的 **Authentication → URL Configuration** 中配置为线上上传页。
+也可以由站长在 Users 里发送邀请邮件。点击邀请链接后会先回到上传页并自动登录，页面会自动转到站长首页 `owner.html`，在「设置登录密码」里设置一次密码后，就可以一直用邮箱和密码登录。设置或修改登录密码只在 `owner.html` 的站长首页账号区进行。邀请链接使用的站点地址已在 Supabase 的 **Authentication → URL Configuration** 中配置为线上上传页，页面会自动把邀请 / 密码恢复链接转到站长首页。
 
 如果要把站长邮箱改成别的地址，需要同时改两个地方：
 

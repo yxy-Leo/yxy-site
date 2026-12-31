@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>站长入口 — yxy-Leo</title>
-  <meta name="description" content="站长工作台入口：按任务进入相册、照片、投稿审核、日志、访客留言、评论和提问箱管理。">
+  <meta name="description" content="站长入口：登录站长账号、设置登录密码，并按任务进入相册、照片、投稿审核、日志、访客留言、评论和提问箱管理。">
   <meta name="author" content="杨新宇">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1eee4">
   <meta property="og:title" content="站长入口 — yxy-Leo">
-  <meta property="og:description" content="站长工作台入口：按任务进入相册、照片、投稿审核、日志、访客留言、评论和提问箱管理。">
+  <meta property="og:description" content="站长入口：登录站长账号、设置登录密码，并按任务进入相册、照片、投稿审核、日志、访客留言、评论和提问箱管理。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/yxy-mark.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css?v=20261230-pages">
-  <link rel="stylesheet" href="pages.css?v=20261231-qa">
+  <link rel="stylesheet" href="pages.css?v=20261231-ownerpw">
   <script>
     (function () {
       var root = document.documentElement;
@@ -139,6 +139,67 @@
             </nav>
           </div>
 
+          <section class="owner-account" id="ownerAccount" aria-labelledby="ownerAccountTitle">
+            <div class="owner-account-head">
+              <div>
+                <p class="owner-account-eyebrow">OWNER ACCOUNT / 站长账号</p>
+                <h2 class="owner-account-title" id="ownerAccountTitle">登录与登录密码</h2>
+              </div>
+              <p class="owner-account-state" id="ownerAccountState" role="status" aria-live="polite">正在检查登录状态…</p>
+            </div>
+
+            <div class="owner-account-panel" id="ownerAccountSignedOut" hidden>
+              <p class="owner-account-lead">登录站长邮箱后，就可以在这里设置或修改登录密码。</p>
+              <form class="owner-account-form" id="ownerLoginForm" novalidate>
+                <div class="owner-account-fields">
+                  <div class="owner-account-field">
+                    <label for="ownerLoginEmail">站长邮箱</label>
+                    <input class="owner-account-input" id="ownerLoginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+                  </div>
+                  <div class="owner-account-field">
+                    <label for="ownerLoginPassword">密码</label>
+                    <input class="owner-account-input" id="ownerLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="站长密码" required>
+                  </div>
+                </div>
+                <div class="owner-account-actions">
+                  <button class="btn btn-accent owner-account-submit" id="ownerLoginSubmit" type="submit">登录站长账号</button>
+                </div>
+                <p class="owner-account-message" id="ownerLoginMessage" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="owner-account-panel" id="ownerAccountSignedIn" hidden>
+              <div class="owner-account-bar">
+                <p>当前登录：<strong id="ownerCurrentEmail"></strong></p>
+                <button class="owner-account-logout" id="ownerLogout" type="button">退出登录</button>
+              </div>
+
+              <div class="owner-account-password">
+                <div class="owner-account-password-head">
+                  <p class="owner-account-label">SET PASSWORD / 登录密码</p>
+                  <h3 class="owner-account-password-title">设置登录密码</h3>
+                </div>
+                <p class="owner-account-lead">如果通过邀请邮件第一次登录，请在这里设置一个密码；以后就可以用邮箱和密码登录。</p>
+                <form class="owner-account-form" id="ownerPasswordForm" novalidate>
+                  <div class="owner-account-fields">
+                    <div class="owner-account-field">
+                      <label for="ownerNewPassword">新密码</label>
+                      <input class="owner-account-input" id="ownerNewPassword" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="至少 8 位">
+                    </div>
+                    <div class="owner-account-field">
+                      <label for="ownerNewPasswordConfirm">确认密码</label>
+                      <input class="owner-account-input" id="ownerNewPasswordConfirm" name="new_password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="再输入一次">
+                    </div>
+                  </div>
+                  <div class="owner-account-actions">
+                    <button class="btn btn-accent owner-account-submit" id="ownerSetPassword" type="submit">保存新密码</button>
+                  </div>
+                  <p class="owner-account-message" id="ownerPasswordMessage" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+            </div>
+          </section>
+
           <p class="owner-hub-foot"><span>相册 · 照片 · 投稿审核 · 日志 · 留言 · 评论 · 提问箱</span><span>仅站长邮箱登录后可操作</span></p>
         </div>
       </div>
@@ -165,6 +226,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=20261230-pages"></script>
+  <script src="assets/vendor/supabase.min.js"></script>
+  <script src="photography/config.js"></script>
+  <script src="owner-home.js?v=20261231-ownerpw"></script>
 
 </body>
 </html>

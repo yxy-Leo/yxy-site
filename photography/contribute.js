@@ -6,8 +6,6 @@
   var photoClient = null;
   var currentSession = null;
   var ownerEmail = '';
-  var authFlowType = '';
-  var invitePromptShown = false;
   var albums = [];
   var ownerPhotos = [];
   var editingAlbum = null;
@@ -896,49 +894,6 @@
   async function handleLogout() {
     if (!photoClient) return;
     await photoClient.auth.signOut();
-  }
-
-  async function handleSetPassword(event) {
-    event.preventDefault();
-    var submit = byId('ownerSetPassword');
-    var message = byId('ownerPasswordMessage');
-    var passwordInput = byId('ownerNewPassword');
-    var confirmInput = byId('ownerNewPasswordConfirm');
-
-    if (!isOwner(currentSession) || !photoClient) {
-      setMessage(message, '请先用站长账号登录。', 'error');
-      return;
-    }
-    if (submit && submit.disabled) return;
-
-    var password = String(passwordInput && passwordInput.value || '');
-    var confirmation = String(confirmInput && confirmInput.value || '');
-    if (password.length < 8) {
-      setMessage(message, '密码至少需要 8 位。', 'error');
-      return;
-    }
-    if (password.length > 72) {
-      setMessage(message, '密码最多 72 位。', 'error');
-      return;
-    }
-    if (password !== confirmation) {
-      setMessage(message, '两次输入的密码不一致。', 'error');
-      return;
-    }
-
-    setBusy(submit, true, '保存中…');
-    setMessage(message, '', '');
-    try {
-      var result = await photoClient.auth.updateUser({ password: password });
-      if (result.error) throw result.error;
-      if (passwordInput) passwordInput.value = '';
-      if (confirmInput) confirmInput.value = '';
-      setMessage(message, '密码已保存。下次可以直接用邮箱和密码登录。', 'success');
-    } catch (error) {
-      setMessage(message, errorText(error), 'error');
-    } finally {
-      setBusy(submit, false);
-    }
   }
 
   async function loadPending() {
@@ -2139,12 +2094,6 @@
       signedIn.hidden = false;
       var email = byId('ownerCurrentEmail');
       if (email) email.textContent = currentSession.user.email;
-      if ((authFlowType === 'invite' || authFlowType === 'recovery') && !invitePromptShown) {
-        invitePromptShown = true;
-        var passwordPanel = byId('ownerPasswordPanel');
-        if (passwordPanel) passwordPanel.open = true;
-        setMessage(byId('ownerPasswordMessage'), '你已通过邮件链接登录。请设置一个登录密码，以后就可以用邮箱和密码登录。', 'success');
-      }
       Promise.all([
         loadPending(),
         loadAlbumManager(),
@@ -2251,12 +2200,27 @@
         }
       }
     }
+    var incomingFlowType = '';
+    var incomingQuery = String(window.location.search || '');
     try {
       var hashParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
-      var queryParams = new URLSearchParams(String(window.location.search || ''));
-      authFlowType = hashParams.get('type') || queryParams.get('type') || '';
+      var queryParams = new URLSearchParams(incomingQuery);
+      incomingFlowType = hashParams.get('type') || queryParams.get('type') || '';
     } catch (error) {
-      authFlowType = '';
+      incomingFlowType = '';
+    }
+    if (incomingFlowType === 'invite' || incomingFlowType === 'recovery') {
+      try {
+        var ownerHomeUrl = new URL('../owner.html', window.location.href);
+        var preservedParams = new URLSearchParams(incomingQuery);
+        preservedParams.delete('view');
+        ownerHomeUrl.search = preservedParams.toString();
+        ownerHomeUrl.hash = window.location.hash;
+        window.location.replace(ownerHomeUrl.toString());
+        return;
+      } catch (error) {
+        // 地址解析失败时继续留在工作台，由原本的登录流程处理。
+      }
     }
     try {
       photoClient = window.supabase.createClient(config.supabaseUrl, config.supabaseKey, {
@@ -2279,8 +2243,6 @@
     if (ownerUploadForm) ownerUploadForm.addEventListener('submit', handleOwnerUpload);
     var ownerLoginForm = byId('ownerLoginForm');
     if (ownerLoginForm) ownerLoginForm.addEventListener('submit', handleLogin);
-    var ownerPasswordForm = byId('ownerPasswordForm');
-    if (ownerPasswordForm) ownerPasswordForm.addEventListener('submit', handleSetPassword);
     var albumForm = byId('albumForm');
     if (albumForm) albumForm.addEventListener('submit', handleAlbumSubmit);
     var albumNewToggle = byId('albumNewToggle');
