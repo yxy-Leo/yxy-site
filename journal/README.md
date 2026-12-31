@@ -51,6 +51,7 @@ SQL 可以重复执行，不会删除已有数据。运行后 Supabase API 会�
 - `setup.sql`：日志、留言、评论数据表、权限、清空留言函数和删除触发器。
 - `../photography/contribute.js`：站长日志发布/删除、访客留言删除/清空、评论删除/清空。
 - `../photography/contribute.html?view=logs|guestbook|comments`：站长工作台的「我的日志」「访客留言管理」「评论管理」聚焦视图；不带 `view` 时仍是访客投稿页。
+- `../visitor-name-guard.js` / `../visitor-name-guard.sql`：留言和评论的站长署名保护（前端提示 + Supabase 插入策略）。
 
 ## 说明
 

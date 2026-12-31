@@ -3,6 +3,8 @@
 -- ----------------------------------------------------------------------------
 -- 在 Supabase SQL Editor 运行前，请确认 photography/setup.sql 已经执行过
 -- （这里复用它的站长身份判断 public.is_photo_owner()）。
+-- 署名保护函数 public.is_reserved_visitor_name() 也由 photography/setup.sql
+-- 或根目录 visitor-name-guard.sql 创建；已有旧库请先运行 visitor-name-guard.sql。
 -- 可以重复执行，不会删除已有日志或留言。
 -- ============================================================================
 
@@ -87,6 +89,7 @@ create policy "guestbook visitors insert"
   with check (
     char_length(btrim(name)) between 1 and 40
     and char_length(btrim(message)) between 1 and 1000
+    and not public.is_reserved_visitor_name(name)
   );
 
 drop policy if exists "guestbook owner delete" on public.guestbook_messages;
@@ -154,6 +157,7 @@ create policy "journal comments visitors insert"
   with check (
     char_length(btrim(name)) between 1 and 40
     and char_length(btrim(content)) between 1 and 600
+    and not public.is_reserved_visitor_name(name)
     and (
       (target_type = 'log' and exists (
         select 1 from public.journal_logs l where l.id = journal_comments.target_id

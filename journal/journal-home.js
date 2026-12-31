@@ -152,7 +152,7 @@
 
     var hint = document.createElement('span');
     hint.className = 'journal-comment-hint';
-    hint.textContent = '评论直接公开，无需审核。';
+    hint.textContent = '评论直接公开，无需审核。请使用你自己的称呼。';
 
     foot.appendChild(submit);
     foot.appendChild(hint);
@@ -184,6 +184,12 @@
       }
       if (name.length > 40) {
         message.textContent = '称呼最多 40 个字。';
+        message.classList.add('is-error');
+        nameField.control.focus();
+        return;
+      }
+      if (window.YXYVisitorName && window.YXYVisitorName.isReserved(name)) {
+        message.textContent = window.YXYVisitorName.message;
         message.classList.add('is-error');
         nameField.control.focus();
         return;
@@ -477,6 +483,11 @@
     }
     if (name.length > 40) {
       setFormMessage('称呼最多 40 个字。', 'error');
+      if (guestName) guestName.focus();
+      return;
+    }
+    if (window.YXYVisitorName && window.YXYVisitorName.isReserved(name)) {
+      setFormMessage(window.YXYVisitorName.message, 'error');
       if (guestName) guestName.focus();
       return;
     }

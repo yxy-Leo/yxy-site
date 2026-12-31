@@ -26,6 +26,38 @@ $$;
 grant execute on function public.photo_owner_email() to anon, authenticated;
 grant execute on function public.is_photo_owner() to anon, authenticated;
 
+-- 访客署名保护：不允许访客使用站长的名字或别名投稿。
+-- 与根目录 visitor-name-guard.sql 中的函数保持一致。
+create or replace function public.is_reserved_visitor_name(p_name text)
+returns boolean
+language sql
+immutable
+set search_path = public
+as $$
+  with normalized as (
+    select lower(normalize(coalesce(p_name, ''), NFKC)) as lowered
+  ),
+  shapes as (
+    select
+      lowered,
+      regexp_replace(lowered, '[^a-z0-9]+', '', 'g') as compact,
+      regexp_replace(lowered, '[[:space:]]+', '', 'g') as nospace
+    from normalized
+  )
+  select
+    nospace ~ '[杨楊]新宇'
+    or compact like '%yxy%'
+    or compact like '%anderson%'
+    or compact like '%yangxinyu%'
+    or compact like '%xinyuyang%'
+    or lowered ~ '(^|[^a-z0-9])leo([^a-z0-9]|$)'
+    or compact ~ '^(leo)+[0-9]*$'
+  from shapes;
+$$;
+
+revoke all on function public.is_reserved_visitor_name(text) from public;
+grant execute on function public.is_reserved_visitor_name(text) to anon, authenticated;
+
 -- 摄影作品目录。文件本体在 storage 里，这张表只存署名、日期和存储位置。
 create table if not exists public.photography_photos (
   id uuid primary key default gen_random_uuid(),
@@ -132,6 +164,7 @@ create policy "photography visitor insert pending"
     and status = 'pending'
     and storage_bucket = 'photography-pending'
     and storage_path like 'visitors/%'
+    and not public.is_reserved_visitor_name(credit_name)
   );
 
 -- 两个存储桶：owner/approved visitor 公开；访客待审核区私有。
@@ -611,6 +644,7 @@ create policy "photography visitor insert pending"
     and album_id is null
     and storage_bucket = 'photography-pending'
     and storage_path like 'visitors/%'
+    and not public.is_reserved_visitor_name(credit_name)
   );
 
 -- 新的私有相册桶：公开相册可读，私密相册要有临时访问记录；只有站长可写。

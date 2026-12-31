@@ -10,6 +10,7 @@
 - `setup.sql`：建表、存储桶、密码验证函数和 RLS 权限的一次性 SQL。
 - `gallery-home.js`：摄影页相册展示、访客照片展示和私密相册解锁。
 - `photography.css`：摄影集样式。
+- `../visitor-name-guard.sql`：访客署名保护的 Supabase 更新脚本（与留言、评论共用，可重复执行）。
 
 ## 启用步骤
 

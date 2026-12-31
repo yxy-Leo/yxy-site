@@ -240,6 +240,9 @@
     try {
       setMessage(message, '', '');
       var meta = validateMetadata('visitorName', 'visitorDate', 'visitorTitle', 'visitorCaption');
+      if (window.YXYVisitorName && window.YXYVisitorName.isReserved(meta.name)) {
+        throw validationError(window.YXYVisitorName.message);
+      }
       var consent = byId('visitorConsent');
       if (!consent || !consent.checked) throw validationError('请先勾选分享授权。');
       var fileInput = byId('visitorFile');
