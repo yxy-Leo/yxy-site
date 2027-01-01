@@ -28,6 +28,7 @@ yxy-site/
 ├─ photography.html    05 / 摄影：相册与访客照片
 ├─ owner.html          06 / 站长入口：工作台任务总览
 ├─ contact.html        07 / 联系
+├─ new-year-2027.html  2027 丁未羊年新年祝福特效页（独立单文件，可直接分享）
 ├─ styles.css          基础样式：主题色、排版、响应式、动效
 ├─ pages.css           多页面布局、板块索引、站长工作台视图样式
 ├─ script.js           交互：主题切换、滚动显现、项目弹窗、复制邮箱等
